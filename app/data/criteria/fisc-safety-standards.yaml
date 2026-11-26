@@ -1,0 +1,21 @@
+# The FISC Security Guidelines on Computer Systems for Financial Institutions (安全対策基準), by the identifiers of their
+# four groups of standards only, each with a short title in Orrery's own words. Item numbers within a group (統n, 実n,
+# 設n, 監n) and their text come from the institution's own copy of the guidelines; Orrery does not ship them. Each group
+# lists the kinds of evidence (audit.EVIDENCE) that bear on it; that mapping is Orrery's, not FISC's.
+id: fisc-safety-standards
+name: FISC Security Guidelines (groups of the safety standards, titles in Orrery's words)
+publisher: The Center for Financial Industry Information Systems (FISC)
+published: ""
+url: https://www.fisc.or.jp/
+terms: >-
+  FISC publishes its guidelines for its members and subscribers; their text is not reproduced here. Each group of the
+  safety standards is listed by its identifier with a short title in Orrery's own words; an auditor maps the item
+  numbers from the institution's own copy.
+covers: >-
+  The four groups of the safety standards. The facilities group has no evidence Orrery holds: it is for the on-site
+  audit.
+items:
+  - {id: "統", title: "Governance: policy, organization, outsourcing and third parties", evidence: [suppliers, supplier-risk, needs, history]}
+  - {id: "実", title: "Practice: day-to-day security, vulnerabilities, incidents and their response", evidence: [vulnerabilities, incidents, controls, executions, sharing]}
+  - {id: "設", title: "Facilities: buildings, power and equipment", evidence: []}
+  - {id: "監", title: "Audit: the institution's own system audit", evidence: [history, reviews]}

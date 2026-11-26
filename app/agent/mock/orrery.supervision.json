@@ -1,0 +1,9 @@
+{
+  "answer": {
+    "systemic": "This example does not establish a common cause. Compare the scope and timing of the reports before drawing a cross-organization conclusion.",
+    "observations": []
+  },
+  "calls": [
+    {"tool": "list_files", "args": {}}
+  ]
+}

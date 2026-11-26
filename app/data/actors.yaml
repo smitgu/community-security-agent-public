@@ -1,0 +1,20 @@
+# Threat-actor attributions drawn on the globe.
+#
+# Only attributions with a primary public source are listed. `incident_names`
+# link the actor to incidents in the DeFiLlama dataset by name prefix.
+actors:
+  - id: tradertraitor
+    name: TraderTraitor / Lazarus Group (DPRK)
+    publisher: FBI IC3
+    url: https://www.ic3.gov/PSA/2025/PSA250226
+    published: "2025-02-26"
+    summary: >-
+      The FBI attributes the February 2025 theft of about $1.5B in virtual assets from Bybit to North
+      Korean actors it tracks as TraderTraitor (also reported as Lazarus Group). The OFAC SDN list also
+      carries the Ethereum address used in the March 2022 Ronin bridge theft under Lazarus Group.
+    targets: [bybit, dprk]
+    techniques: [ADT1552.004, ADT3008, ADT3028.003]
+    incident_names: [Bybit, Ronin]
+    attributions:
+      - {incident: Bybit, source: "FBI IC3 PSA I-022625-PSA", url: "https://www.ic3.gov/PSA/2025/PSA250226"}
+      - {incident: Ronin, source: "OFAC SDN list (Lazarus Group address 0x098B…2f96)", url: "https://raw.githubusercontent.com/0xB10C/ofac-sanctioned-digital-currency-addresses/lists/sanctioned_addresses_ETH.txt"}

@@ -1,0 +1,29 @@
+# ISO/IEC 27001:2022 Annex A, by control identifier only, each with a short title in Orrery's own words (not the
+# standard's): the controls Orrery's evidence on record can speak to. Each lists the kinds of evidence (audit.EVIDENCE)
+# that bear on it; that mapping is Orrery's, and evidence on record is not a finding that a control is effective.
+id: iso-iec-27001-2022
+name: ISO/IEC 27001:2022 Annex A (identifiers, titles in Orrery's words)
+publisher: ISO and IEC
+published: "2022-10"
+url: https://www.iso.org/standard/27001
+terms: >-
+  The standard's text is copyrighted by ISO and IEC and is not reproduced here: each control is listed by its
+  identifier with a short title in Orrery's own words. Read the control itself in the institution's licensed copy.
+covers: >-
+  15 of Annex A's 93 controls: those Orrery's evidence on record can speak to. The others are for the on-site audit.
+items:
+  - {id: A.5.3, title: "Keeping conflicting duties apart", evidence: [controls, executions]}
+  - {id: A.5.7, title: "Gathering and using information about threats", evidence: [intel, threats]}
+  - {id: A.5.9, title: "Keeping track of the organization's assets", evidence: [inventory]}
+  - {id: A.5.14, title: "Rules for passing information to others", evidence: [sharing, receipts]}
+  - {id: A.5.19, title: "Handling security risk that comes with suppliers", evidence: [suppliers, supplier-risk]}
+  - {id: A.5.21, title: "Security along the ICT supply chain", evidence: [suppliers, supplier-risk, needs]}
+  - {id: A.5.22, title: "Watching supplier services and how they change", evidence: [suppliers, incidents]}
+  - {id: A.5.24, title: "Being ready to handle incidents", evidence: [controls]}
+  - {id: A.5.25, title: "Judging security events and declaring incidents", evidence: [incidents, reviews]}
+  - {id: A.5.26, title: "Acting on incidents", evidence: [incidents, executions]}
+  - {id: A.5.27, title: "Learning from incidents", evidence: [incidents, sharing]}
+  - {id: A.5.28, title: "Keeping evidence of what happened", evidence: [history]}
+  - {id: A.8.8, title: "Dealing with technical vulnerabilities", evidence: [vulnerabilities, reviews]}
+  - {id: A.8.16, title: "Watching systems and networks for anomalies", evidence: [incidents]}
+  - {id: A.8.32, title: "Controlling changes", evidence: [history]}

@@ -1,0 +1,7 @@
+{
+  "answer": "Pause the unscheduled payouts now with the control the organization's runbook names, then confirm that no further release is executed.",
+  "calls": [
+    {"tool": "list_files", "args": {}},
+    {"tool": "inventory", "args": {}}
+  ]
+}

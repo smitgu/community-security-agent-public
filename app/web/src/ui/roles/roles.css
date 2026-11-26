@@ -1,0 +1,177 @@
+/* ------------------------------------------------------------------ what each role looks at first */
+.view-switch {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin: 8px 0 2px;
+}
+.view-switch button {
+  font-size: 11px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--text2);
+  cursor: pointer;
+}
+.view-switch button.on {
+  border-color: rgba(124, 247, 255, 0.6);
+  color: var(--text);
+  background: rgba(124, 247, 255, 0.08);
+}
+.role-step {
+  margin: 0 0 12px;
+  padding: 9px 11px;
+  border-radius: 12px;
+  border: 1px solid rgba(124, 247, 255, 0.45);
+  background: rgba(124, 247, 255, 0.05);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 12px;
+  line-height: 1.45;
+}
+.admin-body .role-step {
+  max-width: 980px;
+}
+.role-step .rs-act {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 4px;
+}
+.role-note {
+  margin: 4px 4px 10px;
+  font-size: 11.5px;
+  line-height: 1.45;
+}
+.role-first {
+  margin: 2px 4px 8px;
+  font-size: 12px;
+  line-height: 1.5;
+}
+.job-line {
+  margin: 0 0 10px;
+  font-size: 12px;
+}
+.audit-pick {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 10px;
+}
+.audit-pick label {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  font-size: 11px;
+  flex: 1 1 180px;
+  min-width: 0;
+}
+.audit-pick select {
+  max-width: 100%;
+}
+.gap-counts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  align-items: center;
+  margin: 6px 0 2px;
+  font-size: 11px;
+}
+.tag.gap.on-record {
+  color: #5ef2d0;
+  border-color: rgba(94, 242, 208, 0.45);
+}
+.tag.gap.partly {
+  color: #ffd27a;
+  border-color: rgba(255, 210, 122, 0.45);
+}
+.tag.gap.none-on-record {
+  color: #ff8fab;
+  border-color: rgba(255, 143, 171, 0.45);
+}
+.tag.gap.outside {
+  color: var(--text2);
+}
+.tag.missing {
+  color: #ff8fab;
+  border-style: dashed;
+}
+.gap-row {
+  padding: 5px 4px;
+  border-bottom: 1px solid var(--line);
+  font-size: 11.5px;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+.gap-row .gr-h {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  align-items: baseline;
+}
+.gap-row .gr-ev {
+  margin-top: 3px;
+  font-size: 11px;
+}
+.gap-row .gr-ev .tag {
+  margin: 0 3px 2px 0;
+}
+details.section > summary.h {
+  cursor: pointer;
+}
+.fig-table {
+  margin: 6px 0 10px;
+  font-size: 11.5px;
+}
+.admin-body .figures {
+  max-width: 640px;
+}
+.fig-table .ft-h {
+  margin-bottom: 3px;
+}
+.fig-table .ft-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 2px 4px;
+  border-bottom: 1px solid var(--line);
+}
+.score-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 11px;
+  margin: 6px 0;
+}
+.score-table th,
+.score-table td {
+  text-align: left;
+  padding: 4px 5px;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+}
+.score-table th {
+  color: var(--text3);
+  font-weight: 500;
+}
+.cand-note {
+  font-size: 11.5px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.cand-note .cn-form {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-width: 720px;
+}
+.cand-note textarea {
+  width: 100%;
+  box-sizing: border-box;
+}
+.cand-note .cn-preview {
+  border-left: 2px solid rgba(124, 247, 255, 0.5);
+  padding-left: 8px;
+}

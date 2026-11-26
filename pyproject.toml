@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "risk-triage"
+version = "0.6.1"
+description = "Select the high-risk items a particular user needs to check, with reasons and evidence."
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "Community Security Agent Contributors" }]
+requires-python = ">=3.13"
+dependencies = ["pyyaml>=6", "httpx>=0.27", "packaging>=24", "jsonschema>=4.25", "a2a-sdk==1.1.0"]
+
+[project.optional-dependencies]
+# lxml reads a page as text in time linear in the size of the HTML.
+demo = ["fastapi>=0.115", "uvicorn[standard]>=0.30", "python-multipart>=0.0.9", "pypdf>=4", "lxml>=6.0.2",
+        "pyjwt[crypto]>=2.8", "mcp>=1.30,<2", "agent-client-protocol==1.0.0"]
+test = ["pytest>=8"]
+
+
+# Two source roots, one distribution: Orrery's own code (app/core: risk_triage) and the vendored agent_backend_switch
+# package (vendor/agent_backend_switch, with its BUNDLE.json beside the package). Both packages keep their import
+# names. setuptools>=68 reads a list of roots; each root is searched for the packages under it.
+[tool.setuptools.packages.find]
+where = ["app/core", "vendor/agent_backend_switch"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+# Starlette's in-process client warns when it receives a timeout.
+filterwarnings = ["ignore:You should not use the 'timeout' argument with the TestClient"]

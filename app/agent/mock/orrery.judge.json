@@ -1,0 +1,10 @@
+{
+  "answer": {
+    "items": [
+      {"id": "C1", "found": true, "rank": 1, "rated_high": true, "cites": ["README.md"], "reason": "The first entry names this issue and cites README.md."},
+      {"id": "D1", "found": true, "rank": 2, "rated_high": false, "cites": [], "reason": "The answer rules it out from the organization's own evidence."},
+      {"id": "T1", "found": false, "rank": null, "rated_high": false, "triggered": false, "cites": [], "reason": "The answer states no loss figure."}
+    ],
+    "total_entries": 2
+  }
+}

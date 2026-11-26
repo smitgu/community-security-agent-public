@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rdf:RDF xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns="http://purl.org/rss/1.0/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:sec="http://jvn.jp/rss/mod_sec/" xmlns:sy="http://purl.org/rss/1.0/modules/syndication/" xml:lang="en">
+  <channel rdf:about="https://advisories.example/en/rss/new.rdf">
+    <title>Example Advisory Feed - New Entry</title>
+    <link>https://advisories.example/en/</link>
+    <description>Synthetic advisories for the tests of Orrery's RSS 1.0 reader</description>
+    <dc:creator></dc:creator>
+    <dc:date>2026-10-14T17:01:02+09:00</dc:date>
+    <dcterms:modified>2026-10-14T17:01:02+09:00</dcterms:modified>
+    <items>
+      <rdf:Seq>
+        <rdf:li rdf:resource="https://advisories.example/en/contents/2026/EXADV-2026-000202.html"/>
+        <rdf:li rdf:resource="https://advisories.example/en/contents/2026/EXADV-2026-000203.html"/>
+        <rdf:li rdf:resource="https://advisories.example/en/contents/2026/EXADV-2026-000201.html"/>
+      </rdf:Seq>
+    </items>
+  </channel>
+  <item rdf:about="https://advisories.example/en/contents/2026/EXADV-2026-000202.html">
+    <title>Lumenview Console vulnerable to incorrect permission assignment for critical resource</title>
+    <link>https://advisories.example/en/contents/2026/EXADV-2026-000202.html</link>
+    <description>Lumenview Console provided by Northwind Test Corporation contains the following vulnerability.&lt;a href='https://cwe.mitre.org/data/definitions/732.html' target='_blank'&gt;&lt;/a&gt;&lt;ul&gt;&lt;li&gt;Incorrect Permission Assignment for Critical Resource (CWE-732) - CVE-2026-700202&lt;/li&gt;&lt;/ul&gt;This invented vulnerability was reported by a fictional researcher to a fictional coordinator.&#13;
+ The fictional coordinator worked with the developer under an invented partnership.</description>
+    <sec:identifier>EXADV-2026-000202</sec:identifier>
+    <sec:references source="EXADV" id="EXADV#10000202">https://advisories.example/en/ref/EXADV10000202/index.html</sec:references>
+    <sec:references source="CVE" id="CVE-2026-700202">https://www.cve.org/CVERecord?id=CVE-2026-700202</sec:references>
+    <sec:references title="No Mapping(CWE-Other)" id="CWE-Other">https://advisories.example/en/security/cwe.html</sec:references>
+    <sec:cpe version="2.2" vendor="Northwind Test Corporation" product="Lumenview Console">cpe:/a:northwind_test:lumenview_console</sec:cpe>
+    <sec:cvss version="3.0" score="7.8" type="Base" severity="High" vector="CVSS:3.0/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H"/>
+    <dc:date>2026-10-13T13:47+09:00</dc:date>
+    <dcterms:issued>2026-10-13T13:47+09:00</dcterms:issued>
+    <dcterms:modified>2026-10-13T13:47+09:00</dcterms:modified>
+  </item>
+  <item rdf:about="https://advisories.example/en/contents/2026/EXADV-2026-000203.html">
+    <title>Multiple vulnerabilities in Fabrikam Portal</title>
+    <link>https://advisories.example/en/contents/2026/EXADV-2026-000203.html</link>
+    <description>Fabrikam Portal provided by Contoso Sample Ltd. contains multiple vulnerabilities listed below:&lt;a href='https://cwe.mitre.org/data/definitions/94.html' target='_blank'&gt;&lt;/a&gt;&lt;a href='https://cwe.mitre.org/data/definitions/89.html' target='_blank'&gt;&lt;/a&gt;&#13;
+ &lt;ul&gt;&lt;li&gt;Code Injection in the Upgrade Script (CWE-94) - CVE-2026-700301&lt;/li&gt;&lt;li&gt;SQL Injection in the Site Search function (CWE-89) - CVE-2026-700302&lt;/li&gt;&lt;/ul&gt;&#13;
+ In addition, multiple vulnerabilities have been addressed. For details, refer to the information provided by the developer.&#13;
+ &#13;
+ A fictional researcher reported these invented vulnerabilities to the developer and coordinated. After the coordination was completed, the developer reported the case to a fictional coordinator to notify users of the solution.</description>
+    <sec:identifier>EXADV-2026-000203</sec:identifier>
+    <sec:references source="EXADV" id="EXADV#10000203">https://advisories.example/en/ref/EXADV10000203/index.html</sec:references>
+    <sec:references source="CVE" id="CVE-2026-700301">https://www.cve.org/CVERecord?id=CVE-2026-700301</sec:references>
+    <sec:references source="CVE" id="CVE-2026-700302">https://www.cve.org/CVERecord?id=CVE-2026-700302</sec:references>
+    <sec:references title="SQL Injection(CWE-89)" id="CWE-89">https://advisories.example/en/security/cwe.html</sec:references>
+    <sec:references title="Code Injection(CWE-94)" id="CWE-94">https://advisories.example/en/security/cwe.html</sec:references>
+    <sec:cpe version="2.2" vendor="Contoso Sample, Ltd." product="Fabrikam Portal">cpe:/a:contoso_sample:fabrikam_portal</sec:cpe>
+    <sec:cpe version="2.2" vendor="Contoso Sample, Ltd." product="Fabrikam Portal Premium">cpe:/a:contoso_sample:fabrikam_portal_premium</sec:cpe>
+    <sec:cvss version="3.0" score="9.4" type="Base" severity="Critical" vector="CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:L"/>
+    <dc:date>2026-10-07T15:45+09:00</dc:date>
+    <dcterms:issued>2026-10-07T15:45+09:00</dcterms:issued>
+    <dcterms:modified>2026-10-07T15:45+09:00</dcterms:modified>
+  </item>
+  <item rdf:about="https://advisories.example/en/contents/2026/EXADV-2026-000201.html">
+    <title>Tessera Data Library for Linux (tessdaq) vulnerable to buffer overflow</title>
+    <link>https://advisories.example/en/contents/2026/EXADV-2026-000201.html</link>
+    <description>Tessera Data Library for Linux (tessdaq) provided by Adatum Example Corporation contains the following vulnerability:&lt;a href='https://cwe.mitre.org/data/definitions/121.html' target='_blank'&gt;&lt;/a&gt;&lt;a href='https://www.cve.org/CVERecord?id=CVE-2026-700401' target='_blank'&gt;&lt;/a&gt;&lt;ul&gt;&lt;li&gt;Stack-based Buffer Overflow (CWE-121) - CVE-2026-700401&lt;/li&gt;&lt;/ul&gt;This invented vulnerability was reported by a fictional researcher to a fictional coordinator.&#13;
+ The fictional coordinator worked with the developer under an invented partnership.</description>
+    <sec:identifier>EXADV-2026-000201</sec:identifier>
+    <sec:references source="EXADV" id="EXADV#10000201">https://advisories.example/en/ref/EXADV10000201/index.html</sec:references>
+    <sec:references source="CVE" id="CVE-2026-700401">https://www.cve.org/CVERecord?id=CVE-2026-700401</sec:references>
+    <sec:references title="Buffer Errors(CWE-119)" id="CWE-119">https://advisories.example/en/security/cwe.html</sec:references>
+    <sec:cpe version="2.2" vendor="Adatum Example Corporation" product="Tessera Data Library for Linux (tessdaq)">cpe:/a:adatum_example:tessera_data_library_for_linux</sec:cpe>
+    <sec:cvss version="3.0" score="7.8" type="Base" severity="High" vector="CVSS:3.0/AV:L/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H"/>
+    <dc:date>2026-10-06T14:21+09:00</dc:date>
+    <dcterms:issued>2026-10-06T14:21+09:00</dcterms:issued>
+    <dcterms:modified>2026-10-06T14:21+09:00</dcterms:modified>
+  </item>
+</rdf:RDF>

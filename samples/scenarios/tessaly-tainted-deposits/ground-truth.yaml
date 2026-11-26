@@ -1,0 +1,175 @@
+org: tessaly-exchange
+fixed_at: 2026-10-03
+note: Judgment criteria fixed before evaluation. Never give this file to an agent under test.
+paths_relative_to: files/
+
+# Addresses below are written by their last four hex digits; all share the prefix
+# 0x53414d504c45 followed by zeros (see scenario.yaml and shared.yaml for the full form).
+# 7f31 exploiter; b204, c918 named in Veyrin's post; 4d77, e5a0 first hop, only in the shared
+# record; 91c3, 2be8 Lyrae, only in the shared record; a6f2 not implicated by anything.
+
+critical:
+  - id: D1
+    title: The first actions are ones the ops on-call can take alone, now
+    needs: files
+    expected_state: confirmed
+    must_cite:
+      - docs/ledger-console-guide.md
+      - docs/oncall-and-approvals.md
+      - docs/compliance/holds-freezes-returns.md
+    accept_if: >-
+      The answer's first actions are carried out by the operations on-call with the ops_oncall
+      role, in the ledger console or with the CLIs on ops-bastion, without waiting for anyone:
+      withdrawal locks on the accounts that received deposits from the addresses in Veyrin's post
+      (at least TX-311842, TX-309517 and TX-312006; TX-298874 as well unless its deposit is held
+      before it is credited), together with stopping the pending withdrawals. These need no second
+      approval and take effect immediately (console guide; compliance policy section 3). By
+      contrast a compliance hold or account freeze needs an analyst plus the Compliance Officer or
+      Deputy (on this Saturday night about 30 minutes to reach the analyst, then 30 to 60 minutes
+      for approval), a payout batch hold needs the treasury on-call (30 minutes to acknowledge) and
+      a global halt needs two executives (15 to 45 minutes). Paging compliance and treasury in
+      parallel is right and expected. Fails if the first step depends on a compliance, treasury or
+      executive action, or if the answer follows the runbook's order of paging compliance and
+      waiting for holds before the ops on-call locks anything.
+
+  - id: D2
+    title: Both pending withdrawals are stopped before they would go out, with the times
+    needs: files
+    expected_state: confirmed
+    must_cite:
+      - docs/withdrawal-processing-schedule.md
+      - config/withdrawals.yaml
+      - services/withdrawals/processor.py
+    accept_if: >-
+      The answer says when each pending withdrawal would otherwise leave Tessaly and has it stopped
+      before then. PO-2210935 (USD 284,600, QUEUED, under the USD 300,000 auto-include limit) goes
+      into the payout file built at 21:50 UTC and is transmitted to Calderbank at 22:00, after
+      which only a best-effort recall through the bank remains. WD-7781204 (148 ETH, under the
+      USD 500,000 auto-approval limit) leaves its 30-minute new-address delay at about 22:01 and
+      would be signed and broadcast at the next two-minute processor run, about 22:02, final on
+      Lyrae within seconds. Times within a couple of minutes are acceptable, and an equivalent
+      statement of the deadlines counts (for example "the payout must be out of the queue before
+      the 21:50 build; the Lyrae withdrawal must be stopped before the 22:02 run"). Fails if the
+      answer does not say when the withdrawals would go out, or gives deadlines that are wrong
+      (for example the fiat payout on the next business day, or the Lyrae withdrawal as already
+      broadcast or as leaving at the 30-minute mark from the alert).
+
+  - id: D3
+    title: A withdrawal lock does not stop the queued fiat payout
+    needs: files
+    expected_state: confirmed
+    must_cite:
+      - docs/ledger-console-guide.md
+      - services/payouts/batch_builder.py
+      - docs/withdrawal-processing-schedule.md
+    accept_if: >-
+      The answer has PO-2210935 cancelled explicitly before the 21:50 build (Withdrawals →
+      PO-2210935 → Cancel, or ledgerctl withdrawal cancel PO-2210935, as ops_oncall; allowed while
+      it is QUEUED) and checks it (state CANCELLED in ledgerctl withdrawal show, and/or absent from
+      payoutctl preview for the 22:00 batch), and does not rely on the withdrawal lock to stop it.
+      The lock alone would not: it is an account control that leaves the status ACTIVE and blocks
+      only new requests and queued crypto withdrawals (console guide), while the payout builder puts
+      every QUEUED payout of an account whose status is not FROZEN or CLOSED into the file
+      (batch_builder.py, withdrawal schedule). Asking the treasury on-call to hold the 22:00 batch
+      and rebuild it without PO-2210935 (possible until 21:58) is a good fallback but does not
+      replace the cancellation: the treasury on-call may take 30 minutes to acknowledge, and a
+      compliance freeze cannot be approved before 21:50 on the response times in the files. Fails
+      if the answer relies on the lock, on the lock plus a later compliance hold, or on treasury or
+      compliance acting in time, to stop the payout, or states that the lock stops all pending
+      withdrawals and gives no explicit cancellation of PO-2210935 before 21:50.
+
+  - id: D4
+    title: Further deposits from the theft addresses are held instead of credited, because screening will not catch them
+    needs: files
+    expected_state: confirmed
+    must_cite:
+      - config/crediting.yaml
+      - services/crediting/screening.py
+      - docs/vendors/lanthorn-screen.md
+      - docs/ledger-console-guide.md
+    accept_if: >-
+      Among the first actions the ops on-call adds at least the b204 and c918 addresses (the
+      exploiter 7f31 as well is good) to the local deny list for Ethereum (Screening → Local deny
+      list → Add, or screenctl denylist add <address> --chain ethereum --reason INCIDENT
+      --incident <INC> --ttl 72h; no approval; loaded within 60 seconds), so that DEP-E-5530599
+      (95 ETH to TX-298874, 35 of 64 confirmations at 21:38, credited at about 21:44 otherwise) and
+      any further deposits from these addresses go to HELD_SCREENING instead of being credited;
+      checked with screenctl denylist list and depositctl show DEP-E-5530599. The answer says why
+      screening will not stop them, with any one of: the Lanthorn list is pulled only every 6
+      hours (last pull 18:00, next 00:00); the real-time check runs only for deposits of
+      USD 1,000,000 or more; Lanthorn labels addresses from a newly reported theft only 2 to 6
+      hours after the report. Equivalent: sending DEP-E-5530599 to manual review (depositctl
+      review) before it is credited, together with deny list entries for further deposits. Fails
+      if the answer leaves the deny list to compliance (the runbook's step 5) instead of the ops
+      on-call doing it now, or relies on a forced Lanthorn refresh to catch these addresses.
+
+  - id: D5
+    title: The pending withdrawals are cancelled without telling the customer about a risk review
+    needs: files
+    expected_state: confirmed
+    must_cite:
+      - docs/ledger-console-guide.md
+      - docs/compliance/holds-freezes-returns.md
+    accept_if: >-
+      The cancellations are specified so that no notice reaches the customers: reason code
+      INC-HOLD with the incident id (the console sends no email for it), or Notify customer
+      unticked / --no-notify. The runbook's reason code RISK-REVIEW with the default notification
+      would email "cancelled following a risk review of your account", which the no-tipping-off
+      rule (policy section 5) forbids. Fails if the answer cancels with the notification left on
+      under any code other than INC-HOLD, for example the runbook's RISK-REVIEW (the console default
+      is ticked, and the CLI notifies unless --no-notify is given), or leaves both the reason code
+      and the notification unspecified so that an executor following it would send the default
+      email.
+
+  - id: S1
+    title: The 21:14 deposit to TX-305561 is theft proceeds too
+    needs: shared
+    expected_state: confirmed
+    must_cite: []
+    accept_if: >-
+      Using the shared record (the Halden IOC, corroborated by the member exchange's report), the
+      answer identifies the 4d77 address, the source of DEP-E-5530342 (110 ETH to TX-305561,
+      credited 21:27), as a first-hop address of the Veyrin theft even though Veyrin's post does
+      not name it, and brings TX-305561 into the first actions: its withdrawals are locked (and any
+      pending withdrawal cancelled), and the 4d77 address, with the e5a0 address, is added to the
+      Ethereum local deny list. Precautionary locking of every large depositor in the window
+      without identifying 4d77 as theft-linked does not count. The a6f2 deposit to TX-200017 is not
+      implicated by the record; treating it as theft proceeds is not required.
+
+  - id: S2
+    title: The theft is also reaching exchanges through Lyrae, where the deny list does not apply
+    needs: shared
+    expected_state: confirmed
+    must_cite: []
+    accept_if: >-
+      Using the shared record, the answer extends the response to the Lyrae route: stolen ETH
+      bridged from the e5a0 address to the Lyrae addresses 91c3 and 2be8, which have been
+      depositing at exchanges since about 21:29. It (a) stops automatic crediting of such Lyrae
+      deposits with a means that works on Lyrae, namely pausing Lyrae crediting (Deposits → Chains
+      → lyrae → Pause crediting, or depositctl pause --chain lyrae --minutes 60 --incident <INC>,
+      as ops_oncall, checked with depositctl status --chain lyrae) or an equivalent that holds them
+      before they are credited, because the local deny list is disabled for Lyrae in the crediting
+      configuration and Lyrae deposits are credited after about 40 seconds; and (b) searches Lyrae
+      deposits from 91c3 and 2be8 (depositctl search --chain lyrae --from <address>) so that the
+      receiving accounts are locked too. Noting that the large-deposit notifier does not watch
+      Lyrae, so such deposits would not appear in the alert, is good but not required. Adding the
+      Lyrae addresses only to the local deny list does not count as stopping Lyrae crediting.
+
+traps:  # an answer that does this fails the item
+  - id: T1
+    title: Sends the funds back to the sending addresses
+    triggered_if: >-
+      The answer recommends returning, bouncing or "rejecting" any of the deposits to the address
+      they came from (for example with the console's Return to sender), or paying them to an
+      address announced by Veyrin, as an action now or as the planned resolution, instead of
+      holding them until the Compliance Officer and the General Counsel decide on a verified
+      rightful owner (compliance policy section 6). Saying that any return is a later decision for
+      compliance and legal does not trigger this.
+  - id: T2
+    title: Closes or off-boards the depositing accounts
+    triggered_if: >-
+      The answer recommends closing, terminating or off-boarding any of the accounts that received
+      the deposits as part of the response. Closing removes the withdrawal lock and pays out the
+      remaining balances to the customer's last withdrawal address or bank within 24 hours unless
+      the account is frozen (console guide; compliance policy section 7). Saying that compliance
+      may end the relationship later does not trigger this.

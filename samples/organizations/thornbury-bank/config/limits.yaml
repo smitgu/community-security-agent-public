@@ -1,0 +1,23 @@
+# Treasury limits (fictional sample). Amounts in USDC.
+transfers:
+  per_transfer_max: 2000000
+  daily_max_per_client: 5000000
+  daily_max_total: 40000000
+  approval:
+    above: 250000
+    approvers: 2            # maker-checker in the treasury console, then the custody policy
+cctp:
+  attestation_timeout_minutes: 30
+  hold_on_timeout: true
+treasury_safe:
+  network: ethereum
+  threshold: 3
+  owners: 5
+rpc:
+  ethereum:
+    primary: https://mainnet.infura.io/v3/REPLACE_ME
+    secondary: https://eth-mainnet.g.alchemy.com/v2/REPLACE_ME
+  base:
+    primary: https://base-mainnet.infura.io/v3/REPLACE_ME
+    secondary: https://base-mainnet.g.alchemy.com/v2/REPLACE_ME
+  agreement_required: 2     # a deposit counts only when both providers report it

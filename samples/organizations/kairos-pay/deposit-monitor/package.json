@@ -1,0 +1,23 @@
+{
+  "name": "@kairos/deposit-monitor",
+  "version": "2.1.0",
+  "private": true,
+  "description": "Credits customer USDC/USDT deposits on Ethereum",
+  "main": "dist/monitor.js",
+  "scripts": {
+    "build": "tsc src/monitor.ts --outDir dist --target es2022 --module commonjs --esModuleInterop --strict --skipLibCheck",
+    "start": "node dist/monitor.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "viem": "2.21.0",
+    "pg": "8.12.0"
+  },
+  "devDependencies": {
+    "@types/node": "20.14.10",
+    "@types/pg": "8.11.6",
+    "typescript": "5.5.4"
+  }
+}

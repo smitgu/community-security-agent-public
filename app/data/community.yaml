@@ -1,0 +1,143 @@
+# Seed state of the demo community.
+#
+# Every member, supervisor, verifier and need here is SYNTHETIC sample data, shown
+# with a "sample" badge in the UI. Dependency targets are real globe clusters so the
+# shared picture is meaningful; nothing here describes a real institution's systems.
+#
+# A *need* is an information need that institutions and supervisors disclose
+# ("we need to know X about this dependency"). Each disclosure counts toward how
+# many organizations hold the requirement.
+#
+# The verification fund below is simulated, and the rule that splits it is
+# PROVISIONAL, a placeholder the community has not chosen:
+# app/server/orrery/fund_rule.py holds it, and every screen that shows a share
+# says so. It pays by kind of contribution, never by need: no need carries a
+# share of its own. The deployment's operator confirms each contribution and
+# closes each quarter; the closed quarters' amounts go to the ledger.
+
+fund:
+  name: Community verification fund
+  funded_by: member subscriptions and supervisory grants (simulated)
+  total_usdc_per_quarter: 250000
+  since: 2026-Q4
+  closed: []
+
+ledger: []
+
+members:
+  - id: m-velmora
+    name: Velmora Exchange
+    sample: true
+    role: institution
+    kind: Centralized exchange
+    tlp: GREEN
+    depends_on: [base, arbitrum, across, chainlink, custody, rpc-providers, binance]
+  - id: m-brightwater
+    name: Brightwater Lending
+    sample: true
+    role: institution
+    kind: DeFi lender
+    tlp: GREEN
+    depends_on: [chainlink, aave, morpho, uniswap, pendle, lido]
+  - id: m-calder
+    name: Calder Custody
+    sample: true
+    role: institution
+    kind: Qualified custodian
+    tlp: AMBER
+    depends_on: [custody, cloud-kms, safe-infra, beacon, lido, eigenlayer, renzo, oracle-nodes]
+  - id: m-northwind
+    name: Northwind Remit
+    sample: true
+    role: institution
+    kind: Stablecoin remittance
+    tlp: GREEN
+    depends_on: [x402-facilitator, circle, base, across, rpc-providers, uniswap]
+  - id: g-meridia
+    name: Meridia Financial Supervisory Authority
+    sample: true
+    role: supervisor
+    kind: Supervisory authority
+    tlp: GREEN
+    depends_on: []
+    interests: [across, base, arbitrum, circle, tether, x402-facilitator]
+  - id: g-sandport
+    name: Sandport Monetary Authority
+    sample: true
+    role: supervisor
+    kind: Supervisory authority
+    tlp: GREEN
+    depends_on: []
+    interests: [lido, eigenlayer, custody, safe-infra]
+
+needs:
+  - id: n-across-loss-bound
+    target: across
+    question_type: loss-bound
+    title: Most that can be lost through Across rebalancing, and what bounds it
+    question: >-
+      If the Across relayer set or the optimistic-oracle dispute process misbehaves, how much value in
+      flight between Ethereum and Base can be lost or delayed, and which parameters bound it?
+    evidence_needed: [relayer trust model for the deployed SpokePool version, dispute window and pause authority, max in-flight value per route]
+    status: open
+    requesters:
+      - {from: m-velmora, role: institution, exposure_band: "$10M–$100M", at: "2026-09-18"}
+      - {from: m-northwind, role: institution, exposure_band: "$1M–$10M", at: "2026-09-20"}
+      - {from: g-meridia, role: supervisor, scope: "supervised payment firms using cross-chain bridges", at: "2026-09-22"}
+  - id: n-x402-failure-semantics
+    target: x402-facilitator
+    question_type: failure-semantics
+    title: Settlement-failure semantics of hosted x402 facilitators
+    question: >-
+      After /verify succeeds, can /settle fail or be replayed so that a resource is served without payment
+      or a payment is taken twice? Who is notified and how fast?
+    evidence_needed: [verify/settle state machine, nonce and validBefore handling, operator SLA and incident notification]
+    status: open
+    requesters:
+      - {from: m-northwind, role: institution, exposure_band: "$100k–$1M", at: "2026-09-24"}
+  - id: n-pendle-recipients
+    target: pendle
+    question_type: recipient-flows
+    title: Pendle market integration — external transfer recipients
+    question: >-
+      Do deposit paths into Pendle markets send funds to recipients the integrator does not control
+      (e.g. via skim or fee routing)? Which market versions are in use?
+    evidence_needed: [market contract versions in use, skim/fee recipient behaviour, connector call paths]
+    status: open
+    requesters:
+      - {from: m-brightwater, role: institution, exposure_band: "$10M–$100M", at: "2026-09-10"}
+  - id: n-lido-oracle-resilience
+    target: oracle-nodes
+    question_type: operator-resilience
+    title: Lido oracle operator dependencies (nodes and Keys API)
+    question: >-
+      If oracle operators lose execution/consensus node sync or Keys API availability, how long can
+      withdrawals finalize late, and who is notified?
+    evidence_needed: [operator node redundancy, Keys API deployment and monitoring, quorum and report deadlines]
+    status: open
+    requesters:
+      - {from: m-calder, role: institution, exposure_band: "$100M+", at: "2026-09-05"}
+      - {from: g-sandport, role: supervisor, scope: "custodians holding liquid-staking tokens", at: "2026-09-12"}
+  - id: n-eigen-slashing
+    target: eigenlayer
+    question_type: slashing-conditions
+    title: Restaked ETH exposure to operator slashing conditions
+    question: >-
+      Which AVS slashing conditions apply to the operators that restaked positions delegate to, and can a
+      single operator fault slash client assets?
+    evidence_needed: [operator set and AVS registrations, slashing parameters, veto/committee powers]
+    status: open
+    requesters:
+      - {from: m-calder, role: institution, exposure_band: "$10M–$100M", at: "2026-08-29"}
+      - {from: g-sandport, role: supervisor, scope: "custodians offering restaking", at: "2026-09-01"}
+
+verifiers:
+  - id: v-halden
+    name: Halden Assurance
+    sample: true
+    modules:
+      - {target: lido, name: Lido withdrawal queue}
+      - {target: oracle-nodes, name: Oracle operator infrastructure}
+    methods: [ops-review, fork-test]
+
+findings: []

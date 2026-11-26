@@ -1,0 +1,50 @@
+# coin-payout configuration (prod-a, namespace payments-coin)
+# Owner: Payments Engineering. Limit and address-book changes need two Treasury reviewers.
+
+network:
+  name: ostra-mainnet                      # fictional EVM chain
+  rpc_url_ref: vaultmere://payments/coin/ostra-rpc
+  confirmations: 12
+
+token:
+  symbol: VRUSD                             # fictional USD stablecoin, issuer Verrin Digital
+  contract: "0x0000000000000000000000000000000000005D01"   # synthetic
+  decimals: 6
+
+hot_wallet:
+  address: "0xCA1DE50000000000000000000000000000000001"     # synthetic
+  signer: hsm://coin-hot-1                 # HSM partition; the key never leaves the HSM
+
+webhook:
+  host: hooks.caldertrust.example
+  path: /lumbrook/coin
+  secret_ref: vaultmere://payments/lumbrook/webhook-secret-coin
+  accept_events: [payout.item.released]
+
+lumbrook:
+  base_url: https://api.lumbrook.example/v2
+  org_id: org_calder_7731
+  key_id: kid_calder_coin_01               # payouts:confirm, payouts:read
+  secret_ref: vaultmere://payments/lumbrook/coin-key
+
+queue:
+  db_ref: vaultmere://payments/coin/db-url # coin-db (Postgres), table coin_jobs
+  cool_off_minutes: 20                     # from receipt of the released item to signing
+  signer_poll_seconds: 10
+
+limits:
+  per_transfer_vrusd: 25000
+  daily_vrusd: 250000
+
+address_book: config/address-book.yaml
+address_fallback:
+  lumbrook_verified_wallet: true           # INT-512; see src/worker.py resolve_address()
+
+screening:
+  list_ref: vaultmere://payments/coin/screening-list   # internal denylist, refreshed hourly
+
+ops:
+  cli: coinctl                             # installed on ops-bastion-1.prod.caldertrust.example
+  roles:
+    coin-operator: [queue status, queue pause, queue resume, job list]
+    coin-approver: [job cancel, limits]

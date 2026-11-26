@@ -1,0 +1,345 @@
+{
+  "scan": "dependency scan, direct dependencies",
+  "database": "OSV.dev",
+  "generated": "2026-09-30",
+  "summary": {
+    "HIGH": 5,
+    "MODERATE": 16,
+    "LOW": 1
+  },
+  "findings": [
+    {
+      "ecosystem": "npm",
+      "package": "@openzeppelin/contracts",
+      "installed": "4.7.0",
+      "manifest": "contracts/package.json",
+      "id": "GHSA-4g63-c64m-25w9",
+      "aliases": [
+        "CVE-2022-31172"
+      ],
+      "severity": "HIGH",
+      "summary": "OpenZeppelin Contracts's SignatureChecker may revert on invalid EIP-1271 signers",
+      "fixed_in": [
+        "4.7.1"
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "package": "@openzeppelin/contracts",
+      "installed": "4.7.0",
+      "manifest": "contracts/package.json",
+      "id": "GHSA-4h98-2769-gh6h",
+      "aliases": [
+        "CVE-2022-35961"
+      ],
+      "severity": "HIGH",
+      "summary": "OpenZeppelin Contracts vulnerable to ECDSA signature malleability",
+      "fixed_in": [
+        "4.7.3"
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "package": "@openzeppelin/contracts",
+      "installed": "4.7.0",
+      "manifest": "contracts/package.json",
+      "id": "GHSA-93hq-5wgc-jc82",
+      "aliases": [
+        "CVE-2023-30542"
+      ],
+      "severity": "HIGH",
+      "summary": "GovernorCompatibilityBravo may trim proposal calldata",
+      "fixed_in": [
+        "4.8.3"
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "package": "@openzeppelin/contracts",
+      "installed": "4.7.0",
+      "manifest": "contracts/package.json",
+      "id": "GHSA-qh9x-gcfh-pcrw",
+      "aliases": [
+        "CVE-2022-31170"
+      ],
+      "severity": "HIGH",
+      "summary": "OpenZeppelin Contracts's ERC165Checker may revert instead of returning false",
+      "fixed_in": [
+        "4.7.1"
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "package": "@openzeppelin/contracts",
+      "installed": "4.7.0",
+      "manifest": "contracts/package.json",
+      "id": "GHSA-xrc4-737v-9q75",
+      "aliases": [
+        "CVE-2022-31198"
+      ],
+      "severity": "HIGH",
+      "summary": "OpenZeppelin Contracts's GovernorVotesQuorumFraction updates to quorum may affect past defeated proposals",
+      "fixed_in": [
+        "4.7.2"
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "package": "@openzeppelin/contracts",
+      "installed": "4.7.0",
+      "manifest": "contracts/package.json",
+      "id": "GHSA-5h3x-9wvq-w4m2",
+      "aliases": [
+        "CVE-2023-34234"
+      ],
+      "severity": "MODERATE",
+      "summary": "OpenZeppelin Contracts's governor proposal creation may be blocked by frontrunning",
+      "fixed_in": [
+        "4.9.1"
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "package": "@openzeppelin/contracts",
+      "installed": "4.7.0",
+      "manifest": "contracts/package.json",
+      "id": "GHSA-7grf-83vw-6f5x",
+      "aliases": [
+        "CVE-2022-35915"
+      ],
+      "severity": "MODERATE",
+      "summary": "OpenZeppelin Contracts ERC165Checker unbounded gas consumption",
+      "fixed_in": [
+        "4.7.2"
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "package": "@openzeppelin/contracts",
+      "installed": "4.7.0",
+      "manifest": "contracts/package.json",
+      "id": "GHSA-9j3m-g383-29qr",
+      "aliases": [
+        "CVE-2022-35916"
+      ],
+      "severity": "MODERATE",
+      "summary": "OpenZeppelin Contracts's Cross chain utilities for Arbitrum L2 see EOA calls as cross chain calls",
+      "fixed_in": [
+        "4.7.2"
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "package": "@openzeppelin/contracts",
+      "installed": "4.7.0",
+      "manifest": "contracts/package.json",
+      "id": "GHSA-9vx6-7xxf-x967",
+      "aliases": [
+        "CVE-2024-27094"
+      ],
+      "severity": "MODERATE",
+      "summary": "OpenZeppelin Contracts base64 encoding may read from potentially dirty memory",
+      "fixed_in": [
+        "4.9.6",
+        "5.0.2"
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "package": "@openzeppelin/contracts",
+      "installed": "4.7.0",
+      "manifest": "contracts/package.json",
+      "id": "GHSA-g4vp-m682-qqmp",
+      "aliases": [
+        "CVE-2023-40014"
+      ],
+      "severity": "MODERATE",
+      "summary": "OpenZeppelin Contracts vulnerable to Improper Escaping of Output",
+      "fixed_in": [
+        "4.9.3"
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "package": "@openzeppelin/contracts",
+      "installed": "4.7.0",
+      "manifest": "contracts/package.json",
+      "id": "GHSA-mx2q-35m2-x2rh",
+      "aliases": [
+        "CVE-2023-30541"
+      ],
+      "severity": "MODERATE",
+      "summary": "OpenZeppelin Contracts TransparentUpgradeableProxy clashing selector calls may not be delegated",
+      "fixed_in": [
+        "4.8.3"
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "package": "@openzeppelin/contracts",
+      "installed": "4.7.0",
+      "manifest": "contracts/package.json",
+      "id": "GHSA-wprv-93r4-jj2p",
+      "aliases": [
+        "CVE-2023-34459"
+      ],
+      "severity": "MODERATE",
+      "summary": "OpenZeppelin Contracts using MerkleProof multiproofs may allow proving arbitrary leaves for specific trees",
+      "fixed_in": [
+        "4.9.2"
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "package": "express",
+      "installed": "4.17.1",
+      "manifest": "portal/package-lock.json",
+      "id": "GHSA-rv95-896h-c2vc",
+      "aliases": [
+        "CVE-2024-29041"
+      ],
+      "severity": "MODERATE",
+      "summary": "Express.js Open Redirect in malformed URLs",
+      "fixed_in": [
+        "4.19.2",
+        "5.0.0-beta.3"
+      ]
+    },
+    {
+      "ecosystem": "PyPI",
+      "package": "jinja2",
+      "installed": "3.1.2",
+      "manifest": "recon-worker/requirements.txt",
+      "id": "GHSA-cpwx-vrp4-4pq7",
+      "aliases": [
+        "CVE-2025-27516"
+      ],
+      "severity": "MODERATE",
+      "summary": "Jinja2 vulnerable to sandbox breakout through attr filter selecting format method",
+      "fixed_in": [
+        "3.1.6"
+      ]
+    },
+    {
+      "ecosystem": "PyPI",
+      "package": "jinja2",
+      "installed": "3.1.2",
+      "manifest": "recon-worker/requirements.txt",
+      "id": "GHSA-gmj6-6f8f-6699",
+      "aliases": [
+        "CVE-2024-56201"
+      ],
+      "severity": "MODERATE",
+      "summary": "Jinja has a sandbox breakout through malicious filenames",
+      "fixed_in": [
+        "3.1.5"
+      ]
+    },
+    {
+      "ecosystem": "PyPI",
+      "package": "jinja2",
+      "installed": "3.1.2",
+      "manifest": "recon-worker/requirements.txt",
+      "id": "GHSA-h5c8-rqwp-cp95",
+      "aliases": [
+        "CVE-2024-22195"
+      ],
+      "severity": "MODERATE",
+      "summary": "Jinja vulnerable to HTML attribute injection when passing user input as keys to xmlattr filter",
+      "fixed_in": [
+        "3.1.3"
+      ]
+    },
+    {
+      "ecosystem": "PyPI",
+      "package": "jinja2",
+      "installed": "3.1.2",
+      "manifest": "recon-worker/requirements.txt",
+      "id": "GHSA-h75v-3vvj-5mfj",
+      "aliases": [
+        "CVE-2024-34064"
+      ],
+      "severity": "MODERATE",
+      "summary": "Jinja vulnerable to HTML attribute injection when passing user input as keys to xmlattr filter",
+      "fixed_in": [
+        "3.1.4"
+      ]
+    },
+    {
+      "ecosystem": "PyPI",
+      "package": "jinja2",
+      "installed": "3.1.2",
+      "manifest": "recon-worker/requirements.txt",
+      "id": "GHSA-q2x7-8rv6-6q7h",
+      "aliases": [
+        "CVE-2024-56326"
+      ],
+      "severity": "MODERATE",
+      "summary": "Jinja has a sandbox breakout through indirect reference to format method",
+      "fixed_in": [
+        "3.1.5"
+      ]
+    },
+    {
+      "ecosystem": "PyPI",
+      "package": "requests",
+      "installed": "2.31.0",
+      "manifest": "recon-worker/requirements.txt",
+      "id": "GHSA-9hjg-9r4m-mvj7",
+      "aliases": [
+        "CVE-2024-47081"
+      ],
+      "severity": "MODERATE",
+      "summary": "Requests vulnerable to .netrc credentials leak via malicious URLs",
+      "fixed_in": [
+        "2.32.4"
+      ]
+    },
+    {
+      "ecosystem": "PyPI",
+      "package": "requests",
+      "installed": "2.31.0",
+      "manifest": "recon-worker/requirements.txt",
+      "id": "GHSA-9wx4-h78v-vm56",
+      "aliases": [
+        "CVE-2024-35195"
+      ],
+      "severity": "MODERATE",
+      "summary": "Requests `Session` object does not verify requests after making first request with verify=False",
+      "fixed_in": [
+        "2.32.0"
+      ]
+    },
+    {
+      "ecosystem": "PyPI",
+      "package": "requests",
+      "installed": "2.31.0",
+      "manifest": "recon-worker/requirements.txt",
+      "id": "GHSA-gc5v-m9x4-r6x2",
+      "aliases": [
+        "CVE-2026-25645"
+      ],
+      "severity": "MODERATE",
+      "summary": "Requests has Insecure Temp File Reuse in its extract_zipped_paths() utility function",
+      "fixed_in": [
+        "2.33.0"
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "package": "express",
+      "installed": "4.17.1",
+      "manifest": "portal/package-lock.json",
+      "id": "GHSA-qw6h-vgh9-j6wx",
+      "aliases": [
+        "CVE-2024-43796"
+      ],
+      "severity": "LOW",
+      "summary": "express vulnerable to XSS via response.redirect()",
+      "fixed_in": [
+        "4.20.0",
+        "5.0.0"
+      ]
+    }
+  ]
+}

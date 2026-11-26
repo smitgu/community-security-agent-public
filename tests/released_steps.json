@@ -1,0 +1,53 @@
+{
+ "community": {
+  "0001_baseline": "0c11d8c0a5142a1a04b1a94cdfa2244f77567ba35d575b06b9ec764855c24f97",
+  "0002_verdicts_say_whether_first_party": "2da67dff4cc0064b6c5f61f6e838288085e5fce82ef7f0d0e5d988a75827de4a",
+  "0003_partial_results_leave_needs_open": "4894840939cfed3d5f2b15d681133f819fcc414b98adffe5d0ba87a77e820a78",
+  "0004_fund_by_contribution_type": "007443d3463105abc1f39cd27da25838ebad66784a334bfe6a0b9e4d6dec7ea7",
+  "0005_withdrawal_history": "f68555f68ece28918f87f9fe277f7e3ee8a9ab77e2390ebbbfd2239f2fea8fc8",
+  "0006_private_need_topics": "1fb626e673b1b8ad08ce0e0871cc478a13700b5f98f498dd97ec579f91268ab5"
+ },
+ "orgs": {
+  "0001_baseline": "bf3ee300ca9587aefe7b30b40fd56d51a5b312f93097b229bba5c55761e21e06",
+  "0002_waiting_drafts": "0b7170145f3ea19f65653a9ecdcda3be4a91e401e5124e6163d281d1cf63b5b7",
+  "0003_steps_prepared_not_executed": "6f5370817506c1ac2b4282ce190b7e07af7020858a5bb592d3fc2d4687437651",
+  "0004_verdicts_say_whether_first_party": "5ca5b56aec25dcb8f0a7987ad0c44f9dca0bea478b07c6703f23e198d2d110f2",
+  "0005_drafts_set_aside_say_what_they_were": "4b236f73ac4b4d0e3a33a1e9ef9975c4f780bc1a5710ae73ec39626ea30479ef",
+  "0006_personal_conversations": "f65d59606b39006d9f73c3257cff313fcdfad3f16b7b71517c64b684adff3eb4",
+  "0007_conversation_undo_receipts": "a8f8e8bda76196858ae29ec25e42fe330f9cae8d47927a3dce676d9204ca877b",
+  "0008_named_task_history": "0766335f4d08a12ad188aa5eb8c14e2393ee345a9fa4b25bacffe20f8de589d7",
+  "0009_platform_resolution": "1961c4226d14abcdcbd1f058813a8447e33ef958edbd42ce7c88a0a4690f41eb",
+  "0010_disclosure_request_model": "981100dee31c2820b51bcdc7e5985069222ded6dd807641ef901b4fc7d0a6bc9"
+ },
+ "registry": {
+  "0001_baseline": "33f4f62317a2472b26b43ce2fba701ea0fec081733edb11dd462fdc5d62d7477"
+ },
+ "history": {
+  "0001_baseline": "26c7ab019008c88858dcce86ac32632cb39e3598237ade3eb8f5b2087088b24c",
+  "0002_fund_decisions": "a0434fc108546ba062ad0b9d74725fa134b7c6aa11d6bb680b043b09a0466e54"
+ },
+ "detections": {
+  "0001_baseline": "ff0f09d014314d67db5a6af1eb59d2a4f232081547f25b64632cb27d51a5a410"
+ },
+ "reports": {
+  "0001_baseline": "cacd2ef17fbeb0eeac8f8bd363251182c07cd54126d62006dc73d2efcf13b2ec"
+ },
+ "documents": {
+  "0001_baseline": "69dd3649987fb3981e37e2f9025c163629bf1b3af897b6747d55756787fcf50a"
+ },
+ "race": {
+  "0001_baseline": "363d05dea5334a00108297d6a6ad116ee14c8ffa9ba3a73f9a180d98b8c9da66"
+ },
+ "identity": {
+  "0001_baseline": "9f1b5e462c3f601a6d86e05ceff8b38d0388511cb8e2bb6bc0fae74c49dd6941",
+  "0002_backend_is_platform": "c435d4554ea62f2568a9174603b2c8d200a59db4a1907e923642dfcef86fa8d3"
+ },
+ "cache": {
+  "0001_baseline": "7f3f7fb0ef2ce141b3a88188e67262d561a28f9115b5c942b818725c339a6e1b"
+ },
+ "publication": {
+  "0001_baseline": "671cd2200ba8bc40a6153238ce97e568b3e21c5b8e588bf42983e2737a7b1cfc",
+  "0002_import_owned_agent_metadata": "ec470fa4c8a838ac3a0e93871dfbc7df6d20fc6a15ab2b216ed43521df780e0d",
+  "0003_record_owner": "af2058e3cf5d5eae8e927cf32f8621b99591fb8e6d19852d5ecb72e7d3f8c673"
+ }
+}

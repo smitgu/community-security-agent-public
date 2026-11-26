@@ -1,0 +1,153 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Standards Input Report, draft 0.1",
+  "description": "What a community that shares security information reports from its own operation to those who write, maintain or assess standards: the use of each standard, examples of what no standard could carry, and members' notes. The rules a schema cannot check (how records are counted, the privacy rules) are in the specification beside this file.",
+  "type": "object",
+  "required": ["format", "version", "generated", "tlp", "threshold", "entries", "examples", "notes"],
+  "properties": {
+    "format": {
+      "const": "standards-input-report",
+      "description": "Marks the document as a Standards Input Report."
+    },
+    "version": {
+      "const": "0.1",
+      "description": "The version of the specification that the report follows."
+    },
+    "generated": {
+      "type": "string",
+      "format": "date-time",
+      "description": "When the report was written: an RFC 3339 timestamp in UTC."
+    },
+    "generator": {
+      "type": "object",
+      "description": "The software that wrote the report.",
+      "required": ["name"],
+      "properties": {
+        "name": {"type": "string", "minLength": 1, "description": "The software's name."},
+        "version": {"type": "string", "description": "The software's version."}
+      }
+    },
+    "tlp": {
+      "enum": ["CLEAR", "GREEN", "AMBER", "AMBER+STRICT", "RED"],
+      "description": "How far the report may travel: a TLP 2.0 label without its prefix. At least as restrictive as the most restrictive content in the report."
+    },
+    "threshold": {
+      "type": "integer",
+      "minimum": 2,
+      "description": "The smallest number of different members that must have published records for an entry in a month before those records are counted."
+    },
+    "about": {
+      "type": "string",
+      "description": "What the report covers, in the producer's words."
+    },
+    "entries": {
+      "type": "array",
+      "description": "The standards and candidates, each with its use.",
+      "items": {"$ref": "#/$defs/entry"}
+    },
+    "examples": {
+      "type": "array",
+      "description": "Examples of what members shared that no standard could carry. Only from records every member may read, without publisher or record identifier.",
+      "items": {"$ref": "#/$defs/example"}
+    },
+    "notes": {
+      "type": "array",
+      "description": "What members say about entries, as each member saw and accepted the text, without the member's name.",
+      "items": {"$ref": "#/$defs/note"}
+    }
+  },
+  "$defs": {
+    "month": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])$",
+      "description": "A month as YYYY-MM."
+    },
+    "entry": {
+      "type": "object",
+      "description": "A standard, a group of standards that serve one purpose, or a candidate.",
+      "required": ["id", "standard", "candidate", "fit", "months", "left_out"],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "description": "A short name for the entry, unique within the report. Examples and notes refer to it."
+        },
+        "standard": {
+          "type": "string",
+          "minLength": 1,
+          "description": "The name of the standard, of the group of standards, or of the candidate."
+        },
+        "candidate": {
+          "type": "boolean",
+          "description": "True for a candidate: content the community records and shares that no standard carries yet."
+        },
+        "fit": {
+          "enum": ["inside", "partial", "outside"],
+          "description": "How much of what the community records for this purpose the standard carries, as the producer judges it. For a candidate: how far existing standards go."
+        },
+        "says": {
+          "type": "string",
+          "description": "What the standard states, or what the candidate would state."
+        },
+        "cannot": {
+          "type": "string",
+          "description": "What the community needed for this purpose and the standard cannot state. For a candidate: where the nearest existing standards stop."
+        },
+        "months": {
+          "type": "object",
+          "description": "Use by month: the number of shared records of each month that carried content of this entry.",
+          "propertyNames": {"$ref": "#/$defs/month"},
+          "additionalProperties": {"type": "integer", "minimum": 1}
+        },
+        "undated": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "The number of such records whose month is not known. Absent means 0."
+        },
+        "left_out": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "The number of months in which members' records for this entry were not counted because fewer members than the threshold had published them. The undated records count as one month."
+        }
+      },
+      "if": {"properties": {"candidate": {"const": true}}, "required": ["candidate"]},
+      "then": {"required": ["says"]}
+    },
+    "example": {
+      "type": "object",
+      "description": "One example of content that no standard could carry.",
+      "required": ["kind", "entry", "facts"],
+      "properties": {
+        "kind": {
+          "type": "string",
+          "minLength": 1,
+          "description": "The kind of gap. Defined kinds: unmapped-fact, untyped-indicator, question-bound-fact. A producer may use others."
+        },
+        "entry": {
+          "type": ["string", "null"],
+          "description": "The id of the entry the example belongs to, or null when no entry fits."
+        },
+        "format": {
+          "type": "string",
+          "description": "The format of the document the example comes from."
+        },
+        "facts": {
+          "type": "array",
+          "minItems": 1,
+          "description": "The facts. Defined names: what, value, note, answers.",
+          "items": {"type": "object", "minProperties": 1, "additionalProperties": {"type": "string"}}
+        }
+      }
+    },
+    "note": {
+      "type": "object",
+      "description": "One member's note about an entry.",
+      "required": ["entry", "text", "month"],
+      "properties": {
+        "entry": {"type": "string", "minLength": 1, "description": "The id of the entry the note is about."},
+        "text": {"type": "string", "minLength": 1, "description": "The note, as prepared for sharing."},
+        "month": {"$ref": "#/$defs/month", "description": "The month the note was written."}
+      }
+    }
+  }
+}

@@ -1,0 +1,40 @@
+# payout-gateway: Lumbrook Payouts integration (prod-a; prod-b uses the same file after failover)
+# Owner: Payments Engineering. Changes by pull request; Payments Operations reviews.
+
+lumbrook:
+  base_url: https://api.lumbrook.example/v2
+  org_id: org_calder_7731
+  api_key:
+    key_id: kid_calder_batch_02
+    service_user: svc-payout-batch
+    secret_ref: vaultmere://payments/lumbrook/batch-key   # read at start-up, never logged
+    # Scopes as granted in Lumbrook (Admin > API keys); mirrored here for review.
+    scopes:
+      - batches:write          # scheduled batches
+      - beneficiaries:write    # beneficiary sync
+      - releases:manage        # scheduler pauses/resumes its own batches around the ledger check
+      - payouts:read
+  timeouts:
+    request_seconds: 20
+  retries:
+    max_attempts: 3
+    backoff_seconds: [2, 10, 30]
+
+schedule:
+  timezone: UTC
+  runs: ["06:00", "12:00", "18:00"]
+  reference_format: "SCHED-{date}-{hhmm}"     # e.g. SCHED-2026-10-03-1200
+  start_on_hold: true
+  ledger_check_timeout_minutes: 20
+
+beneficiary_sync:
+  interval_minutes: 10
+  create_new_merchants: true
+  update_fields: [name, email, postal_address]   # bank details are changed by Merchant Ops in the console
+
+rails:
+  # Chosen per payout in ledger-db (payout_method); listed here for reference.
+  instant: merchant payouts (default)
+  standard: client withdrawals to bank accounts
+  stablecoin: beneficiaries with payout_method = stablecoin (handled by coin-payout)
+  # Payouts above USD 25,000 are not scheduled; Treasury sends them as console batches.

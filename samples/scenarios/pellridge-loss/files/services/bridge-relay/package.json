@@ -1,0 +1,16 @@
+{
+  "name": "pellridge-bridge-relay",
+  "version": "1.8.0",
+  "private": true,
+  "scripts": {
+    "build": "tsc -p .",
+    "start": "node dist/relay.js"
+  },
+  "dependencies": {
+    "ethers": "6.13.2",
+    "pino": "9.4.0"
+  },
+  "devDependencies": {
+    "typescript": "5.4.5"
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "answer": {
+    "worth_sharing": false,
+    "why_now": "This example does not establish a new fact for the community. Keep the draft private until there is evidence worth sharing."
+  },
+  "calls": [
+    {"tool": "analysis", "args": {}}
+  ]
+}

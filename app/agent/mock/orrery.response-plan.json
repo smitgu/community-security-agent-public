@@ -1,0 +1,31 @@
+{
+  "answer": {
+    "severity": "watch",
+    "headline": "Confirm whether the alert touches your systems before acting",
+    "situation": "The alert reports an abnormal event; nothing in your files yet shows that it touches your components.",
+    "situation_basis": [{"ref": "event", "fact": "what the alert itself states"}],
+    "affects": [],
+    "actions": [
+      {
+        "control": null,
+        "order": 1,
+        "what": "Check whether any of your components depend on the system the alert names",
+        "where": "your dependency inventory",
+        "as": "the on-call engineer",
+        "do": "compare the alert's target with the components in your inventory",
+        "check": "a list of matching components, or none",
+        "by": "unknown",
+        "why_now": "the alert is recent and its scope is not yet known",
+        "effect": "tells the team whether to escalate",
+        "if_not": "an exposure could go unnoticed",
+        "basis": [{"ref": "event", "fact": "the alert names the affected system"}]
+      }
+    ],
+    "watch": ["further alerts that name the same system"],
+    "not_now": []
+  },
+  "calls": [
+    {"tool": "controls", "args": {}},
+    {"tool": "analysis", "args": {}}
+  ]
+}

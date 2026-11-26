@@ -1,0 +1,200 @@
+/* ------------------------------------------------------------------ the administration screen */
+.admin {
+  position: absolute;
+  top: 78px;
+  left: 16px;
+  right: 16px;
+  bottom: 16px;
+  z-index: 6;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+.admin-head {
+  padding: 14px 18px 0;
+}
+.admin-head h2 {
+  font-family: var(--display);
+  font-weight: 500;
+  font-size: 22px;
+  margin: 0 0 4px;
+}
+.admin-head .ah-t .muted {
+  font-size: 12px;
+  max-width: 960px;
+  line-height: 1.5;
+}
+.admin-body {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  padding: 14px 18px;
+  font-size: 12.5px;
+}
+.admin-note {
+  font-size: 12px;
+  color: var(--text2);
+  margin: 0 0 12px;
+  line-height: 1.5;
+  max-width: 980px;
+}
+.admin-table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 12px;
+}
+.admin-table th,
+.admin-table td {
+  text-align: left;
+  vertical-align: top;
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--line);
+}
+.admin-table th {
+  color: var(--text3);
+  font-weight: 500;
+  font-size: 11px;
+  letter-spacing: 0.04em;
+}
+.admin-table .tag {
+  margin: 0 4px 4px 0;
+}
+.admin-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.admin-card {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 10px 12px;
+  background: rgba(255, 255, 255, 0.02);
+}
+.admin-card.off {
+  opacity: 0.75;
+}
+.admin-card .ac-h {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+.admin-card .ac-h b {
+  font-size: 13px;
+}
+.admin-card .ac-b {
+  margin-top: 6px;
+  color: var(--text2);
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  overflow-wrap: anywhere;
+}
+.admin-card .ac-act {
+  margin-top: 8px;
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.admin-actions {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 12px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.admin-form {
+  border: 1px solid var(--line-strong);
+  border-radius: 12px;
+  padding: 12px 14px;
+  margin-bottom: 14px;
+  background: rgba(94, 231, 255, 0.03);
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(240px, 100%), 1fr));
+  gap: 10px 14px;
+}
+.admin-form .wide {
+  grid-column: 1 / -1;
+}
+.admin-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 12px;
+  min-width: 0;
+}
+.admin-field .af-l,
+.admin-form .af-l {
+  font-size: 11px;
+  color: var(--text2);
+  letter-spacing: 0.04em;
+}
+.admin-field .af-h {
+  font-size: 10.5px;
+}
+.admin-checks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  align-items: center;
+}
+.admin-checks label {
+  display: inline-flex;
+  gap: 5px;
+  align-items: center;
+  font-size: 12px;
+}
+.admin-problem {
+  border: 1px solid rgba(255, 92, 138, 0.45);
+  background: rgba(255, 92, 138, 0.08);
+  color: #ffc3d3;
+  border-radius: 10px;
+  padding: 8px 10px;
+  margin: 0 0 12px;
+  font-size: 12px;
+}
+.admin-confirm {
+  border: 1px solid rgba(255, 210, 122, 0.45);
+  background: rgba(255, 210, 122, 0.06);
+  border-radius: 12px;
+  padding: 10px 12px;
+  margin: 8px 0;
+  color: var(--text);
+  line-height: 1.5;
+}
+.admin-confirm .admin-problem {
+  margin: 8px 0 0;
+}
+.admin-sub {
+  margin-top: 16px;
+}
+.admin-history {
+  list-style: none;
+  padding: 0;
+  margin: 8px 0 0;
+}
+.admin-history li {
+  padding: 6px 0;
+  border-bottom: 1px solid var(--line);
+  display: grid;
+  grid-template-columns: 130px 1fr;
+  gap: 10px;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 720px) {
+  .admin {
+    left: 8px;
+    right: 8px;
+    bottom: 8px;
+  }
+  .admin-head,
+  .admin-body {
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+  .admin-history li {
+    grid-template-columns: 1fr;
+    gap: 2px;
+  }
+}

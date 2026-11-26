@@ -1,0 +1,8 @@
+{
+  "orrery_detector": 1,
+  "id": "fast-drain",
+  "name": "Fast drain of a bridge pool",
+  "kind": "outflow",
+  "params": {"min_usd": 1000000, "over_baseline": 5, "over_peak": 2, "warmup_blocks": 12},
+  "about": "Fires on one block's outflow over $1M, over 5x the recent per-block rate and over 2x the recent peak, after 12 blocks: for drains staged below Orrery's $5M rule."
+}

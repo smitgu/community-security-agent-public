@@ -1,0 +1,67 @@
+# Flagwell operational flags, environment: prod
+# Served by https://flagwell.mr-prod.internal. Services poll every FLAGWELL_POLL_MS
+# (2000 ms in prod, see infra/k8s/prod.yaml) and apply a change on the next poll.
+# Write access to ops.*: oncall-sre, sre, security-oncall (docs/access-and-approvals.md).
+# Every write needs --reason and is audit-logged.
+
+flags:
+  ops.quotes.enabled:
+    type: bool
+    default: true
+    consumers: [quote-api]
+    description: >-
+      quote-api issues new quotes (app and business API). false: POST /v2/quotes returns
+      503 QUOTES_PAUSED.
+
+  ops.convert.enabled:
+    type: bool
+    default: true
+    consumers: [convert-engine]
+    description: >-
+      convert-engine accepts quotes and books conversions. false: POST /v2/conversions
+      returns 503 CONVERSIONS_PAUSED.
+
+  ops.rates.source:
+    type: enum
+    allowed: [feed-a, feed-b]
+    default: feed-a
+    consumers: [rate-ingest]
+    description: >-
+      Vellum endpoint used by rate-ingest. On change rate-ingest reconnects (about 3 s).
+
+  ops.payouts.onchain_enabled:
+    type: bool
+    default: true
+    consumers: [payout-svc]
+    description: >-
+      payout-svc broadcasts on-chain withdrawals (auto-approved and manually approved).
+      false: withdrawals stay queued; nothing is broadcast.
+
+  ops.payouts.onchain_auto_approve:
+    type: bool
+    default: true
+    consumers: [payout-svc]
+    description: >-
+      payout-svc auto-approves on-chain withdrawals within the limits in
+      config/payouts.yaml. false: every on-chain withdrawal waits in the payments-ops
+      review queue.
+
+  ops.payouts.bank_enabled:
+    type: bool
+    default: true
+    consumers: [payout-svc]
+    description: SEPA Instant and Faster Payments payouts.
+
+  ops.rebalancer.enabled:
+    type: bool
+    default: true
+    consumers: [treasury-rebalancer]
+    description: >-
+      treasury-rebalancer acts (hot wallet refills, FX hedges). false: each CronJob run
+      exits without action.
+
+  ops.signup.business_enabled:
+    type: bool
+    default: true
+    consumers: [onboarding-api]
+    description: New business account applications.

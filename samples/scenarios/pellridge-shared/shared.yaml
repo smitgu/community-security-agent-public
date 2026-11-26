@@ -1,0 +1,28 @@
+# A verified result published to the community (fictional sample). Orrery reads it as a
+# community finding; it is not given to the plain agent.
+findings:
+  - id: finding:sample-corvane-route-limit
+    target: ext:corvane-bridge
+    title: Corvane bridge — per-route outflow limit on the Ethereum → Corvane route
+    verifier_name: Ashgrove Verification Lab (sample)
+    result: partial
+    at: "2026-09-28T09:30:00Z"
+    tlp: GREEN
+    scope: Ethereum → Corvane route, bridge and RateLimiter contracts as deployed at the block read
+    summary: >-
+      The Ethereum bridge contract routes every release through an on-chain RateLimiter. Its
+      parameters cap outflow at USD 2,000,000 per route per rolling 24 hours. A fork test that
+      attempted to release more than the remaining capacity reverted, also with three valid
+      guardian attestations. The RateLimiter admin is the same 3-of-5 multisig that can upgrade
+      the contracts, with no timelock: the admin can raise the limit at once.
+    methods: [config-review, fork-test]
+    evidence: RateLimiter parameter reads and fork-test transcript (published with the result)
+    bound:
+      value: "≤ USD 2,000,000 per route per rolling 24h"
+      method: >-
+        On-chain read of RateLimiter parameters at a fixed block, plus a fork test showing that a
+        release above the remaining capacity reverts even with valid guardian attestations
+      inputs: Ethereum bridge contract, RateLimiter contract, block of the read, guardian threshold 3 of 5
+      conditions: >-
+        Holds only while the 3-of-5 admin multisig does not raise the limit or upgrade the
+        contracts; there is no timelock, so a compromised admin removes the bound.

@@ -1,0 +1,24 @@
+# treasury-rebalancer, prod. CronJob, see infra/k8s/prod.yaml. Owner: Treasury.
+
+enabled_flag: ops.rebalancer.enabled
+
+hot_wallet_refill:
+  vault: "0x4d61726c6f5661756c7400000000000000000002"
+  hot_wallet: "0x4d61726c6f486f74000000000000000000000001"
+  operator_signer: aws-kms:alias/mr-rebalancer-operator
+  trigger_below_usdc: 600000
+  refill_to_usdc: 1500000
+  scheduled_topups:
+    - cron: "0 22 * * 0"               # Sunday 22:00 UTC, before the Monday Pradera settlement
+      refill_to_usdc: 2600000
+  # The vault enforces its own on-chain dailyRefillLimit (3,000,000 USDC, set by the multisig).
+
+fx_hedge:
+  venue: harrowgate-otc
+  rfq_url: https://rfq.harrowgate-otc.example/v2
+  api_key: from AWS Secrets Manager mr-prod/harrowgate/api-key
+  trigger_net_open_eur: 500000
+  max_deviation_from_vellum_bps: 75     # reject RFQ quotes further than this from the Vellum mid
+  settle_to: "0x486172726f77676174650000000000000000000a"
+
+inventory_valuation: vellum_mid         # from rates:<PAIR>

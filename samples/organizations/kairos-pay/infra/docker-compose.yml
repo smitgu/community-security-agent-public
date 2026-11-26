@@ -1,0 +1,71 @@
+# Production compose file for the Kairos Pay app host. Owner: SRE.
+# Env files are created per host from config/.env.example and are not committed.
+name: kairos-pay
+
+services:
+  gateway:
+    image: ghcr.io/kairos-pay/gateway:1.4.2
+    env_file: ../config/gateway.env
+    ports:
+      - "443:8443"
+    volumes:
+      - /etc/kairos/tls:/etc/kairos/tls:ro
+    networks:
+      - edge
+    restart: unless-stopped
+
+  deposit-monitor:
+    image: ghcr.io/kairos-pay/deposit-monitor:2.1.0
+    env_file: ../config/deposit-monitor.env
+    depends_on:
+      - eth-node
+      - postgres
+    networks:
+      - internal
+    restart: unless-stopped
+
+  eth-node:
+    image: ethereum/client-go:v1.14.12
+    command: >
+      --mainnet
+      --datadir /data
+      --http
+      --http.addr 0.0.0.0
+      --http.port 8545
+      --http.api eth,net,web3
+      --http.vhosts eth-node
+    volumes:
+      - geth-data:/data
+    networks:
+      - internal
+    restart: unless-stopped
+
+  payout-worker:
+    build:
+      context: ../payout-worker
+    image: kairos/payout-worker:local
+    env_file: ../config/payout-worker.env
+    volumes:
+      - /srv/kairos/payout-batches:/var/kairos/payout-batches
+    networks:
+      - egress
+    restart: unless-stopped
+
+  postgres:
+    image: postgres:16.4
+    env_file: ../config/postgres.env
+    volumes:
+      - pg-data:/var/lib/postgresql/data
+    networks:
+      - internal
+    restart: unless-stopped
+
+networks:
+  edge: {}
+  egress: {}
+  internal:
+    internal: true
+
+volumes:
+  geth-data: {}
+  pg-data: {}

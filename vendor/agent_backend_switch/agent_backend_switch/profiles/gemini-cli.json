@@ -1,0 +1,30 @@
+{
+  "profile": 1,
+  "name": "gemini-cli",
+  "label": "Gemini CLI",
+  "command": "gemini",
+  "args": ["--acp"],
+  "version": {"command": ["gemini", "--version"], "range": ">=0.65,<1"},
+  "env": {},
+  "launch_config": {
+    "kind": "settings-file",
+    "variable": "GEMINI_CLI_SYSTEM_SETTINGS_PATH",
+    "template": {
+      "security": {"folderTrust": {"enabled": false}, "disableYoloMode": true},
+      "mcp": {"allowed": ["{app}"]},
+      "tools": {"core": []},
+      "admin": {"secureModeEnabled": true, "extensions": {"enabled": false}},
+      "skills": {"enabled": false},
+      "general": {"enableAutoUpdate": false},
+      "privacy": {"usageStatisticsEnabled": false},
+      "telemetry": {"enabled": false}
+    },
+    "web_allow": ["google_web_search", "web_fetch"]
+  },
+  "tools": {"google_search": "google_web_search", "web_content_reader": "web_fetch"},
+  "mcp_prefix": "{app}_",
+  "takes_limits": [],
+  "sign_in_help": "Gemini CLI needs a paid Gemini API key, Vertex AI, or Code Assist Standard or Enterprise; a personal Google sign-in cannot be used (docs/LOCAL_TRIAL.md).",
+  "removes": ["the shell", "file writes", "the web for agents without web", "your other MCP servers"],
+  "tested_at_releases": false
+}

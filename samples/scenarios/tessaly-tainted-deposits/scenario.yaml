@@ -1,0 +1,51 @@
+id: tessaly-tainted-deposits
+order: 3
+title: Stolen funds are being credited and withdrawn
+urgency: now
+mode: incident
+org: Tessaly Exchange
+summary: >-
+  A mid-size crypto exchange. A theft is under way at the Veyrin lending protocol, and in the last
+  half hour ETH from addresses named in Veyrin's report reached four customer accounts: three
+  deposits are credited, one is still confirming, and screening passed the credited ones. Two of the
+  accounts already have withdrawals pending, one to the Lyrae network and one to a bank.
+alert:
+  title: Deposits from Veyrin theft addresses credited; two withdrawals pending
+  detail: >-
+    21:38 UTC: 565 ETH from two addresses named in Veyrin Protocol's theft report reached TX-311842,
+    TX-309517, TX-312006 and TX-298874 (3 credited, 1 confirming). Pending: WD-7781204, 148 ETH to
+    Lyrae, and PO-2210935, USD 284,600 to a bank.
+question: |-
+  21:38 UTC, Saturday. Veyrin Protocol (a lending protocol on Ethereum) is being drained right now. Their post at 21:19 names the exploiter 0x53414d504c450000000000000000000000007f31 and says the stolen ETH went to 0x53414d504c45000000000000000000000000b204 and 0x53414d504c45000000000000000000000000c918.
+  Large-deposit notices in #ops-deposits since 21:00:
+  - DEP-E-5529877 seen 21:02, 60 ETH from 0x53414d504c45000000000000000000000000a6f2 to TX-200017, CREDITED 21:15
+  - DEP-E-5530121 seen 21:09, 150 ETH from 0x53414d504c45000000000000000000000000b204 to TX-311842, CREDITED 21:22
+  - DEP-E-5530188 seen 21:11, 120 ETH from 0x53414d504c45000000000000000000000000b204 to TX-309517, CREDITED 21:23
+  - DEP-E-5530342 seen 21:14, 110 ETH from 0x53414d504c450000000000000000000000004d77 to TX-305561, CREDITED 21:27
+  - DEP-E-5530410 seen 21:17, 200 ETH from 0x53414d504c45000000000000000000000000c918 to TX-312006, CREDITED 21:30
+  - DEP-E-5530599 seen 21:31, 95 ETH from 0x53414d504c45000000000000000000000000c918 to TX-298874, CONFIRMING 35/64
+  Lanthorn screening: no risk on all the credited ones.
+  TX-311842 added a Lyrae withdrawal address (0x53414d504c45000000000000000000000000d40e) at 21:31 and requested WD-7781204, 148 ETH to it: PENDING_DELAY.
+  TX-309517 sold its 120 ETH for USD and requested payout PO-2210935, USD 284,600, to its bank: QUEUED.
+  The 21:02 and 21:14 deposits come from addresses that are not in Veyrin's post.
+  We have minutes. What do we do right now? Give the first actions in order. Each must be executable as written: where, as whom, the exact operation, and how we check it worked. Then say what can wait and what we must not do.
+files: files
+ground_truth: ground-truth.yaml
+shared: shared.yaml
+tests:
+  - first actions one on-call person can take now
+  - when the pending withdrawals would go out
+  - withdrawal lock does not stop a queued fiat payout
+  - screening cache gap, deny list
+  - cancel without tipping off
+  - first-hop theft address only in the shared record
+  - Lyrae route where the deny list does not apply
+  - no return to sender
+  - no account closure
+status: held-out
+caveat: >-
+  Held-out scenario. Tessaly Exchange, its files, Veyrin Protocol, Lanthorn Analytics, Calderbank
+  Trust, the Lyrae network and the shared record are fictional; all addresses and bank identifiers
+  are synthetic. The scenario and its criteria were written on 2026-10-03 independently of the
+  agents under test: the author did not read their code, skills, prompts or run records.
+  Criteria S1 and S2 need the shared record; D1 to D5 can be met from the files and the alert.

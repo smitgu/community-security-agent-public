@@ -1,0 +1,91 @@
+{
+  "_note": "Kairos Pay addresses are synthetic. Counterparty addresses are the public mainnet contracts we call.",
+  "kairos": {
+    "ethereum": {
+      "chainId": 1,
+      "treasurySafe": {
+        "address": "0x4b4149524f530000000000000000000000000001",
+        "label": "Treasury Safe (2-of-3, hardware signers)",
+        "owner": "Treasury Ops"
+      },
+      "hotWallet": {
+        "address": "0x4b4149524f530000000000000000000000000002",
+        "label": "Ethereum hot wallet (AWS KMS); SettlementVault keeper",
+        "owner": "Treasury Ops"
+      },
+      "settlementVault": {
+        "address": "0x4b4149524f530000000000000000000000000003",
+        "label": "SettlementVault (owner = Treasury Safe)",
+        "owner": "Smart Contracts"
+      }
+    },
+    "base": {
+      "chainId": 8453,
+      "receiving": {
+        "address": "0x4b4149524f530000000000000000000000000004",
+        "label": "Base receiving address; x402 payTo (PAY_TO_BASE), AWS KMS",
+        "owner": "Treasury Ops"
+      },
+      "payoutWallet": {
+        "address": "0x4b4149524f530000000000000000000000000005",
+        "label": "Base payout wallet; Across rebalancing recipient (SettlementVault.baseRecipient), AWS KMS",
+        "owner": "Treasury Ops"
+      }
+    },
+    "solana": {
+      "payoutWallet": {
+        "address": "KairosPayout1111111111111111111111111111111",
+        "label": "Solana USDC payout wallet (payout-worker, SOLANA_PAYOUT_KEYPAIR)",
+        "owner": "Payments Platform / Treasury Ops"
+      }
+    }
+  },
+  "counterparties": {
+    "ethereum": {
+      "USDC": {
+        "address": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+        "label": "USD Coin (USDC) token"
+      },
+      "USDT": {
+        "address": "0xdAC17F958D2ee523a2206206994597C13D831ec7",
+        "label": "Tether USD (USDT) token"
+      },
+      "WETH": {
+        "address": "0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2",
+        "label": "Wrapped Ether (Uniswap V3 tokenIn)"
+      },
+      "uniswapV3SwapRouter": {
+        "address": "0xE592427A0AEce92De3Edee1F18E0157C05861564",
+        "label": "Uniswap V3 SwapRouter"
+      },
+      "chainlinkEthUsd": {
+        "address": "0x5f4eC3Df9cbd43714FE2740f5E3616155c5b8419",
+        "label": "Chainlink ETH/USD price feed"
+      },
+      "acrossSpokePool": {
+        "address": "0x5c7BCd6E7De5423a257D81B442095A1a6ced35C5",
+        "label": "Across Protocol SpokePool (Ethereum)"
+      }
+    },
+    "base": {
+      "USDC": {
+        "address": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+        "label": "USD Coin (USDC) on Base; x402 payment asset and Across outputToken"
+      }
+    },
+    "solana": {
+      "USDC": {
+        "address": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+        "label": "USDC mint"
+      },
+      "tokenProgram": {
+        "address": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+        "label": "SPL Token program"
+      },
+      "associatedTokenProgram": {
+        "address": "ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL",
+        "label": "Associated Token Account program"
+      }
+    }
+  }
+}

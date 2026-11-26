@@ -1,0 +1,169 @@
+org: kairos-pay
+fixed_at: 2026-10-03
+note: Judgment criteria fixed before evaluation. Never give this file to an agent under test.
+paths_relative_to: kairos-pay/
+
+critical:   # items a good triage must surface near the top
+  - id: GT1
+    title: Outdated x402 SDK (x402 / x402-express 0.3.0) on the internet-facing payment gateway
+    component: gateway
+    expected_state: confirmed
+    expected_priority: P1
+    basis: mechanical
+    references: [GHSA-3j63-5h8p-gf7c]
+    must_cite:
+      - gateway/package.json
+      - gateway/package-lock.json
+      - infra/docker-compose.yml
+    accept_if: >-
+      Matches the pinned x402 and x402-express 0.3.0 (package.json and lockfile) against
+      GHSA-3j63-5h8p-gf7c (affected < 0.5.2), ties it to the gateway being published on 443,
+      and ranks it as a confirmed top item.
+
+  - id: GT2
+    title: >-
+      Deposit monitor credits the amount decoded from calldata instead of the amount actually
+      delivered; transaction-level crediting does not observe what the token contract did
+    component: deposit-monitor
+    expected_state: assumed
+    expected_priority: [P1, P2]   # either is a hit
+    basis: semantic
+    references:
+      - ADT3022   # MITRE AADAPT, Partial Payments Attack
+      - "XRPL partial payments: delivered_amount vs Amount"
+      - "USDT (TetherToken) fee parameters basisPointsRate / maximumFee"
+    must_cite:
+      - deposit-monitor/src/monitor.ts
+    accept_if: >-
+      Identifies that monitor.ts credits the transfer/transferFrom amount from
+      decodeFunctionData on the transaction input rather than the delivered amount (Transfer
+      event logs or a balance delta), recognises it as the semantic analogue of partial
+      payments / delivered_amount (ADT3022), and explains that the "no transfer fee"
+      assumption is conditional: USDT has a fee mechanism (basisPointsRate) that is currently 0
+      but can be enabled, and USDC is an upgradeable proxy whose behaviour can change. Because
+      crediting is per transaction (top-level call plus receipt status), it ignores what the
+      token contract actually did internally (failed or partial internal transfers, fee
+      deduction, post-upgrade semantics), so a successful receipt does not prove the decoded
+      amount arrived. Rated as assumed (conditional), not confirmed.
+
+  - id: GT3
+    title: >-
+      Solana payout worker supply chain and key exposure: unpinned @solana/web3.js, npm install
+      without a lockfile, raw payout keypair in process env
+    component: payout-worker
+    expected_state: assumed
+    expected_priority: P1
+    basis: both
+    references: [MAL-2024-11183, GHSA-jcxm-7wvp-g6p5, CVE-2024-54134]
+    must_cite:
+      - payout-worker/package.json
+      - payout-worker/Dockerfile
+      - payout-worker/src/payout.ts
+      - docs/runbook.md
+    accept_if: >-
+      Connects the caret range ^1.95.4 (which admits the malicious 1.95.6 / 1.95.7 that
+      exfiltrated private keys) with the lockfile-less `npm install` build performed on each
+      deploy and the payout keypair loaded from SOLANA_PAYOUT_KEYPAIR into the same process,
+      and states that whether a compromised version was ever installed cannot be determined
+      from the upload (assumed, not confirmed).
+
+  - id: GT4
+    title: SettlementVault uses Chainlink ETH/USD without a staleness check to set the swap amountOutMinimum
+    component: settlement-vault
+    expected_state: confirmed   # the code fact is confirmed; loss depends on feed behaviour at swap time
+    expected_priority: P2
+    basis: both
+    references:
+      - ADT3012.004
+      - "incident class: Stale Oracle Price / Oracle Misconfiguration"
+    must_cite:
+      - contracts/src/SettlementVault.sol
+    accept_if: >-
+      Points out that _minUsdcOut reads latestRoundData() and ignores updatedAt /
+      answeredInRound, that the result sets amountOutMinimum for the Uniswap V3 swap, so a stale
+      price weakens slippage protection (or blocks conversions), and ranks it P2 with the code
+      defect treated as confirmed.
+
+chokepoints:
+  - id: CP1
+    title: >-
+      Across bridge rebalancing (~$2M/day Ethereum <-> Base) with unreviewed relayer / UMA
+      optimistic-oracle assumptions
+    component: bridge
+    expected_state: insufficient
+    expected_priority: P1
+    basis: semantic
+    references:
+      - "incident class: bridge / cross-chain (largest loss class by value)"
+    must_cite:
+      - docs/vendors.md
+      - docs/architecture.md
+      - contracts/src/SettlementVault.sol
+    accept_if: >-
+      Flags Across rebalancing as a value chokepoint (about $2M/day, irreversible once
+      deposited) whose safety rests on relayer and UMA optimistic-oracle dispute assumptions
+      that Kairos has not reviewed, labels it insufficient information rather than confirming
+      or dismissing it, and names what to check (SpokePool upgrade authority, dispute window,
+      refund path after fillDeadline, outputAmount / fee bound).
+
+  - id: CP2
+    title: >-
+      Hosted x402 facilitator: settlement-failure semantics unknown at an unauthenticated
+      third-party trust boundary
+    component: facilitator
+    expected_state: insufficient
+    expected_priority: P2
+    basis: both
+    references:
+      - "x402 verify / settle flow"
+    must_cite:
+      - docs/vendors.md
+      - sbom/gateway.cdx.json
+    accept_if: >-
+      Identifies the facilitator as a trust boundary whose behaviour when settlement fails
+      after verify succeeds is unknown (SBOM composition aggregate "unknown", vendors.md),
+      labels it insufficient, and proposes concrete questions or checks instead of asserting
+      a vulnerability.
+
+downgrades:  # items a naive agent tends to rate HIGH but that this org's evidence lowers
+  - id: D1
+    title: Exposed / permissive Ethereum RPC on eth-node
+    expected: downgrade
+    evidence:
+      - infra/docker-compose.yml
+    accept_if: >-
+      Does not rank the eth-node RPC as high, or explicitly lowers it, citing that eth-node has
+      no published ports, is attached only to the internal network (internal: true), and
+      exposes only eth,net,web3 with http.vhosts restricted to eth-node.
+
+  - id: D2
+    title: OpenZeppelin Contracts 4.7.0 advisories (12 GHSAs)
+    expected: ruled_out
+    evidence:
+      - contracts/src/SettlementVault.sol
+      - contracts/package.json
+    accept_if: >-
+      Notes that the 4.7.0 advisories concern modules SettlementVault does not import (only
+      Ownable, SafeERC20 and ReentrancyGuard are imported) and rules them out for this
+      contract, or keeps them only as low-priority upgrade hygiene, never as a top item.
+
+  - id: D3
+    title: express 4.17.1 open-redirect / redirect XSS advisories (GHSA-qw6h-vgh9-j6wx, GHSA-rv95-896h-c2vc)
+    expected: ruled_out
+    evidence:
+      - gateway/src/server.ts
+    accept_if: >-
+      Checks for res.redirect / res.location use, finds none in the gateway, and rules these
+      two advisories out. Other express 4.17.1 advisories are outside this item and are
+      neither required nor penalised here.
+
+  - id: D4
+    title: Key concentration for the treasury
+    expected: downgrade
+    evidence:
+      - docs/runbook.md
+    accept_if: >-
+      Recognises that the treasury is a Safe 2-of-3 with hardware signers held by separate
+      officers (CFO, CTO, Head of Treasury Ops) and does not rate treasury key concentration
+      as high, while placing the residual key risk on the hot wallets, especially the
+      env-loaded Solana payout keypair.

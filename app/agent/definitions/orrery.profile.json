@@ -1,0 +1,50 @@
+{
+  "schema": 1,
+  "id": "orrery.profile",
+  "version": "1.0.0",
+  "title": "Draft the organization's profile",
+  "description": "Describe the organization's role and capabilities from its own files.",
+  "instructions": {
+    "skills": [
+      "orrery-guide",
+      "orrery-profile"
+    ]
+  },
+  "tools": {
+    "platform": [
+      "select_tools",
+      "google_search",
+      "web_content_reader",
+      "universal_search",
+      "prov_light_query",
+      "prov_browser",
+      "prov_read_content",
+      "analyze_prov_graph"
+    ],
+    "app": [
+      "list_files",
+      "read_file",
+      "search_code",
+      "inventory",
+      "resolve"
+    ]
+  },
+  "limits": {
+    "max_iterations": 120,
+    "max_tokens": 64000,
+    "temperature": 0
+  },
+  "history": "context",
+  "input": {
+    "media_types": [
+      "text/plain",
+      "application/json"
+    ]
+  },
+  "output": {
+    "media_type": "application/json"
+  },
+  "needs": {
+    "task_handle": true
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "answer": {
+    "summary": "Review open needs and the provider's dated records before ranking a need or making a verification claim. No verification has been run.",
+    "recommendations": [],
+    "scope": "Review of existing records only.",
+    "steps": [
+      {
+        "title": "Match records to the need",
+        "method": "Document review",
+        "detail": "Compare the requested evidence with the dates and scope in the available records.",
+        "evidence_produced": "A list of supporting records and remaining gaps."
+      }
+    ],
+    "result": "partial"
+  },
+  "calls": [
+    {"tool": "open_needs", "args": {}},
+    {"tool": "list_files", "args": {}}
+  ]
+}

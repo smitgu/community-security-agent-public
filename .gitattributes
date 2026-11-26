@@ -1,0 +1,6 @@
+* text=auto eol=lf
+*.json -text
+
+# BUNDLE.json records the upstream package's exact bytes.
+vendor/agent_backend_switch/agent_backend_switch/** -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+vendor/agent_backend_switch/BUNDLE.json -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol

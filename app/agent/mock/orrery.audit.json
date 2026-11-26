@@ -1,0 +1,9 @@
+{
+  "answer": {
+    "first": "Start with controls that have nothing on record. Ask for dated evidence showing the control was in use during the audit period.",
+    "requests": []
+  },
+  "calls": [
+    {"tool": "list_files", "args": {}}
+  ]
+}

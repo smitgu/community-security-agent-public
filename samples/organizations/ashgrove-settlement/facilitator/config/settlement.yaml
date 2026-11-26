@@ -1,0 +1,22 @@
+# Ashgrove hosted facilitator: settlement limits (fictional sample)
+network: base
+token: USDC
+
+verify:
+  # largest single payment we verify; larger payments are rejected at /verify
+  max_payment_usdc: 25000
+  # reservations older than this are dropped
+  reservation_ttl_s: 300
+
+settle:
+  confirmations: 2
+  deadline_s: 90
+  max_attempts: 3
+  backoff_ms: 1500
+  # refuse to settle when less than this remains before the authorization's validBefore
+  min_validity_margin_s: 20
+
+rpc:
+  # two independent providers, fail over on timeout
+  providers: [primary, secondary]
+  submit_timeout_ms: 8000

@@ -1,0 +1,20 @@
+{
+  "name": "@quillon/policy-engine",
+  "version": "3.2.0",
+  "description": "Withdrawal policy engine in front of MPC custody and Safe signers (fictional sample)",
+  "type": "module",
+  "main": "dist/index.js",
+  "scripts": {
+    "build": "tsc -p .",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "viem": "2.21.54",
+    "zod": "3.23.8"
+  },
+  "devDependencies": {
+    "cross-spawn": "7.0.3",
+    "typescript": "5.6.3",
+    "vitest": "2.1.8"
+  }
+}

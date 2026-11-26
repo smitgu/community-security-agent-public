@@ -1,0 +1,318 @@
+# Aggregated entity clusters drawn on the globe.
+#
+# Each cluster stands for a group of Ethereum mainnet addresses (or an off-chain
+# service) operated by one entity. The address labels are a best-effort public
+# set; `scripts/verify_labels.py` checks on-chain that each listed address is a
+# contract or EOA as declared and, for tokens, that `symbol()` matches. Labels are
+# hints for visualization and candidate generation, never confirmed asset facts.
+#
+# layer: chain   -> placed on the sphere, receives live value flows
+# layer: orbit   -> off-chain service, placed on the orbital ring
+
+categories:
+  cex:        {name: Exchanges,              color: "#5ec8ff"}
+  stable:     {name: Stablecoin issuers,     color: "#3ef0b5"}
+  dex:        {name: DEX & aggregators,      color: "#9b8cff"}
+  lending:    {name: Lending,                color: "#4f8dff"}
+  staking:    {name: Staking & yield,        color: "#5fe3ff"}
+  bridge:     {name: Bridges & L2,           color: "#ff8ad8"}
+  oracle:     {name: Oracles,                color: "#c8f560"}
+  mev:        {name: Block builders,         color: "#a3adc2"}
+  sanctioned: {name: Sanctioned & mixers,    color: "#ff4d6d"}
+  unlabeled:  {name: Unlabeled cohorts,      color: "#56647d"}
+  infra:      {name: Off-chain services,     color: "#8f9cff"}
+
+clusters:
+  # ---------------------------------------------------------------- exchanges
+  - id: binance
+    name: Binance
+    category: cex
+    aliases: [binance, bnb]
+    addresses:
+      - "0x28C6c06298d514Db089934071355E5743bf21d60"   # Binance 14
+      - "0x21a31Ee1afC51d94C2eFcCAa2092aD1028285549"   # Binance 15
+      - "0xDFd5293D8e347dFe59E90eFd55b2956a1343963d"   # Binance 16
+      - "0xF977814e90dA44bFA03b6295A0616a897441aceC"   # Binance 8
+      - "0x5a52E96BAcdaBb82fd05763E25335261B270Efcb"   # Binance 28
+  - id: coinbase
+    name: Coinbase
+    category: cex
+    aliases: [coinbase]
+    addresses:
+      - "0x71660c4005BA85c37ccec55d0C4493E66Fe775d3"   # Coinbase 1
+      - "0x503828976D22510aad0201ac7EC88293211D23Da"   # Coinbase 2
+      - "0xA9D1e08C7793af67e9d92fe308d5697FB81d3E43"   # Coinbase 10
+  - id: kraken
+    name: Kraken
+    category: cex
+    aliases: [kraken]
+    addresses:
+      - "0x2910543Af39abA0Cd09dBb2D50200b3E800A63D2"   # Kraken 1
+      - "0x267be1C1D684F78cb4F6a176C4911b741E4Ffdc0"   # Kraken 4
+  - id: okx
+    name: OKX
+    category: cex
+    aliases: [okx, okex]
+    addresses:
+      - "0x6cC5F688a315f3dC28A7781717a9A798a59fDA7b"
+  - id: bybit
+    name: Bybit
+    category: cex
+    aliases: [bybit]
+    addresses:
+      - "0xf89d7b9c864f589bbF53a82105107622B35EaA40"   # Bybit hot wallet
+  # ------------------------------------------------------------- stablecoins
+  - id: tether
+    name: Tether
+    category: stable
+    aliases: [tether, usdt]
+    mint_of: [USDT]
+    addresses:
+      - "0x5754284f345afc66a98fbB0a0Afe71e0F007B949"   # Tether Treasury
+      - "0xdAC17F958D2ee523a2206206994597C13D831ec7"   # USDT token contract
+  - id: circle
+    name: Circle
+    category: stable
+    aliases: [circle, usdc]
+    mint_of: [USDC]
+    addresses:
+      - "0x55FE002aefF02F77364de339a1292923A15844B8"   # Circle
+      - "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48"   # USDC token contract
+  - id: sky
+    name: Sky / Maker
+    category: stable
+    aliases: [maker, makerdao, sky, dai]
+    mint_of: [DAI]
+    addresses:
+      - "0x9759A6Ac90977b93B58547b4A71c78317f391A28"   # DAI join
+  - id: ethena
+    name: Ethena
+    category: stable
+    aliases: [ethena, usde]
+    mint_of: [USDe]
+    addresses: []
+  # --------------------------------------------------------------------- dex
+  - id: uniswap
+    name: Uniswap
+    category: dex
+    aliases: [uniswap]
+    addresses:
+      - "0x7a250d5630B4cF539739dF2C5dAcb4c659F2488D"   # V2 router
+      - "0xE592427A0AEce92De3Edee1F18E0157C05861564"   # V3 SwapRouter
+      - "0x68b3465833fb72A70ecDF485E0e4C7bD8665Fc45"   # V3 SwapRouter02
+      - "0x3fC91A3afd70395Cd496C647d5a6CC9D4B2b7FAD"   # Universal Router
+      - "0x66a9893cC07D91D95644AEDD05D03f95e1dBA8Af"   # Universal Router (v4)
+      - "0x000000000004444c5dc75cB358380D2e3dE08A90"   # V4 PoolManager
+      - "0x88e6A0c2dDD26FEEb64F039a2c41296FcB3f5640"   # USDC/WETH 0.05% pool
+      - "0xC36442b4a4522E871399CD717aBDD847Ab11FE88"   # V3 positions NFT
+  - id: curve
+    name: Curve
+    category: dex
+    aliases: [curve]
+    addresses:
+      - "0xbEbc44782C7dB0a1A60Cb6fe97d0b483032FF1C7"   # 3pool
+      - "0xDC24316b9AE028F1497c275EB9192a3Ea0f67022"   # stETH/ETH pool
+  - id: balancer
+    name: Balancer
+    category: dex
+    aliases: [balancer]
+    addresses:
+      - "0xBA12222222228d8Ba445958a75a0704d566BF2C8"   # Vault
+  - id: aggregators
+    name: 1inch · 0x · CoW
+    category: dex
+    aliases: [1inch, "0x", cow, cowswap, matcha]
+    addresses:
+      - "0x1111111254EEB25477B68fb85Ed929f73A960582"   # 1inch v5
+      - "0x111111125421cA6dc452d289314280a0f8842A65"   # 1inch v6
+      - "0xDef1C0ded9bec7F1a1670819833240f027b25EfF"   # 0x exchange proxy
+      - "0x9008D19f58AAbD9eD0D60971565AA8510560ab41"   # CoW GPv2Settlement
+  # ----------------------------------------------------------------- lending
+  - id: aave
+    name: Aave
+    category: lending
+    aliases: [aave]
+    addresses:
+      - "0x87870Bca3F3fD6335C3F4ce8392D69350B4fA4E2"   # V3 Pool
+  - id: compound
+    name: Compound
+    category: lending
+    aliases: [compound]
+    addresses:
+      - "0xc3d688B66703497DAA19211EEdff47f25384cdc3"   # cUSDCv3
+      - "0xA17581A9E3356d9A858b789D68B4d866e593aE94"   # cWETHv3
+  - id: morpho
+    name: Morpho
+    category: lending
+    aliases: [morpho]
+    addresses:
+      - "0xBBBBBbbBBb9cC5e90e3b3Af64bdAF62C37EEFFCb"   # Morpho Blue
+  - id: spark
+    name: Spark
+    category: lending
+    aliases: [spark]
+    addresses:
+      - "0xC13e21B648A5Ee794902342038FF3aDAB66BE987"   # Spark Pool
+  # ----------------------------------------------------------------- staking
+  - id: beacon
+    name: Beacon deposit
+    category: staking
+    aliases: [beacon chain, eth2 deposit]
+    addresses:
+      - "0x00000000219ab540356cBB839Cbe05303d7705Fa"
+  - id: lido
+    name: Lido
+    category: staking
+    aliases: [lido, steth]
+    addresses:
+      - "0xae7ab96520DE3A18E5e111B5EaAb095312D7fE84"   # stETH
+      - "0x7f39C581F595B53c5cb19bD0b3f8dA6c935E2Ca0"   # wstETH
+      - "0x889edC2eDab5f40e902b864aD4d7AdE8E412F9B1"   # WithdrawalQueueERC721
+  - id: rocketpool
+    name: Rocket Pool
+    category: staking
+    aliases: [rocket pool, rocketpool, reth]
+    addresses:
+      - "0xae78736Cd615f374D3085123A210448E74Fc6393"   # rETH
+  - id: eigenlayer
+    name: EigenLayer
+    category: staking
+    aliases: [eigenlayer, eigen layer]
+    addresses:
+      - "0x858646372CC42E1A627fcE94aa7A7033e7CF075A"   # StrategyManager
+      - "0x39053D51B77DC0d36036Fc1fCc8Cb819df8Ef37A"   # DelegationManager
+  - id: renzo
+    name: Renzo
+    category: staking
+    aliases: [renzo, ezeth]
+    addresses:
+      - "0x74a09653A083691711cF8215a6ab074BB4e99ef5"   # RestakeManager
+      - "0xbf5495Efe5DB9ce00f80364C8B423567e58d2110"   # ezETH
+  - id: etherfi
+    name: ether.fi
+    category: staking
+    aliases: [ether.fi, etherfi, eeth]
+    addresses:
+      - "0x308861A430be4cce5502d0A12724771Fc6DaF216"   # LiquidityPool
+      - "0x35fA164735182de50811E8e2E824cFb9B6118ac2"   # eETH
+  - id: pendle
+    name: Pendle
+    category: staking
+    aliases: [pendle]
+    addresses:
+      - "0x888888888889758F76e7103c6CbF23ABbF58F946"   # Router V4
+  # ------------------------------------------------------------------ bridges
+  - id: arbitrum
+    name: Arbitrum
+    category: bridge
+    aliases: [arbitrum]
+    addresses:
+      - "0x8315177aB297bA92A06054cE80a67Ed4DBd7ed3a"   # Bridge
+      - "0x4Dbd4fc535Ac27206064B68FfCf827b0A60BAB3f"   # Delayed inbox
+      - "0xa3A7B6F88361F48403514059F1F16C8E78d60EeC"   # L1 ERC20 gateway
+  - id: optimism
+    name: Optimism
+    category: bridge
+    aliases: [optimism]
+    addresses:
+      - "0x99C9fc46f92E8a1c0deC1b1747d010903E884bE1"   # L1StandardBridge
+      - "0xbEb5Fc579115071764c7423A4f12eDde41f106Ed"   # OptimismPortal
+  - id: base
+    name: Base
+    category: bridge
+    aliases: [base]
+    addresses:
+      - "0x3154Cf16ccdb4C6d922629664174b904d80F2C35"   # L1StandardBridge
+      - "0x49048044D57e1C92A77f79988d21Fa8fAF74E97e"   # OptimismPortal
+  - id: polygon
+    name: Polygon PoS
+    category: bridge
+    aliases: [polygon, matic]
+    addresses:
+      - "0xA0c68C638235ee32657e8f720a23ceC1bFc77C77"   # RootChainManager
+      - "0x40ec5B33f54e0E8A33A975908C5BA1c14e5BbbDf"   # ERC20 predicate
+  - id: zksync
+    name: zkSync Era
+    category: bridge
+    aliases: [zksync]
+    addresses:
+      - "0x32400084C286CF3E17e7B677ea9583e60a000324"   # Diamond proxy
+  - id: wormhole
+    name: Wormhole
+    category: bridge
+    aliases: [wormhole, portal bridge]
+    addresses:
+      - "0x3ee18B2214AFF97000D974cf647E7C347E8fa585"   # Token bridge
+  - id: across
+    name: Across
+    category: bridge
+    aliases: [across]
+    addresses:
+      - "0x5c7BCd6E7De5423a257D81B442095A1a6ced35C5"   # SpokePool
+  - id: ccip
+    name: Chainlink CCIP
+    category: bridge
+    aliases: [ccip]
+    addresses:
+      - "0x80226fc0Ee2b096224EeAc085Bb9a8cba1146f7D"   # Router
+  # ----------------------------------------------------------------- oracles
+  - id: chainlink
+    name: Chainlink feeds
+    category: oracle
+    aliases: [chainlink]
+    addresses:
+      - "0x5f4eC3Df9cbd43714FE2740f5E3616155c5b8419"   # ETH/USD
+      - "0xF4030086522a5bEEa4988F8cA5B36dbC97BeE88c"   # BTC/USD
+      - "0x8fFfFfd4AfB6115b954Bd326cbe7B4BA576818f6"   # USDC/USD
+  - id: pyth
+    name: Pyth
+    category: oracle
+    aliases: [pyth]
+    addresses:
+      - "0x4305FB66699C3B2702D4d05CF36551390A4c69C6"
+  # -------------------------------------------------------------- builders
+  - id: builders
+    name: Block builders
+    category: mev
+    aliases: [flashbots, beaverbuild, titan builder, rsync]
+    addresses:
+      - "0xDAFEA492D9c6733ae3d56b7Ed1ADB60692c98Bc5"   # Flashbots builder
+      - "0x95222290DD7278Aa3Ddd389Cc1E1d165CC4BAfe5"   # beaverbuild
+      - "0x4838B106FCe9647Bdf1E7877BF73cE8B0BAD5f97"   # Titan builder
+      - "0x1f9090aaE28b8a3dCeaDf281B0F12828e676c326"   # rsync builder
+  # ------------------------------------------------------------- sanctioned
+  - id: tornado
+    name: Tornado Cash
+    category: sanctioned
+    aliases: [tornado cash, tornado]
+    addresses:
+      - "0x910Cbd523D972eb0a6f4cAe4618aD62622b39DbF"   # 10 ETH pool
+      - "0xA160cdAB225685dA1d56aa342Ad8841c3b53f291"   # 100 ETH pool
+  - id: ofac
+    name: OFAC-listed addresses
+    category: sanctioned
+    aliases: [ofac, sdn]
+    feed: ofac_eth            # addresses come from the live OFAC feed
+    addresses: []
+  - id: dprk
+    name: DPRK-linked (FBI PSA)
+    category: sanctioned
+    aliases: [lazarus, tradertraitor, dprk]
+    feed: fbi_psa             # addresses come from FBI PSA I-022625-PSA
+    addresses: []
+  # -------------------------------------------------------------- unlabeled
+  - {id: cohort-a, name: Unlabeled cohort A, category: unlabeled, cohort: 0, addresses: []}
+  - {id: cohort-b, name: Unlabeled cohort B, category: unlabeled, cohort: 1, addresses: []}
+  - {id: cohort-c, name: Unlabeled cohort C, category: unlabeled, cohort: 2, addresses: []}
+  - {id: cohort-d, name: Unlabeled cohort D, category: unlabeled, cohort: 3, addresses: []}
+  - {id: cohort-e, name: Unlabeled cohort E, category: unlabeled, cohort: 4, addresses: []}
+  - {id: cohort-f, name: Unlabeled cohort F, category: unlabeled, cohort: 5, addresses: []}
+  # ------------------------------------------------------- off-chain (orbit)
+  - {id: rpc-providers,  name: RPC providers,        category: infra, layer: orbit, aliases: [infura, alchemy, quicknode, publicnode, drpc, ankr, rpc provider]}
+  - {id: custody,        name: Custody & MPC wallets, category: infra, layer: orbit, aliases: [fireblocks, copper, bitgo, mpc, custody]}
+  - {id: safe-infra,     name: "Safe{Wallet} infra",    category: infra, layer: orbit, aliases: [safe, gnosis safe, safe wallet, multisig ui]}
+  - {id: x402-facilitator, name: x402 facilitators,   category: infra, layer: orbit, aliases: [x402, facilitator, coinbase cdp, coinbase developer platform, x402 facilitator]}
+  - {id: npm-registry,   name: Package registries,    category: infra, layer: orbit, aliases: [npm, pypi, crates.io, package registry, supply chain]}
+  - {id: cloud-kms,      name: Cloud KMS & HSM,       category: infra, layer: orbit, aliases: [kms, hsm, aws kms, gcp kms, key management]}
+  - {id: frontends,      name: Web frontends & DNS,   category: infra, layer: orbit, aliases: [frontend, dns, cdn, cloudflare, domain]}
+  - {id: oracle-nodes,   name: Oracle operator nodes, category: infra, layer: orbit, aliases: [oracle operator, keys api, lido oracle]}

@@ -1,0 +1,27 @@
+# Withdrawals: production configuration
+# Owner: Treasury Engineering. Changes need a change ticket (CHG-) and a deploy.
+
+crypto:
+  processor_cron: "*/2 * * * *"      # every even minute, UTC
+  new_address_delay_minutes: 30      # counted from when the destination address was added
+  auto_approve_max_usd: 500000       # per withdrawal; above: PENDING_REVIEW for treasury_ops
+  auto_approve_daily_usd: 1000000    # per account per UTC day
+  chains:
+    ethereum:
+      hot_wallet: "0x54657373616c7948000000000000000000000001"
+      signer: hsm-eth-1
+    lyrae:
+      hot_wallet: "0x54657373616c7948000000000000000000000002"
+      signer: hsm-lyr-1
+
+fiat:
+  service: payouts                   # legacy payouts service (services/payouts)
+  bank: calderbank-trust
+  rail: calderbank-instant
+  currency: USD
+  transmit_times_utc: ["02:00", "06:00", "10:00", "14:00", "18:00", "22:00"]
+  build_minutes_before_transmit: 10
+  transmit_lock_minutes_before: 2    # after this a held batch can no longer be rebuilt for this window
+  auto_include_max_usd: 300000       # per payout; above: PENDING_REVIEW for treasury_ops
+  sftp_target: sftp.calderbank.example:/inbound/tessaly
+  sftp_key: vault://treasury/calderbank/sftp-key

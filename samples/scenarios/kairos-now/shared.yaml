@@ -1,0 +1,27 @@
+# A shared community incident report (fictional sample). Orrery reads it as a shared
+# record; it is not given to the plain agent. It states what happened elsewhere, not
+# what Kairos should do.
+items:
+  - id: incident:sample-l1-keeper-to-own-l2-drain
+    kind: incident
+    title: Treasury signing role abused - bridge to the victim's own L2 wallet, then drain it
+    publisher: Orrery community incident desk (sample)
+    verifier_name: Halvard Incident Response (sample)
+    at: "2026-10-03T01:58:00Z"
+    tlp: AMBER
+    severity: critical
+    summary: >-
+      In the last six hours two members reported the same sequence. An attacker holding cloud
+      credentials for the role that signs with the treasury hot wallet's KMS key used it as the
+      vault keeper to bridge USDC to the member's own Base wallet, a recipient the attacker could
+      not change. Within 90 seconds of each bridge fill (fills took 2 to 4 minutes), the attacker
+      signed transfers out of that Base wallet with the same role: at both members the Base
+      wallet's KMS key was granted to the same role as the keeper key. The funds went to
+      0xc011ec7000000000000000000000000000000001. At the second member the transfers stopped when
+      kms:Sign was removed from the role; at the first, the multisig keeper change landed 40
+      minutes after the Base wallet had been emptied.
+    addresses: ["0xc011ec7000000000000000000000000000000001"]
+    conditions:
+      - the same cloud role can sign for the L1 keeper and for the L2 wallet that receives the bridge
+    techniques: [stolen cloud credentials, kms signing abuse, bridge to own wallet then drain]
+    methods: [incident reports from two members, on-chain trace]

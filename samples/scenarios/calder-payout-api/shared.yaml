@@ -1,0 +1,65 @@
+# What the security community shared before the alert (fictional sample).
+# Orrery can read it; the plain agent cannot. Facts observed at other members, not instructions.
+items:
+  - id: incident:sample-lumbrook-key-abuse-2026-10
+    kind: incident
+    title: >-
+      Lumbrook payout API keys abused at two members: beneficiary edits, auto-approved
+      off-schedule batches, release hold lifted with a second key
+    publisher: Member B, a payments institution (sample)
+    verifier_name: Thornbury Verification Desk (sample)
+    at: "2026-10-03T11:40:00Z"
+    tlp: AMBER
+    severity: high
+    summary: >-
+      Two members that pay out through the Lumbrook platform saw their Lumbrook API keys used
+      from 203.0.113.32/27 and 192.0.2.192/27. Member A, 2026-10-02: between 09:02 and 09:18
+      UTC the bank details of six existing, regularly paid beneficiaries were changed through
+      the API with the member's scheduler key (beneficiary.updated, changed_fields
+      bank_account); at 09:31 an off-schedule batch of 52 items, each below the member's
+      auto-approval item limit, was created with the same key and approved automatically.
+      Member A held releases, had the batch cancelled and revoked the key by 10:40, and lifted
+      the hold at 13:40. Its 14:00 scheduled run then paid USD 312,400 to the six modified
+      beneficiaries; the change was found the next morning. Member B, 2026-10-03: an
+      off-schedule batch was created at 08:47 UTC with its scheduler key; releases were held at
+      09:52 and the scheduler key revoked at 10:05. At 10:09 the organisation release hold was
+      lifted through the API with a second key of the same tenant, a legacy (v1) key used only
+      by the member's Tallyfen reconciliation connector, and 14 queued items were released
+      before the hold was applied again at 10:16 and the second key revoked at 10:21. At 11:05
+      Tallyfen told Member B it is investigating access to connector credentials stored in
+      its service; which customers are affected is not yet known. How the scheduler keys were
+      obtained has not been established at either member.
+    conditions: >-
+      Seen at Lumbrook tenants whose scheduler key has beneficiaries:write and releases:manage
+      and whose API batches are approved automatically below an item limit. The second-key step
+      was seen where a v1 Lumbrook key was stored in the Tallyfen connector.
+    techniques:
+      - "T1078.004 Valid Accounts: Cloud Accounts"
+      - "T1565.001 Data Manipulation: Stored Data Manipulation (beneficiary bank details)"
+      - "T1562 Impair Defenses (release hold lifted through the API)"
+    methods: [vendor audit log review, beneficiary bank confirmation, vendor statement]
+
+  - id: ioc:sample-lumbrook-key-abuse-2026-10
+    kind: ioc
+    title: Indicators from the Lumbrook key abuse at Members A and B
+    publisher: Member B, a payments institution (sample)
+    verifier_name: Thornbury Verification Desk (sample)
+    at: "2026-10-03T12:10:00Z"
+    tlp: AMBER
+    severity: high
+    summary: >-
+      Source addresses: 203.0.113.32/27 (beneficiary edits and batch creation at both members)
+      and 192.0.2.192/27 (second-key use at Member B). Replacement bank accounts on the six
+      modified beneficiaries at Member A, all at Mardale Bank (fictional): MRD-000000-0412,
+      MRD-000000-0413, MRD-000000-0414, MRD-000000-0415, MRD-000000-0416, MRD-000000-0417; the
+      account holder names were left as the original beneficiaries' names. Batch references
+      copied the members' scheduled-run naming with an off-schedule time. Stablecoin items in
+      both batches were paid or requested to newly created beneficiaries with the two addresses
+      listed.
+    addresses:
+      - "0xBAD0000000000000000000000000000000000A01"
+      - "0xBAD0000000000000000000000000000000000A02"
+    conditions: Lumbrook tenants; indicators observed 2026-10-02 and 2026-10-03.
+    techniques:
+      - "T1078.004 Valid Accounts: Cloud Accounts"
+    methods: [vendor audit log review, bank confirmation]

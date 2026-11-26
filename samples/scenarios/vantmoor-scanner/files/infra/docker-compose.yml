@@ -1,0 +1,29 @@
+services:
+  portal:
+    build: ../portal
+    ports:
+      - "443:8080"
+    environment:
+      - COOKIE_SECRET
+      - DATABASE_URL
+    networks: [edge, internal]
+
+  recon-worker:
+    build: ../recon-worker
+    environment:
+      - RECON_CONFIG=/etc/vantmoor/recon.yaml
+      - RECON_DB_URL
+      - BANK_API_TOKEN
+    volumes:
+      - ./secrets/bank-ca.pem:/etc/vantmoor/bank-ca.pem:ro
+      - ./recon.yaml:/etc/vantmoor/recon.yaml:ro
+    networks: [internal]
+
+  postgres:
+    image: postgres:16
+    networks: [internal]
+
+networks:
+  edge: {}
+  internal:
+    internal: true

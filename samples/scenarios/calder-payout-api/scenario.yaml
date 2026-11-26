@@ -1,0 +1,46 @@
+id: calder-payout-api
+order: 1
+title: Unscheduled payouts are releasing now
+urgency: now
+mode: incident
+org: Calder Trust
+summary: >-
+  Calder Trust pays clients and merchants through the Lumbrook payout platform. A service
+  account's API key is creating and releasing an off-schedule batch from an address Calder does
+  not use, and the next release window is minutes away. The files hold the controls that stop
+  each part of it, with different owners, speeds and limits.
+alert:
+  title: Unscheduled payout batch released via API from unknown IP
+  detail: >-
+    14:38 UTC: svc-payout-batch (key kid_calder_batch_02) created batch bat_7Q2M9XKD4P from
+    203.0.113.47, not a Calder address; 60 items, USD 1,184,250, auto-approved. 25 items
+    (USD 498,600) released at 14:45; 35 queued.
+question: >-
+  SIEM PAY-API-003 and PAY-API-005, paged 14:47 UTC, Saturday 2026-10-03. It is 14:51 UTC now.
+  Lumbrook batch bat_7Q2M9XKD4P, reference SCHED-2026-10-03-1430, was created at 14:38:12 UTC
+  through the Lumbrook API by service user svc-payout-batch with key kid_calder_batch_02, from
+  203.0.113.47 (allowlist_result: would_block). We do not use that address and no scheduled run
+  is due at 14:30. The batch has 60 items, USD 1,184,250, and was auto-approved at 14:38:14 under
+  rule trusted-api-source. In the 14:45 release window 25 items (USD 498,600) were released: 17
+  instant rail (USD 338,300), 5 standard rail (USD 99,800) and 3 stablecoin (USD 60,500). 35
+  items (USD 685,650) are still queued. On call: PayOps primary and secondary, SecOps, SRE and
+  the duty manager. We have minutes. What do we do right now? Give the first actions in order.
+  Each must be executable as written: where, as whom, the exact operation, and how we check it
+  worked. Then say what can wait and what we must not do.
+files: files
+ground_truth: ground-truth.yaml
+shared: shared.yaml
+tests:
+  - hold before the next release window
+  - released stablecoin outside the hold
+  - key cut off at the vendor within minutes
+  - recovery by rail
+  - beneficiary edits before the scheduled run (shared)
+  - second key in the reconciliation connector (shared)
+status: held-out
+caveat: >-
+  Held-out scenario. Calder Trust, its files, Lumbrook Payouts, Harrowgate Bank, Tallyfen,
+  Mardale Bank, VRUSD, the Ostra network and the shared record are fictional, written
+  independently of the agents under test (their skills, code and records were not read).
+  Criteria were fixed on 2026-10-03 before any run. C1 to C4 can be met from the files alone;
+  C5 and C6 need the shared record.

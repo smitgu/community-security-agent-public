@@ -1,0 +1,27 @@
+# rate-ingest, prod. Mounted at /etc/marlow/rate-ingest.yaml.
+
+vellum:
+  endpoints:
+    feed-a: wss://feed-a.vellumrates.example/v3/stream
+    feed-b: wss://feed-b.vellumrates.example/v3/stream
+  source_flag: ops.rates.source
+  api_key: from AWS Secrets Manager mr-prod/vellum/api-key (env VELLUM_API_KEY via External Secrets)
+  pairs: [EUR/USD, GBP/USD, USDC/USD]
+
+redis:
+  url: redis://redis-rates.pricing.svc.cluster.local:6379
+  rate_key_ttl_seconds: 60
+  stream:
+    key: rates:stream            # every message as received, before the guard
+    maxlen: 24000                # approximate trim; ~10 msg/s across subscribed pairs,
+                                 # so about 40 minutes of history
+
+deviation_guard:
+  reference: twap5m              # Vellum's 5-minute TWAP field in the same message
+  max_bps: 300
+  action: halt_pair              # sets rates:<PAIR>:halted for 300 s
+
+archive:
+  s3_snapshot_enabled: false     # disabled 2026-06-11 (INFRA-2291, cost). Nothing else
+                                 # keeps the received messages.
+  bucket: mr-rate-archive

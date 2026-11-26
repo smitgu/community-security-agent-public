@@ -1,0 +1,85 @@
+html:has(.tu-dialog[open]) { overflow: hidden; }
+.team-update-trigger, .tu-dialog {
+  --tu-accent: var(--accent, var(--brass));
+  --tu-muted: var(--muted, var(--text2));
+  --tu-surface: var(--surface, var(--glass-strong));
+  --tu-font: var(--font-sans, var(--font, var(--sans)));
+  --tu-mono: var(--font-mono, var(--mono));
+  --tu-button-text: var(--bg, var(--bg0, var(--ink0)));
+  color: var(--text); font-family: var(--tu-font);
+}
+.team-update-trigger { position: relative; flex: none; display: inline-grid; place-items: center; width: 32px; height: 32px; padding: 0; border: 1px solid transparent; border-radius: 50%; background: transparent; color: var(--tu-muted); cursor: pointer; }
+.team-update-trigger.needs-attention .tu-dot { background: var(--warning, var(--mismatch, var(--choke))); }
+.team-update-trigger svg, .tu-close svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+.tu-dot { position: absolute; top: 4px; right: 3px; display: block; width: 4px; height: 4px; border-radius: 50%; background: var(--tu-accent); pointer-events: none; }
+.tu-dot[hidden] { display: none; }
+.team-update-trigger:hover { color: var(--text); border-color: var(--line); background: color-mix(in srgb, var(--text) 4%, transparent); }
+.team-update-trigger:focus-visible, .tu-dialog button:focus-visible, .tu-dialog summary:focus-visible, .tu-dialog a:focus-visible { outline: 2px solid var(--tu-accent); outline-offset: 3px; }
+.tu-dialog { width: min(600px, calc(100vw - 32px)); max-width: none; max-height: min(84dvh, 820px); margin: auto; padding: 0; border: 1px solid var(--line); border-radius: calc(var(--radius) + 4px); background: var(--tu-surface); box-shadow: var(--shadow, 0 28px 100px rgb(0 0 0 / .5)); overflow: hidden; font-size: 13px; line-height: 1.6; }
+.tu-dialog[open] { display: flex; flex-direction: column; }
+.tu-dialog::backdrop { background: rgb(0 0 0 / .45); backdrop-filter: blur(6px); }
+.tu-header { flex: none; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 24px 28px 18px; border-bottom: 1px solid var(--line); }
+.tu-eyebrow { margin-bottom: 5px; font-size: 9px; font-weight: 600; letter-spacing: .22em; color: var(--tu-accent); }
+.tu-dialog h2 { margin: 0; font-family: var(--display, var(--tu-font)); font-size: 23px; font-weight: 500; letter-spacing: .02em; color: var(--text); }
+.tu-dialog h3 { margin: 0; font-size: 13px; font-weight: 600; color: var(--text); }
+.tu-close { display: inline-grid; place-items: center; flex: none; width: 34px; height: 34px; padding: 0; border: 1px solid var(--line); border-radius: 50%; background: transparent; color: var(--tu-muted); cursor: pointer; }
+.tu-close:hover { color: var(--text); background: color-mix(in srgb, var(--text) 6%, transparent); }
+.tu-body { min-height: 0; overflow: auto; overscroll-behavior: contain; padding: 22px 28px; }
+.tu-status { margin: 0 0 20px; }
+.tu-status > strong { display: block; font-size: 15px; font-weight: 500; color: var(--text); }
+.tu-status p { margin: 6px 0 0; color: var(--tu-muted); font-size: 12px; }
+.tu-status.is-warning > strong { color: var(--warning, var(--mismatch, var(--choke))); }
+.tu-status > strong { display: flex; align-items: center; gap: 9px; }
+.tu-spinner { flex: none; width: 13px; height: 13px; border: 1.5px solid color-mix(in srgb, var(--tu-accent) 30%, transparent); border-top-color: var(--tu-accent); border-radius: 50%; animation: tu-spin .9s linear infinite; }
+@keyframes tu-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .tu-spinner { animation-duration: 3s; } }
+.tu-waiting { display: grid; gap: 6px; margin: 12px 0 0; padding: 10px 12px 10px 28px; border: 1px solid var(--line); border-radius: var(--radius); background: color-mix(in srgb, var(--text) 3%, transparent); color: var(--tu-muted); font-size: 12px; overflow-wrap: anywhere; }
+.tu-waiting { color: var(--text); font-variant-numeric: tabular-nums; }
+.tu-long, .tu-closed { margin: 0 0 20px; padding: 14px 16px; border: 1px solid var(--line); border-radius: var(--radius); font-size: 12px; color: var(--tu-muted); }
+.tu-long p { margin: 8px 0 0; overflow-wrap: anywhere; }
+.tu-long .tu-last { font-size: 11px; opacity: .8; }
+.tu-long code, .tu-technical pre { font-family: var(--tu-mono); font-size: 11px; color: var(--text); }
+.tu-closed ul { padding-left: 17px; margin: 8px 0 0; display: grid; gap: 5px; }
+.tu-technical pre { margin: 10px 0 0; padding: 10px; max-height: 180px; overflow: auto; border: 1px solid var(--line); border-radius: var(--radius); white-space: pre-wrap; overflow-wrap: anywhere; }
+.tu-components { display: grid; gap: 12px; }
+.tu-component { margin: 0; padding: 16px 18px; border: 1px solid var(--line); border-radius: var(--radius); background: color-mix(in srgb, var(--text) 2%, transparent); }
+.tu-component-heading { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.tu-component-heading a { flex: none; color: var(--tu-accent); font-size: 11px; text-decoration: none; }
+.tu-component-heading a:hover { text-decoration: underline; }
+.tu-versions { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 18px; align-items: end; margin: 15px 0; font: 17px/1.4 var(--tu-mono); overflow-wrap: anywhere; }
+.tu-versions small { display: block; margin-bottom: 3px; font: 10px/1.5 var(--tu-font); color: var(--tu-muted); }
+.tu-recommended { color: var(--tu-accent); }
+.tu-arrow { color: var(--tu-muted); font-size: 16px; padding-bottom: 3px; }
+.tu-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.tu-tag { display: inline-flex; padding: 3px 8px; margin-top: 2px; border: 1px solid var(--line); border-radius: 5px; font-size: 10px; color: var(--tu-muted); }
+.tu-tag.is-caution { color: var(--warning, var(--mismatch, var(--choke))); }
+.tu-link { align-self: center; padding: 0; border: 0; background: none; color: var(--tu-accent); font: 11px var(--tu-font); cursor: pointer; }
+.tu-link:not(:disabled):hover { text-decoration: underline; }
+.tu-link:disabled { opacity: .4; cursor: default; }
+.tu-compatibility { margin-top: 12px; font-size: 11px; color: var(--tu-muted); }
+.tu-dialog summary { cursor: pointer; width: fit-content; }
+.tu-dialog summary:hover { color: var(--text); }
+.tu-compatibility dl { display: grid; gap: 5px; margin: 9px 0 0; }
+.tu-compatibility dl > div { display: grid; grid-template-columns: 90px minmax(0, 1fr); gap: 10px; }
+.tu-compatibility dt, .tu-compatibility dd { margin: 0; overflow-wrap: anywhere; }
+.tu-compatibility dd { font-family: var(--tu-mono); color: var(--text); }
+.tu-changes { margin-top: 22px; }
+.tu-changes ul { padding-left: 17px; margin: 10px 0 0; display: grid; gap: 7px; font-size: 12px; color: var(--tu-muted); }
+.tu-changes li { overflow-wrap: anywhere; }
+.tu-changes li ul { margin-top: 5px; gap: 4px; }
+.tu-changes strong { color: var(--text); font-weight: 600; }
+.tu-changes code { padding: 1px 4px; border-radius: 4px; background: color-mix(in srgb, var(--text) 6%, transparent); font: .92em var(--tu-mono); color: var(--text); }
+.tu-changes a { color: var(--tu-accent); text-underline-offset: 2px; }
+.tu-technical { margin-top: 20px; padding-top: 14px; border-top: 1px solid var(--line); font-size: 11px; color: var(--tu-muted); }
+.tu-technical p { margin: 10px 0 0; overflow-wrap: anywhere; }
+.tu-technical code { font-family: var(--tu-mono); }
+.tu-error { color: var(--danger, var(--crimson, var(--threat))); font-size: 12px; }
+.tu-footer { flex: none; padding: 16px 28px 22px; border-top: 1px solid var(--line); }
+.tu-footer > p { margin: 0 0 14px; color: var(--tu-muted); font-size: 11px; }
+.tu-actions { display: flex; justify-content: flex-end; gap: 10px; }
+.tu-actions button { border-radius: var(--radius); min-height: 38px; padding: 8px 14px; font: 12px var(--tu-font); cursor: pointer; }
+.tu-secondary { border: 1px solid var(--line); background: transparent; color: var(--text); }
+.tu-primary { border: 1px solid transparent; background: var(--tu-accent); color: var(--tu-button-text); font-weight: 600 !important; }
+.tu-actions button:disabled { opacity: .4; cursor: default; }
+.tu-actions button:not(:disabled):hover { filter: brightness(1.12); }
+@media (max-width: 600px) { .tu-dialog { width: calc(100vw - 24px); max-height: calc(100dvh - 32px); border-radius: var(--radius); } .tu-header { padding: 18px 20px 14px; } .tu-body { padding: 18px 20px; } .tu-footer { padding: 14px 20px 18px; } .tu-component { padding: 14px; } .tu-actions { flex-direction: column-reverse; } .tu-actions button { width: 100%; min-height: 42px; } }

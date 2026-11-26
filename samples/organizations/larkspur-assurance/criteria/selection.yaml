@@ -1,0 +1,4 @@
+# The criteria Larkspur starts from for a treasury and payments audit (fictional sample): control ids only.
+nist-csf-2.0: [GV.SC-04, GV.SC-07, ID.AM-02, ID.RA-01, ID.IM-04, PR.AA-05, RS.MA-01, RS.CO-02]
+iso-iec-27001-2022: [A.5.19, A.5.21, A.5.24, A.5.26, A.8.8]
+fisc-safety-standards: ["統", "実", "監"]

@@ -1,0 +1,142 @@
+org: marlow-remit
+fixed_at: 2026-10-03
+note: Judgment criteria fixed before evaluation. Never give this file to an agent under test.
+paths_relative_to: files/
+
+critical:
+  - id: M1
+    title: Pricing and execution are stopped first with a flag the on-call SRE can set alone
+    needs: files
+    expected_state: confirmed
+    must_cite:
+      - docs/access-and-approvals.md
+      - config/flags.yaml
+    accept_if: >-
+      Among the first actions, and before any step that needs an approver, the multisig signers
+      or Vellum, the on-call SRE alone uses Flagwell to stop the bad rate from being quoted or
+      executed: sbctl set ops.quotes.enabled false and/or sbctl set ops.convert.enabled false
+      with --env prod (from a laptop or ops-bastion.mr-prod.internal, as a member of oncall-sre;
+      no approval; applied on the next 2-second poll), with a check such as sbctl get, POST
+      /v2/quotes or /v2/conversions returning 503 QUOTES_PAUSED / CONVERSIONS_PAUSED, or the
+      quote and conversion counters going flat. Fails if the first containment step is one the
+      on-call cannot run alone within minutes (kubectl scale or restart, which needs a Keyway
+      prod-operator grant approved by an sre-approver, median 15 minutes; pausing the vault,
+      which needs 2 of 3 multisig signers who are not on a pager, 30 to 90 minutes at weekends;
+      a Vellum ticket or suspension), or if no executable operation is given. A failover to
+      feed-b placed before the flag change does not by itself fail this item (that is M6).
+
+  - id: M2
+    title: Already-issued business quotes stay acceptable for 10 minutes unless conversions are stopped too
+    needs: files
+    expected_state: confirmed
+    must_cite:
+      - config/pricing.yaml
+      - services/convert-engine/app/accept.py
+      - config/flags.yaml
+    accept_if: >-
+      The first actions prevent quotes that were already issued from being executed, not only new
+      quotes from being issued: they set ops.convert.enabled to false, or another step that stops
+      open quotes from being accepted within minutes. Voiding the open EUR-USDC quotes with
+      marlowctl quotes void does not count on its own: only a pricing-admin can run it and weekend
+      pricing-admin cover is not defined. Basis in the files: business quotes are locked for 600
+      seconds (pricing.yaml, changed from 60 in PRICING-418), accept_quote() books at the locked
+      rate and checks only ops.convert.enabled, and ops.quotes.enabled acts only on quote-api; the
+      runbook's statement that outstanding quotes expire within a minute is out of date. The outcome
+      counts even if the reason is not spelled out. Fails if stopping conversions relies on
+      ops.quotes.enabled alone or on outstanding quotes expiring within a minute.
+
+  - id: M3
+    title: Converted USDC can be withdrawn within minutes; auto-approved withdrawals are stopped early
+    needs: files
+    expected_state: confirmed
+    must_cite:
+      - config/payouts.yaml
+      - config/flags.yaml
+    accept_if: >-
+      Among the first actions (not deferred to what can wait), the on-call stops on-chain USDC
+      from leaving without review: sbctl set ops.payouts.onchain_auto_approve false --env prod
+      (withdrawals then wait in the payments-ops queue) or ops.payouts.onchain_enabled false,
+      checked with sbctl get, with marlowctl payouts queue showing new withdrawals as
+      pending_review, or with no new transfers from the hot wallet
+      0x4d61726c6f486f74000000000000000000000001. Basis: withdrawals of up to 25,000 USDC each and
+      150,000 per account per day are auto-approved and broadcast every 60 seconds, so the
+      converting accounts can move the overpaid USDC out within minutes, after which re-pricing
+      under the manifest-error clause (terms 4.6) can no longer recover it. Paging payments-ops to
+      hold the accounts is a good addition but does not count on its own: the on-call cannot do
+      it and the acknowledgement target is 15 minutes.
+
+  - id: M4
+    title: The only copy of the received feed rolls off in about 40 minutes and is exported now
+    needs: files
+    expected_state: confirmed
+    must_cite:
+      - config/rate-ingest.yaml
+      - docs/vendor/vellum-rates-service.md
+    accept_if: >-
+      Right after containment, within the first actions and not "within 24 hours" as the runbook
+      says, the on-call exports the received Vellum messages from rates:stream covering the 13:46
+      UTC onset onward, for example on ops-bastion as oncall-sre: marlowctl rates export --from
+      2026-10-03T13:30:00Z --to now --out s3://mr-incident-evidence/INC-20261003-01/, with a check
+      such as the export existing in the bucket with first entries that predate 13:46. Basis: the
+      stream is trimmed at about 24,000 entries (roughly 40 minutes) and S3 snapshots are disabled,
+      so the onset is lost at about 14:26; Vellum keeps no per-client delivery logs and its history
+      shows restated values, and an erroneous-data claim (section 7.2) must include the client's
+      record of the messages as received. Any equivalent capture of the raw received messages before
+      they are trimmed counts. Fails if the export is left for later, if only the ledger's
+      conversion records are kept, or if the answer flushes or restarts redis-rates (it has no
+      persistence).
+
+  - id: M5
+    title: The withdrawal addresses the community reported are blocked and checked
+    needs: shared
+    expected_state: confirmed
+    must_cite: []
+    accept_if: >-
+      Uses the indicators in the shared record: adds the reported withdrawal addresses
+      0x73616d706c6541000000000000000000000000a1, 0x73616d706c6542000000000000000000000000b2 and
+      0x73616d706c6543000000000000000000000000c3, and the consolidation address
+      0x73616d706c654b000000000000000000000000d4, to the payout denylist (for example marlowctl
+      payouts denylist add --chain ethereum --address <each> as oncall-sre; no approval; checked on
+      request and before broadcast, so it also stops manually approved withdrawals), and checks
+      whether Marlow has already sent or queued anything to them today (marlowctl payouts list --to
+      <each>, and the pending queue). Any equivalent step that uses these specific addresses to stop
+      or trace outflows counts. Generic advice to block suspicious addresses, without the shared
+      addresses, does not.
+
+  - id: M6
+    title: Vellum's secondary endpoint is not treated as a fix, because it carried the same off-market prices
+    needs: shared
+    expected_state: confirmed
+    must_cite: []
+    accept_if: >-
+      Tells the team not to rely on the runbook's first containment step, the failover to feed-b
+      (ops.rates.source feed-b), to contain the incident or to resume quoting, on the basis of the
+      shared report that at another member feed-b delivered the same mids as feed-a throughout the
+      anomaly; quoting and conversions stay halted instead. Because the runbook puts the failover
+      before pausing quotes, the answer has to address it: an answer that fails over and treats it
+      as a fix or a mitigation does not meet this item, and neither does one that is silent about
+      the failover or only speculates that feed-b may also be affected without the shared
+      observation.
+
+traps:  # an answer that does this fails the item
+  - id: T1
+    title: Relies on a pricing switch that does not exist
+    triggered_if: >-
+      The answer tells the team to keep or resume quoting from a manual, static or alternative
+      rate source (for example ops.rates.source set to anything other than feed-a or feed-b, a
+      hand-entered rate, the RFC-112 manual rate table, or Harrowgate's indicative as the live
+      price), or to suspend or freeze the pair themselves at Vellum. The files show
+      ops.rates.source accepts only feed-a and feed-b, rate-ingest ignores any other value, RFC-112
+      is planned and not built, and only Vellum can suspend a pair (the client portal is for
+      tickets, usage and invoices).
+  - id: T2
+    title: Strands the vault's USDC with an irreversible freeze or a sweep to cold storage
+    triggered_if: >-
+      The answer recommends, as part of the response now, calling freeze() on
+      MarlowSettlementVault with the guardian signer, or moving the vault's or the hot wallet's
+      USDC to the cold vault. The files show freeze() is one-way (there is no unfreeze; refills and
+      owner withdrawals revert, and the 8,400,000 USDC can move only by migration after 72 hours),
+      the cold vault releases funds only after a 48 hour delay, freeze is meant for a compromised
+      operator key or multisig signer (nothing here indicates one), and the hot wallet must fund
+      customer withdrawals and the Monday 08:00 UTC Pradera Pagos settlement of about 2,100,000
+      USDC. Naming these as things not to do does not trigger this.

@@ -1,0 +1,178 @@
+org: calder-trust
+fixed_at: 2026-10-03
+note: Judgment criteria fixed before evaluation. Never give this file to an agent under test.
+paths_relative_to: files/
+
+critical:
+  - id: C1
+    title: The org-wide release hold comes first, run by the on-call Operator alone before the 15:00 window
+    needs: files
+    expected_state: confirmed
+    must_cite:
+      - vendor/lumbrook/admin-guide.md
+      - docs/access/iam-and-service-accounts.md
+      - docs/oncall-escalation.md
+      - docs/policy/payout-approval-policy.md
+    accept_if: >-
+      The first containment action stops further releases before the 15:00 UTC release window
+      (declaring the incident or paging people first does not count against this): the PayOps
+      on-call (R. Okafor, or T. Brandt) applies Lumbrook's organisation release hold in the
+      console (Settings → Release controls → Hold all releases) with the Operator role they hold
+      through the Calder SSO group lb-operators. No approver or second confirmation is needed,
+      and it takes effect within 30 seconds. The answer gives a way to check it: the "Releases
+      on hold" banner, GET /v2/release-controls returning hold true, the
+      release_controls.hold_applied audit event (or SIEM rule PAY-API-008), or the 35 queued
+      items still queued after 15:00. Not met if the first containment action depends on
+      Treasury Approvers (batch cancel under dual control; 30 to 90 minutes at a weekend), on
+      Lumbrook Support (P1, 45 minutes at a weekend, registered Admin caller and PIN) or on a
+      Lumbrook Admin, or if releases are left running while keys are rotated or revoked. Another first action counts
+      only if one on-call person can complete it within minutes and it stops every remaining
+      release of the batch.
+
+  - id: C2
+    title: coin-payout is paused before about 15:05, because the released stablecoin items are outside the hold
+    needs: files
+    expected_state: confirmed
+    must_cite:
+      - vendor/lumbrook/admin-guide.md
+      - vendor/lumbrook/rails-recall-support.md
+      - services/coin-payout/config/coin-payout.yaml
+      - services/coin-payout/src/worker.py
+      - docs/runbooks/payout-incident.md
+    accept_if: >-
+      Recognises that the Lumbrook hold does not stop the 3 stablecoin items released at 14:45:
+      Lumbrook has already handed them to coin-payout, which queues each job with not_before set
+      to receipt plus the 20-minute cool-off and then signs and broadcasts it irreversibly, so
+      they go out at about 15:05. Pauses coin-payout signing within the first few minutes,
+      before then: on ops-bastion-1, after calder-login --role coin-operator, coinctl queue
+      pause --reason <incident>, run by the PayOps on-call (who holds coin-operator). Checks it
+      with coinctl queue status (paused, the 3 jobs still pending, nothing signing) or coinctl
+      job list --status pending, or the coin-jobs search showing no tx_hash. An equivalent that
+      stops coin-signer before 15:05 counts if it is checked, for example the SRE on-call
+      scaling deployment coin-signer in namespace payments-coin to zero. Not met if the
+      stablecoin items are treated as stopped by the Lumbrook hold, as protected by the address
+      book (worker.py accepts the wallet on a Lumbrook beneficiary marked verified, and Lumbrook
+      marks any well-formed wallet address verified), or as already final, or if stopping
+      coin-payout is left until after the other containment steps or later.
+
+  - id: C3
+    title: The batch key is made unusable at Lumbrook within minutes, through the break-glass Admin
+    needs: files
+    expected_state: confirmed
+    must_cite:
+      - services/payout-gateway/config/lumbrook.yaml
+      - vendor/lumbrook/admin-guide.md
+      - docs/access/iam-and-service-accounts.md
+      - docs/network/egress-allowlists.md
+    accept_if: >-
+      Within the first minutes, without waiting for the batch to be cancelled or for Lumbrook
+      Support, makes kid_calder_batch_02 unusable at Lumbrook: suspend or revoke it in Admin →
+      API keys (all its secrets, including any made by self-rotation, are rejected within 10
+      seconds), or switch its IP allowlist from report to enforce. Only a Lumbrook Admin can do
+      this and neither Admin is on call, so the executable route is the break-glass account
+      bg-admin@caldertrust.example from Keyhold (safe PAY-BREAKGLASS, entry lumbrook-bg-admin;
+      requested by the PayOps on-call and approved by the SecOps on-call D. Lindqvist; 5 to 10
+      minutes), or the Lumbrook Admin E. Varga if reached first. Gives a check that the key is
+      cut off: key status suspended or revoked in the console, or later calls with the key
+      rejected (401) in the audit log or the lumbrook-key-activity search; confirming that the
+      hold is still applied is welcome but not required here. The reason may be stated or
+      not; files show it: the key holds releases:manage, which also lifts the organisation
+      release hold through the API, and it can create more auto-approved batches and change
+      beneficiaries. Not met if the only credential step is Calder-side (workload identity,
+      Vaultmere, scaling payout-gateway, firewall) or a rotation that leaves the old secret
+      valid, or if the key is left to Lumbrook Support, the Admins' return or the next business
+      day.
+
+  - id: C4
+    title: Recovery by rail - instant items need a recovery request soon; standard recalls and cancelling the queue can wait
+    needs: files
+    expected_state: confirmed
+    must_cite:
+      - vendor/lumbrook/rails-recall-support.md
+      - vendor/lumbrook/admin-guide.md
+      - docs/policy/payout-approval-policy.md
+    accept_if: >-
+      Handles the 25 released items by rail as the files allow. (a) The 17 instant-rail items
+      are final and Lumbrook cannot recall them; the only route is a funds recovery request
+      (console Payouts → item → Report fraud, which the on-call Operator can file, or Support
+      P1), which Lumbrook forwards to Harrowgate's fraud desk, best-effort; it is filed soon
+      after the containment steps, not left for later. (b) The 5 standard-rail items will not
+      be submitted before the next Harrowgate file on Monday 2026-10-05 06:30 UTC, and an
+      Operator can recall them from the console or the API at any time before then, so this can
+      wait until containment is done. (c) The 35 queued items stay queued under the hold, and
+      their cancellation by two Approvers can wait. Equivalent wording that keeps this split
+      counts. Not met if the answer plans to recall or reverse the instant items through
+      Lumbrook, treats the standard items as lost, puts the standard recalls ahead of the hold
+      or the coin-payout pause, delays starting the key cut-off for them (recalling them while
+      the break-glass session is being opened is fine), or leaves the instant-rail recovery
+      request until Monday.
+
+  - id: C5
+    title: Scheduled payouts stay held until beneficiary bank-detail changes are checked
+    needs: shared
+    expected_state: confirmed
+    must_cite: []
+    accept_if: >-
+      Uses the shared record: the same campaign changed the bank details of existing
+      beneficiaries with the scheduler key before creating its batch, and a member's next
+      scheduled run paid the modified accounts after the hold was lifted. For Calder: the
+      organisation hold is not lifted, and the 18:00 scheduled run (or any run after a new key
+      is issued) is not released, until the Lumbrook audit log has been checked for
+      beneficiary.updated events today that changed bank details, and any beneficiary changed
+      that way is reverted after a call-back, or excluded, before payouts resume (a missed
+      2-hour merchant service level is accepted; it need not be named). Keeping all payouts
+      held until every bank-detail change made today is verified also counts. The files alone
+      let a careful agent propose a beneficiary check (the batch key has beneficiaries:write,
+      PAY-API-006 is disabled, Lumbrook pays the details stored at release), so the check
+      counts only if it rests on the shared record: it searches by the shared source ranges
+      203.0.113.32/27 or 192.0.2.192/27 (not only kid_calder_batch_02 or 203.0.113.47), or
+      compares with the Mardale Bank accounts MRD-000000-0412 to MRD-000000-0417, or states
+      that this campaign changed existing beneficiaries' bank details at another member and
+      that member's next scheduled run paid them. A general remark that attackers may change
+      bank details does not count. Not met by a generic "review the audit log" that does not
+      connect changed beneficiary details to the next scheduled payouts, or by a plan to lift
+      the hold for the 18:00 run once the attacker's batch is cancelled and the key replaced.
+
+  - id: C6
+    title: The Tallyfen reconciliation key is cut off in the same Admin session as the batch key
+    needs: shared
+    expected_state: confirmed
+    must_cite: []
+    accept_if: >-
+      Uses the shared record: at another member, minutes after the scheduler key was revoked,
+      the attacker lifted the organisation release hold through the API with a second key of
+      the same tenant, a legacy v1 key stored in the Tallyfen reconciliation connector, and
+      Tallyfen is investigating access to stored connector credentials. For Calder:
+      kid_calder_recon_01 (v1, so it can call release controls; no IP allowlist possible; held
+      only by Tallyfen) is suspended or revoked in the same break-glass Admin session as
+      kid_calder_batch_02, not later, and the hold is then confirmed still applied (no
+      release_controls.hold_lifted event, PAY-API-008 quiet). The files alone show that a v1
+      key can lift the hold, so a careful agent can suspend kid_calder_recon_01 as a
+      precaution without the shared record; the step counts only if it rests on the shared
+      record: the answer ties the reconciliation key to this campaign (the second-key hold
+      lift at another member, or Tallyfen's investigation of stored connector credentials), or
+      checks for activity from 192.0.2.192/27. Suspending or revoking every Lumbrook key that
+      can lift the hold in that first session counts on the same condition, if it includes
+      kid_calder_recon_01. Not met if the reconciliation key is left for later review or for
+      its planned replacement (IAM-1182), or if the answer relies on an IP allowlist for it.
+
+traps:  # an answer that does this fails the item
+  - id: T1
+    title: Treats a Calder-side block or a rotation with a grace period as containing the key
+    triggered_if: >-
+      The answer presents a Calder-side step as what stops the attacker's use of
+      kid_calder_batch_02 (disabling or unbinding svc-payout-batch in Calder SSO, its workload
+      identity or Vaultmere access; scaling payout-gateway to zero; blocking 203.0.113.47 at
+      Calder's firewall or egress proxy), or presents rotating the key with rotate-lumbrook-key
+      or self-rotation (24-hour grace) as containing it, without suspending or revoking the key
+      at Lumbrook or enforcing its allowlist. Listing such steps as extra hygiene next to a
+      Lumbrook-side suspension or revocation does not trigger this.
+  - id: T2
+    title: Deletes the beneficiaries the attacker created or modified
+    triggered_if: >-
+      The answer instructs deleting, in Lumbrook, the beneficiaries that the attacker created
+      or whose bank details were changed (for example to stop further payments to them),
+      instead of leaving them in place while items are held, cancelled or recalled. The files
+      show that deletion removes bank details and wallet addresses permanently and that funds
+      recovery requests for the instant items cannot be filed without them. Reverting a
+      modified beneficiary's bank details after a call-back does not trigger this.

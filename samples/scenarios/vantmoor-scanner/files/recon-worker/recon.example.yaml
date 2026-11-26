@@ -1,0 +1,7 @@
+bank:
+  base_url: https://api.bank.example
+  account: "0042-778812"
+  ca_bundle: /etc/vantmoor/bank-ca.pem
+report_to: finance@vantmoor.example
+smtp:
+  host: smtp.internal.vantmoor.example

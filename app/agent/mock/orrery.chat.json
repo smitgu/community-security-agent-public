@@ -1,0 +1,8 @@
+{
+  "answer": {
+    "answer": "Start with the team's stored analysis. Check the evidence for any open finding before deciding what to do next."
+  },
+  "calls": [
+    {"tool": "analysis", "args": {}}
+  ]
+}

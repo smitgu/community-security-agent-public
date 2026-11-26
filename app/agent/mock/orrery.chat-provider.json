@@ -1,0 +1,8 @@
+{
+  "answer": {
+    "answer": "Start with the open needs. Choose one that matches your coverage and read what evidence it asks for before claiming it. Nothing was claimed or published."
+  },
+  "calls": [
+    {"tool": "open_needs", "args": {}}
+  ]
+}

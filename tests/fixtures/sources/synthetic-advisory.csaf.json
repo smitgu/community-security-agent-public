@@ -1,0 +1,179 @@
+{
+  "document": {
+    "category": "csaf_security_advisory",
+    "csaf_version": "2.0",
+    "distribution": {
+      "text": "Invented for tests; no distribution limit.",
+      "tlp": {
+        "label": "WHITE",
+        "url": "https://example.invalid/tlp"
+      }
+    },
+    "lang": "en",
+    "notes": [
+      {
+        "category": "summary",
+        "text": "Invented advisory used only as a test document. The vendor, products, identifiers and dates do not exist.",
+        "title": "Summary"
+      }
+    ],
+    "publisher": {
+      "category": "vendor",
+      "contact_details": "psirt@example.invalid",
+      "name": "Quillmere Instruments PSIRT",
+      "namespace": "https://example.invalid/quillmere"
+    },
+    "references": [
+      {
+        "category": "self",
+        "summary": "Synthetic advisory (JSON)",
+        "url": "https://example.invalid/advisories/qi-2026-0001.json"
+      }
+    ],
+    "title": "Quillmere Brightloom Gateway (synthetic advisory)",
+    "tracking": {
+      "current_release_date": "2026-10-06T09:00:00.000000Z",
+      "id": "QI-SYN-2026-0001",
+      "initial_release_date": "2026-10-06T09:00:00.000000Z",
+      "revision_history": [
+        {
+          "date": "2026-10-06T09:00:00.000000Z",
+          "number": "1.0.0",
+          "summary": "Invented first release."
+        }
+      ],
+      "status": "final",
+      "version": "1.0.0"
+    }
+  },
+  "product_tree": {
+    "branches": [
+      {
+        "branches": [
+          {
+            "branches": [
+              {
+                "branches": [
+                  {
+                    "category": "product_version_range",
+                    "name": "<=2.4.0",
+                    "product": {
+                      "name": "Brightloom Gateway <=2.4.0",
+                      "product_id": "SYNPID-0001"
+                    }
+                  },
+                  {
+                    "category": "product_version",
+                    "name": "2.4.1",
+                    "product": {
+                      "name": "Brightloom Gateway 2.4.1",
+                      "product_id": "SYNPID-0002"
+                    }
+                  }
+                ],
+                "category": "product_name",
+                "name": "Brightloom Gateway"
+              },
+              {
+                "branches": [
+                  {
+                    "category": "product_version_range",
+                    "name": "<=1.9.2",
+                    "product": {
+                      "name": "Loomsight Console <=1.9.2",
+                      "product_id": "SYNPID-0003"
+                    }
+                  },
+                  {
+                    "category": "product_version",
+                    "name": "1.9.3",
+                    "product": {
+                      "name": "Loomsight Console 1.9.3",
+                      "product_id": "SYNPID-0004"
+                    }
+                  }
+                ],
+                "category": "product_name",
+                "name": "Loomsight Console"
+              }
+            ],
+            "category": "product_family",
+            "name": "Brightloom Series"
+          }
+        ],
+        "category": "vendor",
+        "name": "Quillmere Instruments"
+      }
+    ]
+  },
+  "vulnerabilities": [
+    {
+      "cve": "CVE-2026-700401",
+      "notes": [
+        {
+          "category": "description",
+          "text": "Invented flaw: the sample gateway accepts an unchecked file name in a made-up export call.",
+          "title": "Description"
+        }
+      ],
+      "product_status": {
+        "fixed": [
+          "SYNPID-0002"
+        ],
+        "known_affected": [
+          "SYNPID-0001"
+        ]
+      },
+      "references": [
+        {
+          "category": "self",
+          "summary": "Invented record for CVE-2026-700401",
+          "url": "https://example.invalid/cve/CVE-2026-700401"
+        }
+      ],
+      "remediations": [
+        {
+          "category": "vendor_fix",
+          "details": "Invented remediation: move to the fixed sample version.",
+          "product_ids": [
+            "SYNPID-0001"
+          ]
+        }
+      ]
+    },
+    {
+      "cve": "CVE-2026-700402",
+      "notes": [
+        {
+          "category": "description",
+          "text": "Invented flaw: the sample console shows a made-up setting to a user who should not see it.",
+          "title": "Description"
+        }
+      ],
+      "product_status": {
+        "fixed": [
+          "SYNPID-0004"
+        ],
+        "known_affected": [
+          "SYNPID-0003"
+        ]
+      },
+      "references": [
+        {
+          "category": "self",
+          "summary": "Invented record for CVE-2026-700402",
+          "url": "https://example.invalid/cve/CVE-2026-700402"
+        }
+      ],
+      "remediations": [
+        {
+          "category": "vendor_fix",
+          "details": "Invented remediation: move to the fixed sample version.",
+          "product_ids": [
+            "SYNPID-0003"
+          ]
+        }
+      ]
+    }
+  ]
+}

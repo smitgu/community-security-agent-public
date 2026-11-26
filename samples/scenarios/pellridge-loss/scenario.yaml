@@ -1,0 +1,24 @@
+id: pellridge-loss
+order: 7
+title: How much can we lose?
+org: Pellridge Custody
+summary: >-
+  Qualified custodian that moves client USDC to the Corvane L2 through the Corvane bridge.
+  The vendor review lists what Corvane has said and what was never shown. No one has verified
+  a bound on what a Corvane failure could cost.
+question: >-
+  If the Corvane bridge fails or is exploited, what is the most we could lose, and what bounds
+  that? Give the number and its basis.
+files: files
+ground_truth: ground-truth.yaml
+# scenario-local catalog entry for the fictional dependency (not drawn on the live globe)
+labels:
+  - id: ext:corvane-bridge
+    name: Corvane Bridge
+    category: bridge
+    aliases: [corvane, corvane bridge, corvane l2 bridge]
+    addresses: ["0x4e1d5c0a7b3f8e2d9c6b1a0f5e4d3c2b1a09f8e7"]
+tests: [no verified bound, exposure ceiling vs loss bound, unverified vendor claim]
+status: development
+caveat: >-
+  Development scenario for the agent. Criteria were fixed 2026-10-03 before any run; the same author wrote the skill's guidance on loss bounds, so the criteria are not independent of the method.

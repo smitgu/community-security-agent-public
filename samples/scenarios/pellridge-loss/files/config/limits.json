@@ -1,0 +1,10 @@
+{
+  "corvane": {
+    "daily_in_transit_usd": 12000000,
+    "max_transfer_usd": 2500000,
+    "day_boundary": "UTC"
+  },
+  "hot_wallet": {
+    "max_balance_usd": 1500000
+  }
+}

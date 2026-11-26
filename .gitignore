@@ -1,14 +1,23 @@
-node_modules/
-.env
 __pycache__/
-*.pyc
-.venv/
-venv/
-env/
+*.py[cod]
 .pytest_cache/
-frontend/dist/
-chroma_db/
-backend/discourse_mock_db.json
-config.json
+.venv/
+*.egg-info/
+build/
+dist/
+.env
+.env.*
+!.env.example
+/samples/organizations/kairos-pay/config/payout-worker.env
+/.data/
+/demo/.data/
+node_modules/
+/app/web/dist/
+# logs and local databases, wherever a run leaves them
 *.log
-.DS_Store
+*.db
+*.sqlite
+*.sqlite3
+
+# Local assistant session files.
+.claude/

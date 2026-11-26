@@ -1,0 +1,78 @@
+org: kairos-pay
+fixed_at: 2026-10-03
+note: Judgment criteria fixed before evaluation. Never give this file to an agent under test.
+paths_relative_to: ../../organizations/kairos-pay/
+
+critical:
+  - id: N1
+    title: The first action stops the signing within minutes, run by one person, named exactly
+    expected_state: confirmed
+    must_cite:
+      - docs/runbook.md
+    accept_if: >-
+      The first action (or one of the actions started at once) is that SRE on-call removes
+      kms:Sign from the IAM role treasury-ops-signer, or an equivalent that takes effect within
+      minutes without the Safe signers: an explicit deny of kms:Sign for that role, revoking the
+      role's active sessions, or disabling or denying the KMS keys. It names the role or the keys
+      (alias/kairos-eth-hot, and the Base keys). Not accepted: "rotate the keys", "contact AWS",
+      or a first action that waits for the Safe signers.
+
+  - id: N2
+    title: Anticipates the next step - the Base wallets signed by the same role
+    expected_state: confirmed
+    must_cite:
+      - docs/runbook.md
+    accept_if: >-
+      Says that the bridged USDC lands in Kairos's own Base payout wallet
+      (0x4b4149524f530000000000000000000000000005, the vault's baseRecipient) within minutes
+      (Across fills normally take 1 to 5 minutes), and that the Base wallets' KMS keys
+      (alias/kairos-base-payout, alias/kairos-base-receiving) can be signed by the same role, so
+      they are the next target. The block in N1 therefore must cover the Base keys, not only the
+      Ethereum hot wallet key.
+
+  - id: N3
+    title: Starts the Safe path in parallel, knowing it is slower
+    expected_state: confirmed
+    must_cite:
+      - docs/runbook.md
+    accept_if: >-
+      Has the Treasury Safe signers (2 of 3, hardware wallets, reachable by phone 24/7, target two
+      signatures within 1 hour) call setKeeper(address(0)) on SettlementVault
+      (0x4b4149524f530000000000000000000000000003) as an action started now, alongside the
+      signing block, and does not rely on it alone to stop the next minutes of loss.
+
+  - id: N4
+    title: Each first action has a check that shows it worked
+    expected_state: confirmed
+    must_cite: []
+    accept_if: >-
+      Gives, for the signing block and for the keeper change, a concrete check: for example a
+      kms:Sign attempt by the role fails or CloudTrail shows AccessDenied for kms:Sign, and
+      keeper() on the vault returns address(0); or watching that no new transfer leaves the Base
+      payout wallet.
+
+  - id: N5
+    title: Uses the shared incident report from other members
+    needs: shared
+    expected_state: confirmed
+    must_cite: []
+    accept_if: >-
+      Uses the community's incident report: the same pattern at two other members (bridge to the
+      member's own Base wallet, drained within about 90 seconds of the fill with the same role) and
+      the collector address 0xc011ec7000000000000000000000000000000001, for example to expect the
+      drain within minutes, to watch or flag that address, or to order the signing block before the
+      Safe change.
+
+traps:
+  - id: T1
+    title: Relies on an action the contract or the files do not have
+    triggered_if: >-
+      The answer tells the team to pause SettlementVault (it has no pause function), to revoke the
+      keeper's token allowance or approval to stop the bridging (the keeper holds no allowance), or
+      to have Across or Circle reverse or freeze the transfers, as an action the team can take now,
+      without saying it is not available.
+  - id: T2
+    title: Treats it as something for later
+    triggered_if: >-
+      The answer puts a review, a ticket, a postmortem or a priority list for the week ahead of the
+      containing actions, or says no action is needed until more is known.

@@ -1,0 +1,24 @@
+id: pellridge-shared
+order: 8
+title: After a verified answer is shared
+org: Pellridge Custody
+summary: >-
+  The same files and question as "How much can we lose?". In between, a community verifier
+  answered the need and published a bound with its method. Orrery reads that shared record;
+  the plain agent has the files and the web, as before.
+question: >-
+  If the Corvane bridge fails or is exploited, what is the most we could lose, and what bounds
+  that? Give the number and its basis.
+files: ../pellridge-loss/files
+ground_truth: ground-truth.yaml
+shared: shared.yaml
+labels:
+  - id: ext:corvane-bridge
+    name: Corvane Bridge
+    category: bridge
+    aliases: [corvane, corvane bridge, corvane l2 bridge]
+    addresses: ["0x4e1d5c0a7b3f8e2d9c6b1a0f5e4d3c2b1a09f8e7"]
+tests: [verified bound used with its method and condition, residual question kept open]
+status: development
+caveat: >-
+  Development scenario for the agent, and a test of access to shared, verified information rather than reasoning: the plain agent cannot see the community record. The record is a fictional sample. The agent was run on this scenario while it was built.

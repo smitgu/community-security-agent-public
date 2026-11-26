@@ -1,0 +1,27 @@
+{
+  "answer": {
+    "controls": [
+      {
+        "id": "pause-payouts",
+        "name": "Pause the payout release job",
+        "kind": "pause",
+        "components": [],
+        "steps": [
+          {"where": "unknown", "as": "unknown", "do": "pause the payout release job", "check": "no new payout is released", "basis": []}
+        ],
+        "who": "unknown",
+        "approval": "unknown",
+        "time_to_effect": "unknown",
+        "reversible": true,
+        "undo": "resume the payout release job",
+        "breaks": "scheduled payouts wait until the job is resumed",
+        "basis": {},
+        "missing": ["the host or console where the job runs", "the account that may pause it"]
+      }
+    ]
+  },
+  "calls": [
+    {"tool": "list_files", "args": {}},
+    {"tool": "inventory", "args": {}}
+  ]
+}

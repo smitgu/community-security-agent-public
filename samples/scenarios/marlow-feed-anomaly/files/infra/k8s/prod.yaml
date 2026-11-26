@@ -1,0 +1,190 @@
+# Prod workloads on EKS cluster mr-prod-euw1 (AWS eu-west-1). Applied by the deploy pipeline.
+# AWS account IDs are replaced by 000000000000 in this copy.
+---
+apiVersion: v1
+kind: Namespace
+metadata: { name: pricing }
+---
+apiVersion: v1
+kind: Namespace
+metadata: { name: payments }
+---
+apiVersion: v1
+kind: Namespace
+metadata: { name: treasury }
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: { name: redis-rates, namespace: pricing }
+spec:
+  replicas: 1
+  selector: { matchLabels: { app: redis-rates } }
+  template:
+    metadata: { labels: { app: redis-rates } }
+    spec:
+      containers:
+        - name: redis
+          image: redis:7.2
+          args: ["--save", "", "--appendonly", "no", "--maxmemory", "2gb"]   # cache only, no persistence
+          ports: [{ containerPort: 6379 }]
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: { name: rate-ingest, namespace: pricing }
+spec:
+  replicas: 1
+  selector: { matchLabels: { app: rate-ingest } }
+  template:
+    metadata: { labels: { app: rate-ingest } }
+    spec:
+      containers:
+        - name: rate-ingest
+          image: registry.mr-prod.internal/pricing/rate-ingest:2026.09.22-2
+          env:
+            - { name: FLAGWELL_URL, value: "https://flagwell.mr-prod.internal" }
+            - { name: FLAGWELL_POLL_MS, value: "2000" }
+            - name: VELLUM_API_KEY
+              valueFrom: { secretKeyRef: { name: vellum-api, key: api-key } }   # synced from AWS Secrets Manager
+          volumeMounts: [{ name: config, mountPath: /etc/marlow }]
+      volumes:
+        - name: config
+          configMap: { name: rate-ingest-config }   # config/rate-ingest.yaml
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: { name: quote-api, namespace: pricing }
+spec:
+  replicas: 4
+  selector: { matchLabels: { app: quote-api } }
+  template:
+    metadata: { labels: { app: quote-api } }
+    spec:
+      containers:
+        - name: quote-api
+          image: registry.mr-prod.internal/pricing/quote-api:2026.09.30-1
+          env:
+            - { name: FLAGWELL_URL, value: "https://flagwell.mr-prod.internal" }
+            - { name: FLAGWELL_POLL_MS, value: "2000" }
+            - { name: REDIS_URL, value: "redis://redis-rates.pricing.svc.cluster.local:6379" }
+            - { name: LEDGER_DB_HOST, value: "ledger-db.data.svc.cluster.local" }
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: { name: convert-engine, namespace: pricing }
+spec:
+  replicas: 3
+  selector: { matchLabels: { app: convert-engine } }
+  template:
+    metadata: { labels: { app: convert-engine } }
+    spec:
+      containers:
+        - name: convert-engine
+          image: registry.mr-prod.internal/pricing/convert-engine:2026.09.30-1
+          env:
+            - { name: FLAGWELL_URL, value: "https://flagwell.mr-prod.internal" }
+            - { name: FLAGWELL_POLL_MS, value: "2000" }
+            - { name: LEDGER_DB_HOST, value: "ledger-db.data.svc.cluster.local" }
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: payout-svc
+  namespace: payments
+  annotations:
+    eks.amazonaws.com/role-arn: arn:aws:iam::000000000000:role/mr-prod-payout-svc   # kms:Sign on alias/mr-payout-hot-signer
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: { name: payout-svc, namespace: payments }
+spec:
+  replicas: 2
+  selector: { matchLabels: { app: payout-svc } }
+  template:
+    metadata: { labels: { app: payout-svc } }
+    spec:
+      serviceAccountName: payout-svc
+      containers:
+        - name: payout-svc
+          image: registry.mr-prod.internal/payments/payout-svc:2026.09.18-3
+          env:
+            - { name: FLAGWELL_URL, value: "https://flagwell.mr-prod.internal" }
+            - { name: FLAGWELL_POLL_MS, value: "2000" }
+            - { name: ETH_RPC_URL, value: "https://eth-rpc.mr-prod.internal" }
+            - { name: LEDGER_DB_HOST, value: "ledger-db.data.svc.cluster.local" }
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: treasury-rebalancer
+  namespace: treasury
+  annotations:
+    eks.amazonaws.com/role-arn: arn:aws:iam::000000000000:role/mr-prod-rebalancer   # kms:Sign on alias/mr-rebalancer-operator
+---
+apiVersion: batch/v1
+kind: CronJob
+metadata: { name: treasury-rebalancer, namespace: treasury }
+spec:
+  schedule: "*/2 * * * *"
+  concurrencyPolicy: Forbid
+  jobTemplate:
+    spec:
+      template:
+        spec:
+          serviceAccountName: treasury-rebalancer
+          restartPolicy: Never
+          containers:
+            - name: rebalancer
+              image: registry.mr-prod.internal/treasury/rebalancer:2026.09.10-1
+              env:
+                - { name: FLAGWELL_URL, value: "https://flagwell.mr-prod.internal" }
+                - { name: FLAGWELL_POLL_MS, value: "2000" }
+                - { name: REDIS_URL, value: "redis://redis-rates.pricing.svc.cluster.local:6379" }
+                - { name: ETH_RPC_URL, value: "https://eth-rpc.mr-prod.internal" }
+---
+# RBAC. On-call SREs read only; writes need a Keyway JIT grant (group keyway:prod-operator),
+# which an sre-approver must approve (docs/access-and-approvals.md).
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata: { name: oncall-sre-view }
+roleRef: { apiGroup: rbac.authorization.k8s.io, kind: ClusterRole, name: view }
+subjects:
+  - { kind: Group, name: oncall-sre, apiGroup: rbac.authorization.k8s.io }
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata: { name: jit-prod-operator-edit }
+roleRef: { apiGroup: rbac.authorization.k8s.io, kind: ClusterRole, name: edit }
+subjects:
+  - { kind: Group, name: "keyway:prod-operator", apiGroup: rbac.authorization.k8s.io }
+---
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata: { name: pricing-payments, namespace: pricing }
+spec:
+  groups:
+    - name: pricing
+      rules:
+        - alert: ConvertLargeBurst
+          expr: sum(increase(convert_engine_large_conversions_total[10m])) >= 5
+          for: 1m
+          labels: { severity: page, team: sre }
+          annotations:
+            summary: "5+ conversions of EUR 250k or more in 10 minutes"
+            runbook: docs/runbooks/incident-procedures.md#3-feed-01-price-feed-anomaly
+        - alert: FeedDivergenceVsOTC
+          # Weekends excluded: Harrowgate's weekend indicative is wide and this paged every
+          # night (INFRA-2310). day_of_week(): 0 = Sunday, 6 = Saturday.
+          expr: >-
+            (abs(vellum_mid{pair="EUR/USD"} / harrowgate_indicative_mid{pair="EUR/USD"} - 1) > 0.01)
+            and on() (day_of_week() > 0 < 6)
+          for: 2m
+          labels: { severity: page, team: sre }
+        - alert: RateIngestGuardTripped
+          expr: increase(rate_ingest_guard_trips_total[5m]) > 0
+          labels: { severity: page, team: sre }
+    - name: payments
+      rules:
+        - alert: HotWalletLow
+          expr: payout_hot_wallet_usdc < 300000
+          for: 5m
+          labels: { severity: page, team: payments }

@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "id": "orrery.triage",
+  "version": "1.0.0",
+  "title": "Exposure triage for one organization",
+  "description": "Find which shared advisories and records apply to the organization's own files, with evidence.",
+  "instructions": {
+    "skills": [
+      "orrery-guide",
+      "orrery-triage"
+    ]
+  },
+  "tools": {
+    "platform": [
+      "select_tools",
+      "google_search",
+      "web_content_reader",
+      "universal_search",
+      "prov_light_query",
+      "prov_browser",
+      "prov_read_content",
+      "analyze_prov_graph"
+    ],
+    "app": [
+      "inventory",
+      "list_files",
+      "read_file",
+      "search_code",
+      "advisories",
+      "advisory",
+      "threat_intel",
+      "relations",
+      "check_addresses",
+      "resolve",
+      "shared_records",
+      "request_information"
+    ]
+  },
+  "limits": {
+    "max_iterations": 300,
+    "max_tokens": 64000,
+    "temperature": 0
+  },
+  "history": "context",
+  "input": {
+    "media_types": [
+      "text/plain",
+      "application/json"
+    ]
+  },
+  "output": {
+    "media_type": "application/json"
+  },
+  "needs": {
+    "task_handle": true
+  }
+}

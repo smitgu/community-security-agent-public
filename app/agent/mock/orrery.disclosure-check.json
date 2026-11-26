@@ -1,0 +1,12 @@
+{
+  "answer": {
+    "title": "Evidence for the dependency's operating limits",
+    "question": "Which documented operating limits apply to the team's use of this dependency?",
+    "public_question": "What documented operating limits apply, and under what conditions?",
+    "evidence_needed": ["Dated documentation specifying the limits and the conditions under which they apply."],
+    "why": "The team needs evidence of the applicable limits before relying on them."
+  },
+  "calls": [
+    {"tool": "shared_records", "args": {}}
+  ]
+}

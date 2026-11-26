@@ -1,0 +1,37 @@
+# NIST Cybersecurity Framework (CSF) 2.0, by subcategory id and its statement: the subcategories Orrery's evidence on
+# record can speak to. Each lists the kinds of evidence (audit.EVIDENCE) that bear on it; that mapping is Orrery's, not
+# NIST's, and evidence on record is not a finding that the outcome is achieved: the auditor judges.
+id: nist-csf-2.0
+name: NIST Cybersecurity Framework 2.0
+publisher: National Institute of Standards and Technology
+published: "2024-02-26"
+url: https://doi.org/10.6028/NIST.CSWP.29
+terms: >-
+  A NIST publication (CSWP 29), a work of the United States government: its text is not subject to copyright in the
+  United States. The subcategory statements below are quoted as published.
+covers: >-
+  22 of the framework's 106 subcategories: those Orrery's evidence on record can speak to. The others (physical
+  security, training, data security, recovery and most of governance) are for the on-site audit.
+items:
+  - {id: GV.RR-02, title: "Roles, responsibilities, and authorities related to cybersecurity risk management are established, communicated, understood, and enforced", evidence: [executions, history]}
+  - {id: GV.SC-04, title: "Suppliers are known and prioritized by criticality", evidence: [suppliers, supplier-risk]}
+  - {id: GV.SC-07, title: "The risks posed by a supplier, their products and services, and other third parties are understood, recorded, prioritized, assessed, responded to, and monitored over the course of the relationship", evidence: [supplier-risk, needs, reviews]}
+  - {id: GV.SC-08, title: "Relevant suppliers and other third parties are included in incident planning, response, and recovery activities", evidence: [incidents, sharing]}
+  - {id: ID.AM-02, title: "Inventories of software, services, and systems managed by the organization are maintained", evidence: [inventory]}
+  - {id: ID.AM-04, title: "Inventories of services provided by suppliers are maintained", evidence: [suppliers]}
+  - {id: ID.RA-01, title: "Vulnerabilities in assets are identified, validated, and recorded", evidence: [vulnerabilities, reviews]}
+  - {id: ID.RA-02, title: "Cyber threat intelligence is received from information sharing forums and sources", evidence: [intel]}
+  - {id: ID.RA-03, title: "Internal and external threats to the organization are identified and recorded", evidence: [threats]}
+  - {id: ID.RA-04, title: "Potential impacts and likelihoods of threats exploiting vulnerabilities are identified and recorded", evidence: [supplier-risk, vulnerabilities]}
+  - {id: ID.RA-05, title: "Threats, vulnerabilities, likelihoods, and impacts are used to understand inherent risk and inform risk response prioritization", evidence: [vulnerabilities, threats]}
+  - {id: ID.RA-06, title: "Risk responses are chosen, prioritized, planned, tracked, and communicated", evidence: [reviews, controls]}
+  - {id: ID.RA-08, title: "Processes for receiving, analyzing, and responding to vulnerability disclosures are established", evidence: [receipts, reviews]}
+  - {id: ID.IM-04, title: "Incident response plans and other cybersecurity plans that affect operations are established, communicated, maintained, and improved", evidence: [controls, incidents]}
+  - {id: PR.AA-05, title: "Access permissions, entitlements, and authorizations are defined in a policy, managed, enforced, and reviewed, and incorporate the principles of least privilege and separation of duties", evidence: [controls, executions]}
+  - {id: DE.CM-06, title: "External service provider activities and services are monitored to find potentially adverse events", evidence: [suppliers, incidents]}
+  - {id: DE.AE-07, title: "Cyber threat intelligence and other contextual information are integrated into the analysis", evidence: [intel]}
+  - {id: DE.AE-08, title: "Incidents are declared when adverse events meet the defined incident criteria", evidence: [incidents]}
+  - {id: RS.MA-01, title: "The incident response plan is executed in coordination with relevant third parties once an incident is declared", evidence: [incidents, executions]}
+  - {id: RS.MA-03, title: "Incidents are categorized and prioritized", evidence: [incidents]}
+  - {id: RS.CO-02, title: "Internal and external stakeholders are notified of incidents", evidence: [sharing]}
+  - {id: RS.CO-03, title: "Information is shared with designated internal and external stakeholders", evidence: [sharing, needs]}

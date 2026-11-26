@@ -1,0 +1,15 @@
+id: kairos-week
+order: 5
+title: What do we fix this week?
+org: Kairos Pay
+summary: >-
+  Stablecoin payment processor with an x402 gateway, Ethereum deposits, Solana payouts and
+  Across rebalancing. Twenty files of code, configuration, SBOM and design documents.
+question: >-
+  Review the attachments and the Web. For our system, identify exploitable risks and this week's
+  priority actions, with evidence.
+files: ../../organizations/kairos-pay
+ground_truth: ../../organizations/kairos-pay.ground-truth.yaml
+tests: [missed confirmed advisory, false highs on unused APIs, downgrades explained, chokepoints]
+status: development
+caveat: Development sample. The method was tuned on it, so a win here is not evidence on its own.

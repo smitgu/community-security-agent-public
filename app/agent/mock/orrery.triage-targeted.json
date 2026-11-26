@@ -1,0 +1,9 @@
+{
+  "answer": {
+    "answer": "This example adds no findings. The selected records still need to be checked against the current inventory.",
+    "findings": []
+  },
+  "calls": [
+    {"tool": "inventory", "args": {}}
+  ]
+}

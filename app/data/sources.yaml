@@ -1,0 +1,243 @@
+# The public and community sources Orrery reads, as Orrery ships them. The first time Orrery runs with a data
+# directory, they become its registry (ORRERY_DATA_DIR/registry/sources.json), which a platform administrator edits
+# from then on through Orrery's administrator API (/api/admin/sources). Never an agent's tool.
+#
+# Each source says where it is (url, and page: where people read it), its format (what Orrery reads it as; the formats
+# are listed in app/server/orrery/feeds.py, FORMATS), how often it is checked and why (interval, plain_interval when
+# it answers without ETag or Last-Modified, floor: never more often), whether it answers conditional requests, its
+# terms of use, which organizations it concerns ("all", or the members it is for: its records reach only them), the
+# TLP of what it gives, and whether it is on. A source in a format Orrery reads (CSAF, STIX, OSV, KEV, CycloneDX, RSS,
+# ...) is added here as configuration; a new format is a reader written in code.
+#
+# A source that needs a credential names the environment variable that holds it (auth.env, ORRERY_SOURCE_*); the
+# credential itself is never in the registry.
+sources:
+  - id: osv_modified
+    name: OSV.dev changes
+    format: osv-changes
+    url: https://storage.googleapis.com/osv-vulnerabilities
+    page: https://osv.dev/list
+    interval: 120
+    plain_interval: 600
+    conditional: true
+    why: >-
+      new and changed advisories (CVE, GHSA, MAL) appear in OSV within minutes; the head of each ecosystem's
+      modified_id.csv is read with a byte range and an ETag, so an unchanged list costs a 304
+    terms: OSV.dev public data, without a key; each record under its source database's license (GitHub's CC BY 4.0)
+    terms_url: https://google.github.io/osv.dev/faq/
+    concerns: all
+    tlp: CLEAR
+    enabled: true
+
+  - id: osv_query
+    name: OSV.dev query
+    format: osv-query
+    url: https://api.osv.dev/v1
+    page: https://osv.dev/
+    interval: 900
+    floor: 300
+    conditional: false
+    why: >-
+      one batch query for every package the organizations' files name, to catch what the change list skipped; OSV's
+      API asks for reasonable use, and one POST per quarter hour is that
+    terms: OSV.dev's free API, used within reasonable limits; each record under its source database's license
+    terms_url: https://google.github.io/osv.dev/faq/
+    concerns: all
+    tlp: CLEAR
+    enabled: true
+
+  - id: defillama_hacks
+    name: DeFiLlama hacks
+    format: defillama-hacks
+    url: https://api.llama.fi/hacks
+    page: https://defillama.com/hacks
+    interval: 120
+    plain_interval: 600
+    conditional: true
+    why: >-
+      a new incident is listed within minutes of being reported; the free public API is checked with conditional
+      requests, and at most every 10 minutes when it answers without validators
+    terms: DeFiLlama's free public API, without a key, as its documentation describes
+    terms_url: https://api-docs.defillama.com/
+    concerns: all
+    tlp: CLEAR
+    enabled: true
+
+  - id: kev
+    name: CISA KEV
+    format: kev
+    url: https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json
+    page: https://www.cisa.gov/known-exploited-vulnerabilities-catalog
+    interval: 1800
+    plain_interval: 3600
+    conditional: true
+    why: >-
+      CISA adds exploited vulnerabilities a few times a week, on US working days; a conditional request every half
+      hour keeps a new listing under an hour old at almost no cost
+    terms: public information from CISA (U.S. Government), which may be copied and distributed
+    terms_url: https://www.cisa.gov/known-exploited-vulnerabilities-catalog
+    concerns: all
+    tlp: CLEAR
+    enabled: true
+
+  - id: ofac_eth
+    name: OFAC SDN (ETH)
+    format: addresses
+    url: https://raw.githubusercontent.com/0xB10C/ofac-sanctioned-digital-currency-addresses/lists/sanctioned_addresses_ETH.txt
+    interval: 1800
+    conditional: true
+    why: >-
+      OFAC publishes designations irregularly, and the extractor regenerates its list from the SDN file; GitHub serves
+      it with an ETag, so a check is a 304 until it changes
+    terms: OFAC's SDN list is public U.S. Government information; extracted by 0xB10C's open-source list generator
+    terms_url: https://github.com/0xB10C/ofac-sanctioned-digital-currency-addresses
+    concerns: all
+    tlp: CLEAR
+    enabled: true
+    options:
+      item: IOC:ofac-eth
+      title: OFAC SDN Ethereum addresses ({count})
+      summary: >-
+        Ethereum addresses on the U.S. Treasury OFAC SDN list, extracted from the SDN XML by the 0xB10C list
+        generator. Transfers to or from these addresses can create sanctions exposure.
+      publisher: U.S. Treasury OFAC SDN (via 0xB10C extractor)
+      severity: high
+      targets: [ofac, tornado]
+      cluster: ofac_eth
+
+  - id: epss
+    name: FIRST EPSS
+    format: epss
+    url: https://api.first.org/data/v1/epss
+    page: https://www.first.org/epss/
+    interval: 86400
+    floor: 3600
+    conditional: false
+    why: >-
+      EPSS scores are recomputed once a day; the scores of the CVEs the organizations' findings cite are asked for in
+      batches of up to 100, once a day
+    terms: EPSS scores are free to use; FIRST asks that EPSS be credited where they are used
+    terms_url: https://www.first.org/epss/
+    concerns: all
+    tlp: CLEAR
+    enabled: true
+
+  - id: aadapt
+    name: MITRE AADAPT
+    format: aadapt
+    url: https://raw.githubusercontent.com/mitre/AADAPT/main/AADAPT.yaml
+    page: https://aadapt.mitre.org/
+    interval: 86400
+    floor: 3600
+    conditional: true
+    why: the technique matrix changes with MITRE's releases, a few times a year
+    terms: MITRE's terms of use for AADAPT (© The MITRE Corporation), reproduced with that notice
+    terms_url: https://aadapt.mitre.org/
+    concerns: all
+    tlp: CLEAR
+    enabled: true
+
+  - id: fbi_psa_bybit
+    name: FBI IC3 PSA (Bybit)
+    format: addresses
+    url: https://www.ic3.gov/PSA/2025/PSA250226
+    interval: 604800
+    floor: 3600
+    conditional: true
+    why: a fixed public notice; checked weekly for corrections
+    terms: a public service announcement of the U.S. Federal Bureau of Investigation
+    terms_url: https://www.ic3.gov/PSA/2025/PSA250226
+    concerns: all
+    tlp: CLEAR
+    enabled: true
+    options:
+      item: IOC:fbi-psa-250226
+      title: "FBI PSA I-022625-PSA: TraderTraitor addresses ({count})"
+      summary: >-
+        FBI public service announcement attributing the $1.5B Bybit theft (2025-02-21) to North Korea's
+        TraderTraitor actors, listing Ethereum addresses holding or converting the stolen assets.
+      publisher: FBI IC3
+      severity: critical
+      targets: [dprk, bybit]
+      actors: [ACTOR:tradertraitor]
+      published: "2025-02-26"
+      cluster: fbi_psa
+
+  - id: actors
+    name: Curated actor attributions
+    format: curated-actors
+    url: app/data/actors.yaml
+    interval: 60
+    conditional: false
+    why: a file in this repository; its modification time is compared, nothing is fetched
+    terms: Orrery's own curation; each attribution names its primary source
+    concerns: all
+    tlp: CLEAR
+    enabled: true
+
+  - id: github_advisories
+    name: GitHub security advisories (push)
+    format: github-advisory
+    url: https://docs.github.com/en/webhooks/webhook-events-and-payloads#security_advisory
+    interval: 0
+    conditional: false
+    why: pushed by GitHub the moment an advisory is published, signed with a shared secret
+    terms: GitHub Advisory Database, CC BY 4.0
+    terms_url: https://github.com/github/advisory-database
+    concerns: all
+    tlp: CLEAR
+    enabled: true
+
+  # optional: off until an administrator turns them on
+  - id: jvn
+    name: JVN iPedia (JPCERT/CC and IPA)
+    format: rss
+    url: https://jvndb.jvn.jp/en/rss/jvndb_new.rdf
+    page: https://jvndb.jvn.jp/en/
+    interval: 3600
+    plain_interval: 21600
+    floor: 600
+    conditional: true
+    why: >-
+      JVN iPedia adds vulnerability notes for products used in Japan several times a working day; its RSS answers
+      with an ETag and Last-Modified, so an hourly check costs a 304 until it changes
+    terms: JVN iPedia's terms of use (Information-technology Promotion Agency, Japan, and JPCERT/CC); credit the source
+    terms_url: https://jvndb.jvn.jp/en/
+    concerns: all
+    tlp: CLEAR
+    enabled: false
+
+  - id: attack_enterprise
+    name: MITRE ATT&CK Enterprise
+    format: attack-stix
+    url: https://raw.githubusercontent.com/mitre-attack/attack-stix-data/master/enterprise-attack/enterprise-attack.json
+    page: https://attack.mitre.org/matrices/enterprise/
+    interval: 86400
+    floor: 3600
+    conditional: true
+    why: >-
+      ATT&CK is released twice a year; the bundle is about 55 MB, served with an ETag, so a daily check costs a 304
+      until a release
+    terms: ATT&CK terms of use (© The MITRE Corporation), reproduced and distributed with that notice
+    terms_url: https://attack.mitre.org/resources/legal-and-branding/terms-of-use/
+    concerns: all
+    tlp: CLEAR
+    enabled: false
+
+  - id: isac
+    name: ISAC feed
+    format: stix
+    url: ""
+    interval: 900
+    conditional: true
+    why: an ISAC's feed for its members; set the interval its terms allow
+    terms: the ISAC's terms for its members
+    concerns: []
+    tlp: AMBER
+    enabled: false
+    auth:
+      env: ORRERY_SOURCE_ISAC_TOKEN
+      header: Authorization
+      scheme: Bearer
+    headers:
+      Accept: application/taxii+json;version=2.1

@@ -1,0 +1,7 @@
+{
+  "answer": "Fix first the component whose pinned version a shared advisory names, because the organization's own files show it is reachable in production.",
+  "calls": [
+    {"tool": "list_files", "args": {}},
+    {"tool": "inventory", "args": {}}
+  ]
+}

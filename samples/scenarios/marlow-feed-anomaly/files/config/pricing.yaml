@@ -1,0 +1,29 @@
+# quote-api and convert-engine settings, prod.
+# Owner: Treasury pricing. Changes by pull request and deploy (no runtime override).
+
+pairs:
+  EUR-USDC: { from: [EUR/USD, USDC/USD], formula: "EUR/USD / USDC/USD" }
+  GBP-USDC: { from: [GBP/USD, USDC/USD], formula: "GBP/USD / USDC/USD" }
+  USD-USDC: { from: [USDC/USD], formula: "1 / USDC/USD" }
+  EUR-GBP:  { from: [EUR/USD, GBP/USD], formula: "EUR/USD / GBP/USD" }
+
+rate_max_age_seconds: 10        # quote-api will not price from a rate older than this
+
+spread_bps:
+  retail: 90
+  business: 25
+
+quote_lock_seconds:
+  retail: 30
+  business: 600                 # was 60; extended 2026-08-19 (PRICING-418) so treasury
+                                # clients can run their internal approval before accepting
+
+limits:
+  retail:
+    max_conversion_eur: 20000
+    max_daily_eur_per_account: 50000
+  business:
+    max_conversion_eur: 500000
+    max_daily_eur_per_account: 1500000
+
+large_conversion_eur: 250000    # emits a large_conversion event; see ConvertLargeBurst alert

@@ -1,0 +1,8 @@
+{
+  "name": "vantmoor-contracts",
+  "private": true,
+  "description": "Built with Foundry; npm is used only to vendor OpenZeppelin.",
+  "dependencies": {
+    "@openzeppelin/contracts": "4.7.0"
+  }
+}

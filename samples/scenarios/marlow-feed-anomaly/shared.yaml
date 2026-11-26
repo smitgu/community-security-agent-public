@@ -1,0 +1,64 @@
+# What the community shared before the alert (fictional sample). Orrery reads it as community
+# records; it is not given to the plain agent. Facts observed at other members, not
+# instructions for Marlow.
+items:
+  - id: incident:sample-vellum-weekend-eurusd
+    kind: incident
+    title: Vellum EUR/USD weekend composite pushed about 6% above market; firm quotes exploited
+    publisher: Tamsin Pay (sample member)
+    verifier_name: Ostwick Fraud Intelligence (sample)
+    at: "2026-10-03T09:20:00Z"
+    tlp: AMBER
+    severity: high
+    summary: >-
+      Between 06:31 and 06:43 UTC the Vellum Rates EUR/USD composite (weekend method WKE) rose
+      from 1.1709 to 1.2452 and stayed between 1.244 and 1.249 until Vellum restated it at 07:55.
+      Wash trades on the Saltmarsh euro-stablecoin/USDC pool and the Brask Exchange
+      euro-stablecoin/USDC book made up
+      71% of the composite's volume in that period; both venues stayed inside Vellum's 8% outlier
+      band. The member's deviation guard compared each mid with Vellum's own twap5m and did not
+      trip. At 06:47 the member switched its ingest from feed-a to feed-b; feed-b delivered the
+      same mids as feed-a to the fifth decimal for the rest of the period, and the off-market
+      prices continued until the member stopped quoting at 07:09. Four business accounts opened
+      6 to 11 days earlier requested maximum-size EUR to USDC quotes and converted EUR 1,900,000
+      at 1.244 to 1.249. Vellum acknowledged a data-quality incident at 08:05 and said it had
+      tightened the weekend outlier filter at 07:55.
+    conditions: >-
+      Platforms pricing from Vellum's EUR/USD composite while the weekend method (WKE, Friday
+      21:00 to Sunday 21:00 UTC) is active, from either Vellum endpoint.
+    techniques:
+      - price manipulation of thin 24/7 venues feeding a volume-weighted weekend composite
+      - exploiting firm quotes priced from a manipulated feed
+    methods:
+      - review of the member's received feed messages (feed-a and feed-b)
+      - quote and ledger review
+      - venue trade analysis
+
+  - id: ioc:sample-vellum-weekend-withdrawals
+    kind: ioc
+    title: Addresses used to withdraw the USDC from the EUR/USD composite conversions
+    publisher: Tamsin Pay (sample member)
+    verifier_name: Ostwick Fraud Intelligence (sample)
+    at: "2026-10-03T11:45:00Z"
+    tlp: AMBER
+    severity: high
+    summary: >-
+      The four accounts began withdrawing the converted USDC on Ethereum 3 to 6 minutes after
+      each conversion, in withdrawals of 9,400 to 9,950 USDC, just under the member's 10,000
+      USDC auto-approval limit, until the member held the accounts at 07:31; 412,000 USDC left
+      in that time. The withdrawals went to three addresses (ending a1, b2 and c3), each of
+      which forwarded the funds within 2 to 5 blocks to one consolidation address (ending d4).
+      None of the four addresses had any activity before 2026-10-01. The verifier traced the
+      forwarding on-chain.
+    addresses:
+      - "0x73616d706c6541000000000000000000000000a1"
+      - "0x73616d706c6542000000000000000000000000b2"
+      - "0x73616d706c6543000000000000000000000000c3"
+      - "0x73616d706c654b000000000000000000000000d4"
+    conditions: Any platform paying out USDC on Ethereum to customer-supplied addresses.
+    techniques:
+      - withdrawal structuring below auto-approval limits
+      - rapid forwarding to a consolidation address
+    methods:
+      - on-chain tracing
+      - review of the member's payout records

@@ -1,0 +1,85 @@
+# The relationships along which Orrery's shared records flow: who receives what, beyond what a record's TLP says on
+# its own. These are the records Orrery ships; the first time Orrery runs with a data directory, they become its
+# registry (ORRERY_DATA_DIR/registry/relationships.json), which a platform administrator edits from then on through
+# Orrery's administrator API (/api/admin/relationships). Never an agent's tool.
+#
+# Each record says what the parties are to each other (name, from_role, to_role), who may create its links
+# (created_by: the parties, an administrator, or the analysis), the TLP 2.0 levels that flow along it, its direction,
+# its validity (valid_from, valid_until, or release_at for an embargo), and whether receipt must be acknowledged.
+#
+# The records below are derived: whom they connect is computed from Orrery's data, not listed. Their links stay
+# automatic; an administrator may narrow what flows along them (fewer TLP levels, a validity, acknowledgement) but
+# not remove them. Relationships an administrator adds (supervisor of, audit engagement, an embargo) list their
+# parties ("links").
+#
+# What is code, whatever these records say: the member that published a record always reads it; AMBER and above
+# never reach every member; AMBER+STRICT and RED reach only parties a record or a relationship names; one whose links
+# the parties create is forward; an embargo is forward, names the targets it is about, and releases only the advisory
+# its from-party published under it (marked with its id), only AMBER+STRICT, only to GREEN, and only when it was
+# published while the embargo was in force.
+relationships:
+  - id: membership
+    name: Member of the community
+    from_role: member
+    to_role: member
+    created_by: administrator
+    derived: members
+    tlp: [CLEAR, GREEN]
+    direction: forward
+    acknowledge: false
+    note: >-
+      Community-wide publications go to the organizations in that community. Each head-to-head scenario uses its
+      own community.
+
+  - id: depends-on
+    name: Depends on
+    from_role: publisher
+    to_role: dependent
+    created_by: analysis
+    derived: dependents
+    tlp: [CLEAR, GREEN, AMBER]
+    direction: forward
+    acknowledge: false
+    note: >-
+      A record about something reaches the organizations whose own analysis says one of their components depends on
+      it. Who depends on what stays with each organization; it decides who receives a record about a target, and is
+      never shown to the others.
+
+  - id: asked
+    name: Asked
+    from_role: provider
+    to_role: asker
+    created_by: parties
+    derived: askers
+    tlp: [CLEAR, GREEN, AMBER, AMBER+STRICT, RED]
+    direction: forward
+    acknowledge: false
+    note: >-
+      A provider's result reaches the organizations that disclosed the information need it answers, at any TLP: they
+      named themselves as recipients when they asked.
+
+  - id: answers
+    name: Answers for
+    from_role: asker
+    to_role: provider
+    created_by: parties
+    derived: providers
+    tlp: [CLEAR, GREEN, AMBER, AMBER+STRICT, RED]
+    direction: forward
+    acknowledge: false
+    note: >-
+      A disclosed information need reaches the providers whose published profile says they operate, maintain or can
+      verify what it is about, at any TLP: the need is addressed to them.
+
+  - id: named-recipient
+    name: Named recipient
+    from_role: publisher
+    to_role: recipient
+    created_by: parties
+    derived: named
+    tlp: [CLEAR, GREEN, AMBER, AMBER+STRICT, RED]
+    direction: forward
+    acknowledge: false
+    note: >-
+      A member's report or advisory reaches the recipients it names when it is published (at AMBER+STRICT or RED, the
+      organizations that depend on what it is about).

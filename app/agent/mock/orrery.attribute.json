@@ -1,0 +1,13 @@
+{
+  "answer": {
+    "items": [
+      {
+        "id": "C1",
+        "sources": [
+          {"type": "file", "ref": "README.md", "fact": "the file names the affected component"}
+        ],
+        "reason": "The decisive fact comes from the organization's README."
+      }
+    ]
+  }
+}

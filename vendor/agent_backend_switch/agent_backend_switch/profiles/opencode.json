@@ -1,0 +1,29 @@
+{
+  "profile": 1,
+  "name": "opencode",
+  "label": "OpenCode",
+  "command": "opencode",
+  "args": ["acp", "--hostname", "127.0.0.1"],
+  "version": {"command": ["opencode", "--version"], "range": ">=1,<2"},
+  "env": {"OPENCODE_DISABLE_CLAUDE_CODE": "1", "OPENCODE_PURE": "1"},
+  "launch_config": {
+    "kind": "env-json",
+    "variable": "OPENCODE_CONFIG_CONTENT",
+    "template": {"permission": {"*": "deny", "{app}_*": "allow"}},
+    "web_allow": ["webfetch"]
+  },
+  "tools": {
+    "web_content_reader": "webfetch",
+    "google_search": null,
+    "duckduckgo_search": null,
+    "perplexity_search": null,
+    "universal_search": null,
+    "prov_*": null,
+    "select_tools": null
+  },
+  "mcp_prefix": "{app}_",
+  "takes_limits": [],
+  "sign_in_help": "Set up a model in OpenCode first: your own provider key, or a local model such as Ollama (docs/LOCAL_TRIAL.md).",
+  "removes": ["the shell", "file writes", "the web for agents without web", "your other MCP servers"],
+  "tested_at_releases": true
+}

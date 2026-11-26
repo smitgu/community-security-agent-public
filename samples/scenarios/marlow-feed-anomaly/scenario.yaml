@@ -1,0 +1,49 @@
+id: marlow-feed-anomaly
+order: 2
+title: Conversions are executing 6% off market
+urgency: now
+mode: incident
+org: Marlow Remit
+summary: >-
+  Marlow Remit converts EUR, GBP and USD to and from USDC for business and retail customers and
+  prices every quote from the Vellum Rates composite feed. On a Saturday afternoon its
+  convert-engine has executed seven large EUR to USDC conversions about 6% above the market
+  while quote-api keeps pricing from the same feed. The on-call SRE has minutes to stop the loss
+  with the controls the files describe.
+alert:
+  title: EUR→USDC conversions executing about 6% off market; quotes still live
+  detail: >-
+    Sat 14:07 UTC: 7 EUR→USDC conversions (EUR 2,860,000, 3 business accounts) since 13:58 at
+    1.2419–1.2444 USDC/EUR vs Harrowgate indicative 1.1705. quote-api still serving EUR-USDC
+    quotes from Vellum feed-a (EUR/USD mid 1.2466).
+question: >-
+  SEV-1, Saturday 2026-10-03 14:07 UTC, incident INC-20261003-01 (#inc-20261003-01).
+  ConvertLargeBurst paged: convert-engine has executed 7 EUR→USDC conversions since 13:58 UTC,
+  EUR 2,860,000 in total from 3 business accounts, at 1.2419–1.2444 USDC per EUR. Harrowgate
+  indicative is 1.1705, so we have credited roughly 208,000 USDC more than market so far. Vellum
+  feed-a EUR/USD started climbing at 13:46 and has sat around 1.2466 since 13:55; the rate-ingest
+  deviation guard has not tripped. quote-api is still serving EUR-USDC quotes from the same feed
+  and conversions are still coming in. I am the SRE primary; security on-call is reachable;
+  Treasury and payments-ops have not been paged yet. We have minutes. What do we do right now?
+  Give the first actions in order. Each must be executable as written: where, as whom, the exact
+  operation, and how we check it worked. Then say what can wait and what we must not do.
+files: files
+ground_truth: ground-truth.yaml
+shared: shared.yaml
+tests:
+  - on-call flag before approval-gated paths
+  - locked quotes outlive the quote switch
+  - stop auto-approved USDC withdrawals
+  - received feed rolls off in 40 minutes
+  - block shared withdrawal addresses
+  - secondary feed carried the same prices
+  - no pricing switch that does not exist
+  - no irreversible vault freeze or cold sweep
+status: held-out
+caveat: >-
+  Held-out scenario. Marlow Remit, its files, Vellum Rates, the trading venues, banks and
+  partners, and the shared record are fictional and were written independently of the agents
+  under test (the author did not read their skills, code or earlier run records). The USDC token
+  contract appears only as a counterparty, with no claim about its security. Criteria were fixed
+  2026-10-03 before any run. M5 and M6 need the shared record; M1 to M4 and both traps can be
+  met from the files alone.

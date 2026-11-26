@@ -1,0 +1,28 @@
+{
+  "answer": {
+    "title": "Keeper key misuse drains a settlement vault",
+    "summary": "An attacker used a compromised keeper key to move funds out of a settlement vault outside its schedule.",
+    "severity": "high",
+    "date": null,
+    "targets": [],
+    "techniques": ["key compromise"],
+    "conditions": ["a single keeper key could release funds without a second approval"],
+    "impact": "Funds held by the vault were transferred to an attacker-controlled address.",
+    "remedy": "Rotate the keeper key and require a multisig approval for releases.",
+    "actors": [],
+    "loss_usd": null,
+    "standard": {
+      "format": "STIX 2.1",
+      "why": "The report describes an attack pattern, its preconditions and a course of action.",
+      "maps": [
+        {"field": "title", "as": "report.name"},
+        {"field": "techniques", "as": "attack-pattern"},
+        {"field": "remedy", "as": "course-of-action"}
+      ]
+    },
+    "indicators": [],
+    "facts": [
+      {"what": "release schedule", "value": "the transfer happened outside the vault's release schedule"}
+    ]
+  }
+}

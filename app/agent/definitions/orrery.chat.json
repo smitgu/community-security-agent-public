@@ -1,0 +1,83 @@
+{
+  "schema": 1,
+  "id": "orrery.chat",
+  "version": "1.0.0",
+  "title": "Answer the organization's conversation",
+  "description": "Answer the organization team using its own files, records, analysis and actions.",
+  "instructions": {
+    "skills": [
+      "orrery-guide",
+      "orrery-chat"
+    ]
+  },
+  "tools": {
+    "platform": [
+      "select_tools",
+      "google_search",
+      "web_content_reader",
+      "universal_search",
+      "prov_light_query",
+      "prov_browser",
+      "prov_read_content",
+      "analyze_prov_graph"
+    ],
+    "app": [
+      "inventory",
+      "list_files",
+      "read_file",
+      "search_code",
+      "advisories",
+      "advisory",
+      "threat_intel",
+      "relations",
+      "check_addresses",
+      "resolve",
+      "shared_records",
+      "request_information",
+      "analysis",
+      "finding",
+      "controls",
+      "incidents",
+      "shares",
+      "profile",
+      "run_drill",
+      "report_incident",
+      "resolve_incident",
+      "reopen_incident",
+      "execute_control",
+      "draft_share",
+      "publish_share",
+      "dismiss_share",
+      "restore_share",
+      "remove_file",
+      "record_review",
+      "draft_need",
+      "withdraw_need",
+      "disclose_need",
+      "countermeasure",
+      "draft_profile",
+      "save_profile",
+      "read_capabilities",
+      "reanalyze",
+      "export_links"
+    ]
+  },
+  "limits": {
+    "max_iterations": 160,
+    "max_tokens": 64000,
+    "temperature": 0
+  },
+  "history": "context",
+  "input": {
+    "media_types": [
+      "text/plain",
+      "application/json"
+    ]
+  },
+  "output": {
+    "media_type": "application/json"
+  },
+  "needs": {
+    "task_handle": true
+  }
+}

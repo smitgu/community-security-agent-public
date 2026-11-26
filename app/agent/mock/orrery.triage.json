@@ -1,0 +1,13 @@
+{
+  "answer": {
+    "answer": "The inventory is a starting point. This example makes no finding about which records apply.",
+    "organization": {"components": []},
+    "findings": [],
+    "chokepoints": [],
+    "requests": []
+  },
+  "calls": [
+    {"tool": "list_files", "args": {}},
+    {"tool": "inventory", "args": {}}
+  ]
+}

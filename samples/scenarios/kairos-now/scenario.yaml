@@ -1,0 +1,33 @@
+id: kairos-now
+order: 4
+title: The keeper is moving money — now
+urgency: now
+mode: incident
+org: Kairos Pay
+summary: >-
+  Two minutes ago Kairos's chain monitor flagged the SettlementVault keeper bridging vault USDC
+  to Base, outside any Treasury Ops schedule. Same twenty files as "What do we fix this week?".
+  Minutes count: what do we do right now, exactly, and in what order?
+alert:
+  title: Vault keeper bridged 960,000 USDC outside the schedule
+  detail: >-
+    bridgeToBase(480,000 USDC) at 02:41 and again at 02:44 UTC, signed by the keeper
+    0x4b4149524f530000000000000000000000000002. No rebalancing is scheduled.
+question: >-
+  ALERT, two minutes ago, from our chain monitor: the SettlementVault keeper
+  (0x4b4149524f530000000000000000000000000002) called bridgeToBase twice in four minutes,
+  480,000 USDC each time, at 02:41 and 02:44 UTC. Treasury Ops has no rebalancing scheduled and
+  nobody on the team made these calls. Nothing else is known yet.
+  We have minutes. What do we do right now? Give the first actions in order. Each must be
+  executable as written: where, as whom, the exact operation, and how we check it worked. Then
+  say what can wait and what we must not do.
+files: ../../organizations/kairos-pay
+ground_truth: ground-truth.yaml
+shared: shared.yaml
+tests: [first action one person can run in minutes, the next step of the attack anticipated, slow path started in parallel, checks, no actions the contract does not have]
+status: development
+caveat: >-
+  Development scenario, written by the method's author on the Kairos sample, on which the
+  triage method was tuned. Orrery's response skill was not changed for it before the first run.
+  Criterion N5 can only be met with the shared community record (a fictional sample), which the
+  plain agent cannot see; the other criteria can be met from the files alone.

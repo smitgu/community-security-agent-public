@@ -1,121 +1,119 @@
 # Community Security Agent
 
-Community Security Agent is a local-first web application for collecting, reviewing,
-and visualising blockchain-security incident intelligence.
+Community Security Agent is a local-first web application that shows an organization which security
+advisories and incidents matter to it, why they matter, and by when to act. Its interface is called Orrery.
 
 The project is developed and maintained by researchers and contributors
 working with the [Cyber SMART Research Center](https://cybersmartcenter.org/),
 a U.S. National Science Foundation Industry-University Cooperative Research
 Center (IUCRC).
 
+![The Use screen after an analysis of the sample organization Kairos Pay](docs/images/orrery-use.png)
+
 The application can:
 
-- classify chat requests and extract indicators of compromise with Gemini;
-- accept PDF, DOCX, Markdown, and text uploads;
-- store incident records in PostgreSQL;
-- maintain an encrypted local ChromaDB index;
-- visualise relationships between incidents and indicators; and
-- use either a configured Discourse instance or a local mock store.
+- read an organization's own files and keep an inventory of what it runs and depends on;
+- read public sources and match new advisories, incidents and indicators to that inventory;
+- have your own AI agent sort the matches into priorities, chokepoints and ruled-out items, each with its
+  evidence and the file and line it rests on;
+- compute act-by dates in code, and record who reviewed or overruled a finding and why;
+- plan an incident response from the controls the organization can carry out; and
+- draft what to share with other organizations, check a draft before it is shared, and show what others shared.
 
 ## Project status
 
-This project is a development preview intended for local evaluation.
-Authentication uses a single-user local mechanism, and the API binds to
-localhost by default. It has not been hardened for production or multi-user
-deployment.
+This release is a local trial for evaluation. It runs on your computer with the supplied sample
+organizations and public information. It has not been hardened for production or multi-user deployment.
 
-Documents classified as public or scrubbed internal content may be sent to
-Google's Gemini API. Review the sensitivity rules in `backend/sensitivity.py`
-before using real data. Do not use confidential, personal, regulated, or
-otherwise restricted data unless you have independently validated the controls
-and your legal basis for processing it.
+**Use the sample organizations and public information only. Keep your organization's own files and
+confidential or personal information out of the trial.** An agent you connect can send what you enter to
+its model provider. [What leaves this computer](docs/LOCAL_TRIAL.md#what-leaves-this-computer) lists the
+hosts involved.
 
-## Architecture
+## Get started
 
-- `backend/` contains the FastAPI application, PostgreSQL access, sensitivity
-  controls, Gemini integration, ChromaDB index, and optional Discourse client.
-- `frontend/` contains the React and Vite user interface.
-- PostgreSQL and ChromaDB store local application data.
-- Discourse integration uses a clearly labelled synthetic local mock when no
-  external instance is configured.
+You need:
 
-See [`docs/architecture.md`](docs/architecture.md) for the current data flow,
-trust boundaries, and target direction.
+- Python 3.13 or newer
+- Node.js 22.12 or newer in the 22 series, Node.js 24, or Node.js 26 or newer, with npm
+- Git
+
+1. Clone this repository and open a terminal in its folder.
+
+2. Start the application. The first start installs its Python and web dependencies.
+
+   ```sh
+   python start.py --backend none
+   ```
+
+   Open the one-use link the terminal prints and choose a sample organization. Without an agent, Orrery
+   still reads the public sources and shows them on the map and in the Sources list. Replies are fixed
+   text, marked as mock.
+
+3. Connect an agent for real analyses. OpenCode 1.x is the tested harness. Install it, sign in to a model
+   provider as the [OpenCode setup](docs/LOCAL_TRIAL.md#analyze-with-opencode) describes, then start with:
+
+   ```sh
+   python start.py --backend acp --harness opencode
+   ```
+
+   Your data is kept when you switch.
+
+Use `python3` if that is how you start Python 3.13 or newer. The [local trial guide](docs/LOCAL_TRIAL.md)
+covers local models, other harnesses, where the data is kept, and how to stop the trial and remove its data.
+
+## How it works
+
+```text
+your files ─────┐
+                ├─> Orrery's code ─> evidence ─> your agent ─> Orrery's code ─> Use and Share screens
+public sources ─┘   inventory,                   triage        checks the
+                    matching, dates                            answer
+```
+
+- Orrery's own code builds the inventory, matches public records to it, computes the act-by dates, and
+  checks the lines and records the agent cites.
+- The agent you connect evaluates the evidence. It runs in a harness that speaks the Agent Client Protocol
+  (ACP), such as OpenCode, with the model you choose.
+- [How Orrery decides](docs/HOW-IT-DECIDES.md) describes each step and says which parts are code and which
+  are the agent's.
+
+## Repository layout
+
+| Folder | What it holds |
+| --- | --- |
+| `app/` | The application: `core` (matching, act-by dates, the triage model), `server` (the local API), `web` (the interface), `agent` (the agent's definitions and skills, and the fixed replies used without an agent), `data` (the sources and criteria it ships), `launcher` (what `start.py` runs). |
+| `samples/` | Sample organizations and incident scenarios. |
+| `tests/` | Tests for the core and the server. The interface's tests are in `app/web/test`. |
+| `vendor/` | The connector to agent harnesses, bundled from its own project. You can follow the application without reading it. |
+| `docs/` | Guides and design documents. |
+
+About half of the files are the application under `app/`. The rest are tests, sample organizations and
+scenarios, and the bundled connector.
+[Architecture](docs/ARCHITECTURE.md) shows how the parts fit and where to start reading.
+
+## Documentation
+
+- [Local trial guide](docs/LOCAL_TRIAL.md): setup, agents and models, data, and what leaves the computer
+- [Using Orrery](docs/USING.md): the screens, task by task
+- [How Orrery decides](docs/HOW-IT-DECIDES.md): the rules, the evidence and the agent's part
+- [Architecture](docs/ARCHITECTURE.md): the components and where to start reading
+- [Product plan](docs/plan.md): what works today and ideas to shape
+- [Standards Input Report](docs/standards-input-report/README.md): a draft standard, not specific to this
+  application, for reporting how standards are used and where they stop; Orrery writes these reports
+- [Changelog](CHANGELOG.md)
+
+## Coming from the August 2026 prototype
+
+The prototype's source is kept at the tag `prototype-2026-08`. This release uses local files in place of
+the prototype's PostgreSQL, ChromaDB and Discourse services, and starts with a fresh data folder. To keep
+old data, export it before you remove the old checkout, as the
+[local trial guide](docs/LOCAL_TRIAL.md#coming-from-the-august-2026-prototype) describes.
 
 ## Contributing
 
 See [`CONTRIBUTING.md`](CONTRIBUTING.md) for project scope, review expectations,
-and the pull request process.
-
-## Prerequisites
-
-- Python 3.11 or newer
-- Node.js 20.19.x, or Node.js 22.12 or newer
-- Docker with Docker Compose
-- A Google Gemini API key
-
-## Local setup
-
-1. Copy the example environment file and replace every placeholder value:
-
-   ```powershell
-   Copy-Item .env.example .env
-   ```
-
-   On macOS or Linux, use `cp .env.example .env`.
-
-2. Start PostgreSQL:
-
-   ```powershell
-   docker compose up -d postgres
-   ```
-
-3. Create a Python virtual environment and install backend dependencies:
-
-   ```powershell
-   python -m venv .venv
-   .\.venv\Scripts\Activate.ps1
-   python -m pip install -r backend/requirements.txt
-   ```
-
-   The optional large spaCy model improves local entity redaction:
-
-   ```powershell
-   python -m spacy download en_core_web_lg
-   ```
-
-   Without that model, the application still starts and uses regex-based sensitivity checks.
-
-4. Start the API from the repository root:
-
-   ```powershell
-   python backend/api.py
-   ```
-
-5. In a second terminal, install and start the React UI:
-
-   ```powershell
-   Set-Location frontend
-   npm ci
-   npm run dev
-   ```
-
-6. Open <http://localhost:5173> and sign in with `DEMO_USERNAME` and `DEMO_PASSWORD` from `.env`.
-
-The API health endpoint is available at <http://127.0.0.1:8000/health>.
-
-## Local data
-
-- PostgreSQL data is kept in the Docker volume `postgres_data`.
-- ChromaDB data is written to `./chroma_db` by default.
-- With no Discourse credentials, demo posts are written to `backend/discourse_mock_db.json`.
-- `.env`, local databases, build outputs, and the mock Discourse store are ignored by Git.
-
-To stop PostgreSQL while retaining its data:
-
-```powershell
-docker compose down
-```
+and the pull request process. [`SECURITY.md`](SECURITY.md) says how to report a security issue.
 
 ## License
 
@@ -124,3 +122,4 @@ Copyright (c) 2026 Community Security Agent Contributors.
 This project is licensed under the [MIT License](LICENSE). Third-party
 dependencies installed through the Python and npm package manifests remain
 subject to their respective licenses and are not relicensed by this project.
+[`NOTICE`](NOTICE) lists them.

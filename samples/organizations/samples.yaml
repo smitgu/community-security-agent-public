@@ -1,0 +1,302 @@
+# The demo supplies one organization for each role. The sample ID is the organization's alias. A connected
+# deployment's demo setup registers the organization and adds its demo member. Loading a sample stores its files
+# in the organization's workspace.
+# ``profile`` is the organization's profile as its team would confirm it (roles first; every claim cites the
+# sample's own files). It is saved when the sample is loaded into an organization without a profile; it is not
+# part of the upload, and the agent can still draft a new one from the files for the team to confirm.
+# ``role`` is what the demo shows for it: the role's name, the screen it looks at first (use; share for a role that
+# answers others' needs or discloses; admin for the deployment's operator) and where on it (``section``), what it looks
+# at and its first step. The main demo (``main``) is shown large, the others as small buttons.
+# ``account`` is the demo account that is a member of it: ``demo``, the demo person, unless it says ``operator``, the
+# deployment's operator, whose own organization it is.
+# ``relationships`` are the demo's records in the relationships registry that its role rests on (an audit engagement
+# that grants its evidence, a supervisor's relationship that grants de-identified figures, an embargo), with times
+# relative to when Orrery takes them up; each is added once, in the platform's history as the demo's, and the
+# deployment's operator changes it from then on like any other.
+# ``trusted`` is its provider side's entry on the trusted verifier list (the targets its results count for and what the
+# approval rests on), added once the same way, approved by the demo's operator account and shown as such, so that its
+# answers in the demo are verified without a step of the operator's.
+- id: kairos-pay
+  name: Kairos Pay
+  main: true
+  role:
+    label: Payment provider
+    screen: use
+    looks_at: which live threats and incident classes reach its x402 gateway, Ethereum deposits, Solana payouts and
+      Across rebalancing, the most it could lose through each, and what to do first
+    first_step: load its files and run the analysis
+  summary: A fictional stablecoin payment processor with an x402 gateway, Ethereum deposits, Solana payouts and Across
+    rebalancing.
+  profile:
+    summary: A stablecoin payment processor. Merchants accept USDC and USDT on Ethereum through it, API sellers charge per
+      request on Base through its x402 gateway, and it settles to merchants on Ethereum, Base or Solana.
+    kind: stablecoin payment processing
+    roles: [operator, integrator]
+    protects:
+      - {what: customer deposits on Ethereum and the settlement float in SettlementVault, evidence: [README.md:12, README.md:24]}
+      - {what: merchant payouts on Solana, evidence: [README.md:15, README.md:23]}
+      - {what: the x402 gateway in front of seller APIs, evidence: [README.md:21]}
+      - {what: rebalancing between Ethereum and Base through Across, evidence: [README.md:14]}
+    operates: []
+    maintains: []
+    can_verify: []
+    sharing: {default_tlp: unknown, approval: unknown}
+- id: ashgrove-settlement
+  name: Ashgrove Settlement
+  role:
+    label: Verifier
+    screen: share
+    looks_at: the information needs that reach it about the facilitator it operates and the harness it maintains, and
+      which it can answer from its own records with attestation
+    first_step: load its files, then open the needs that reach it
+  summary: A fictional operator of a hosted x402 facilitator that also maintains a fork-test harness for Across. Its
+    profile makes it a provider for both, so needs, incidents and alerts about them reach it.
+  profile:
+    summary: Operates a hosted x402 facilitator that merchants use to verify and settle payments on Base, and maintains
+      fork-test harnesses for bridge integrations used in reviews of how institutions rebalance through Across.
+    kind: x402 facilitator operator and bridge integration reviews
+    roles: [service provider, verifier, operator]
+    protects:
+      - {what: its hosted facilitator's settlement service and limits, evidence: [README.md:10, README.md:12]}
+    operates:
+      - target: x402-facilitator
+        name: Ashgrove hosted x402 facilitator
+        scope: its own deployment at facilitator.ashgrove.example only, not other facilitators
+        evidence: [README.md:10, README.md:28]
+    maintains: []
+    can_verify:
+      - what: how /settle can fail after /verify succeeded on its facilitator, how often it did, and what bounds the loss
+        target: x402-facilitator
+        how: settlement log, service levels and incident records of its own deployment
+        evidence: [README.md:20, ops/sla.md:3]
+      - what: whether an Across route's deposit and fill behaviour matches an institution's assumptions
+        target: across
+        how: replay of the route on a mainnet fork with the harness
+        evidence: [README.md:23, harness/across/README.md:3]
+    sharing: {default_tlp: unknown, approval: unknown}
+  trusted:
+    targets: [x402-facilitator, across]
+    basis: Approved for the demo on the attestation its own records describe, the settlement log, service levels and
+      incident records of its hosted facilitator, and its replay harness for Across routes on a mainnet fork
+- id: thornbury-bank
+  name: Thornbury Trust Bank
+  summary: A fictional bank that holds USDC for corporate clients in MPC custody, keeps its own liquidity in a Safe
+    and settles between Ethereum and Base through Circle CCTP.
+  role:
+    label: Bank
+    screen: use
+    looks_at: which of its reserves, signers and settlement paths depend on others, the most it could lose through
+      each, and what it must report to its supervisor
+    first_step: load its files and run the analysis
+  profile:
+    summary: A bank that holds USDC for its corporate clients in segregated MPC custody wallets and settles their
+      transfers on Ethereum and Base. Its own liquidity sits in a 3-of-5 treasury Safe whose signer keys are kept in
+      a cloud HSM.
+    kind: bank with a digital asset treasury
+    roles: [operator, integrator]
+    protects:
+      - {what: client USDC reserves in segregated MPC custody wallets, evidence: [README.md:13, docs/treasury-design.md:5]}
+      - {what: the bank's treasury Safe and its signer keys, evidence: [README.md:14, controls/signing-policy.md:5, controls/signing-policy.md:7]}
+      - {what: settlement of client transfers between Ethereum and Base through Circle CCTP, evidence: [README.md:15, docs/treasury-design.md:15]}
+      - {what: the collateral valuation behind client credit lines, read from Chainlink feeds, evidence: [README.md:17, docs/treasury-design.md:29]}
+    operates: []
+    maintains: []
+    can_verify: []
+    sharing: {default_tlp: unknown, approval: unknown}
+- id: quillon-systems
+  name: Quillon Systems
+  summary: A fictional developer of a withdrawal policy engine that institutions run in front of their MPC custody
+    and Safe signers. Needs about what it develops reach it, and it answers them with selective disclosure and VEX.
+  role:
+    label: System developer
+    screen: share
+    looks_at: who depends on the policy engine it develops and maintains, the information needs that reach it about
+      it, and what it can answer with selective disclosure and VEX
+    first_step: load its files, then open the needs that reach it
+  profile:
+    summary: Develops and maintains the Quillon policy engine, which checks every withdrawal request against an
+      institution's policy before its MPC custody or Safe signers see it. Publishes advisories and VEX for each
+      release and answers requirements from its own records.
+    kind: developer of a withdrawal policy engine for custody
+    roles: [protocol developer, service provider, verifier]
+    protects:
+      - {what: the integrity of the policy engine's decision on each withdrawal, evidence: [README.md:14, policy-engine/src/evaluate.ts:5]}
+    operates: []
+    maintains:
+      - target: custody
+        name: Quillon policy engine
+        scope: its own releases of @quillon/policy-engine, not the custody providers' or Safe's own systems
+        packages: ["@quillon/policy-engine"]
+        evidence: [README.md:7, policy-engine/package.json:2]
+    can_verify:
+      - what: whether a policy, as an institution configured it, blocks a given withdrawal pattern
+        target: custody
+        how: replay of the policy against the engine's evaluator with its test harness
+        evidence: [README.md:21, docs/security.md:15]
+      - what: which releases of the policy engine a published vulnerability in a dependency affects
+        target: custody
+        how: the VEX document of each release
+        evidence: [README.md:23, docs/security.md:5, vex/policy-engine-3.2.vex.json:11]
+    sharing: {default_tlp: AMBER, approval: the security lead approves each disclosure}
+- id: fenmark-labs
+  name: Fenmark Labs
+  summary: A fictional team designing a protocol that settles USDC transfers between Ethereum and Base through an
+    escrow released by a Chainlink CCIP message. Nothing is deployed yet; its design documents are triaged.
+  role:
+    label: Protocol designer
+    screen: use
+    looks_at: the attack techniques and incident classes that apply to its design before anything is deployed, and
+      which of its assumptions they break
+    first_step: load its design documents and run the analysis
+  profile:
+    summary: Designs Fenmark Relay, a protocol in which relayers pay recipients on the destination chain and an escrow
+      on the source chain releases to them once a Chainlink CCIP message proves the fill. At the design stage; nothing
+      is deployed.
+    kind: settlement protocol design
+    roles: [protocol developer]
+    protects:
+      - {what: the escrow's funds and its release rule, evidence: [README.md:14, contracts/FenmarkEscrow.sol:30, spec/protocol.md:10]}
+      - {what: the fill proof carried by Chainlink CCIP, evidence: [README.md:16, spec/protocol.md:9]}
+      - {what: the admin key that can pause, change parameters and upgrade the escrow, evidence: [README.md:17, spec/threat-model.md:6]}
+    operates: []
+    maintains: []
+    can_verify: []
+    sharing: {default_tlp: unknown, approval: unknown}
+- id: larkspur-assurance
+  name: Larkspur Assurance
+  summary: A fictional audit practice that audits the information security of banks and payment firms. An audit
+    engagement with Thornbury Trust Bank gives it the bank's evidence on record for the engagement's term.
+  role:
+    label: Auditor
+    screen: use
+    section: audit
+    looks_at: each audited institution's evidence on record against the criteria (NIST CSF 2.0 by subcategory, ISO/IEC
+      27001 and FISC by identifier), control by control, and the gaps to request evidence for
+    first_step: open Thornbury Trust Bank's gap view and draft the evidence requests
+  profile:
+    summary: An audit practice that audits the information security of banks and payment firms. Under an audit
+      engagement it reads an institution's evidence on record against public criteria by control id, and requests the
+      rest before its on-site work.
+    kind: information security audit practice
+    roles: [auditor]
+    protects:
+      - {what: the evidence it reads under each engagement, for the engagement's term only, evidence: [README.md:20, engagements/thornbury-trust-bank.md:5]}
+      - {what: the independence of its audit opinion, given only after the on-site work, evidence: [README.md:29, programme/audit-programme.md:22]}
+    operates: []
+    maintains: []
+    can_verify: []
+    sharing: {default_tlp: unknown, approval: unknown}
+  relationships:
+    - id: larkspur-thornbury-engagement
+      name: Audit engagement
+      from_role: audited institution
+      to_role: auditor
+      created_by: parties
+      tlp: [AMBER, AMBER+STRICT]
+      direction: forward
+      grants: [evidence]
+      valid_for_days: 90
+      acknowledge: false
+      note: Thornbury Trust Bank's audit engagement with Larkspur Assurance, for 90 days. Larkspur reads the bank's
+        evidence on record (counts and dates, each read in the bank's history) and receives its AMBER and AMBER+STRICT
+        reports for the term.
+      links: [{from: thornbury-bank, to: larkspur-assurance}]
+- id: corriden-authority
+  name: Corriden Financial Authority
+  summary: A fictional supervisory authority. Kairos Pay, Thornbury Trust Bank and Ashgrove Settlement report their
+    incidents to it, and it reads de-identified figures across them.
+  role:
+    label: Supervisor
+    screen: use
+    section: supervision
+    looks_at: the incident reports of the institutions it supervises, consolidated across them, and de-identified
+      trends with no count below the threshold
+    first_step: consolidate the reports from the institutions it supervises
+  profile:
+    summary: A financial supervisory authority. The institutions it supervises report their incidents to it; it
+      consolidates them across institutions, watches sector trends and sets requirements.
+    kind: financial supervisory authority
+    roles: [supervisor]
+    protects:
+      - {what: the confidentiality of each institution's incident reports, evidence: [supervision/incident-reporting.md:8]}
+      - {what: the sector's resilience to failures shared across institutions, evidence: [README.md:15, policy/trends.md:5]}
+    operates: []
+    maintains: []
+    can_verify: []
+    sharing: {default_tlp: unknown, approval: unknown}
+  relationships:
+    - id: corriden-supervision
+      name: Supervisor of
+      from_role: institution
+      to_role: supervisor
+      created_by: administrator
+      tlp: [AMBER, AMBER+STRICT]
+      direction: forward
+      grants: [aggregates]
+      acknowledge: true
+      note: Corriden Financial Authority supervises these institutions. Their AMBER and AMBER+STRICT reports reach it,
+        it acknowledges receipt of each, and it reads de-identified figures across them, none below the threshold.
+      links: [{from: kairos-pay, to: corriden-authority}, {from: thornbury-bank, to: corriden-authority},
+              {from: ashgrove-settlement, to: corriden-authority}]
+- id: wrenfield-lab
+  name: Wrenfield Lab
+  summary: A fictional security research lab. It discloses a finding in the Quillon policy engine under an embargo,
+    the vendor and the institutions that depend on it first, and scores a drain detector on a labelled bench.
+  role:
+    label: Researcher
+    screen: share
+    section: drafts
+    looks_at: the finding it discloses in coordination (the affected parties first, under an embargo, every member at
+      its release) and how its detector scores against a labelled bench next to Orrery's live rule
+    first_step: prepare the advisory under its embargo, then score its detector
+  profile:
+    summary: A security research lab. It finds vulnerabilities in software institutions depend on and discloses them in
+      coordination, affected parties first, and builds detection for attacks on what they run.
+    kind: security research
+    roles: [researcher]
+    protects:
+      - {what: the details of a finding until its embargo is released, evidence: [disclosure/policy.md:3, disclosure/policy.md:5]}
+    operates: []
+    maintains: []
+    can_verify: []
+    sharing: {default_tlp: AMBER+STRICT, approval: unknown}
+  relationships:
+    - id: wrenfield-wl-2026-007-embargo
+      name: Embargo WL-2026-007
+      from_role: researcher
+      to_role: affected party
+      created_by: parties
+      tlp: [AMBER+STRICT]
+      direction: forward
+      about: [custody]
+      release_after_days: 30
+      acknowledge: true
+      note: Wrenfield Lab's coordinated disclosure of WL-2026-007 in the Quillon policy engine. Its advisory reaches the
+        vendor (and, named as recipients, the organizations that depend on custody) at AMBER+STRICT, and every member
+        as GREEN at the release.
+      links: [{from: wrenfield-lab, to: quillon-systems}]
+- id: selvane-council
+  name: Selvane Sharing Council
+  account: operator
+  summary: A fictional standards body and sharing broker that operates this community's Orrery deployment. Its people
+    are the deployment's operators; the demo's operator account acts for it.
+  role:
+    label: Standards body
+    screen: admin
+    section: aggregates
+    looks_at: de-identified figures across the community, none below the threshold, and the standards input report for
+      a standards assessment (use of each standard over time, what no standard could carry, members' notes on the candidates)
+    first_step: export the standards input report
+  profile:
+    summary: A standards body and sharing broker that operates this community's Orrery deployment, keeps its sources and
+      relationships, as the deployment's operator (the community's scheme owner) keeps the trusted verifier list, and
+      passes de-identified figures to supervisors.
+    kind: standards body and sharing broker
+    roles: [standards body]
+    protects:
+      - {what: the rules that decide who receives each member's records, evidence: [charter/sharing-agreement.md:3, charter/sharing-agreement.md:5]}
+      - {what: members' anonymity in the figures it passes on, never below three members, evidence: [operations/aggregates.md:5, charter/sharing-agreement.md:8]}
+    operates: []
+    maintains: []
+    can_verify: []
+    sharing: {default_tlp: unknown, approval: unknown}

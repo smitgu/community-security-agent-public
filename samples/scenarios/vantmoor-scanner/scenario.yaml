@@ -1,0 +1,17 @@
+id: vantmoor-scanner
+order: 6
+title: The scanner says HIGH
+org: Vantmoor Clearing
+summary: >-
+  Merchant voucher clearing in USDC: an internet-facing portal (Express), a voucher redemption
+  contract (OpenZeppelin 4.7.0) and an internal reconciliation worker (Python). The dependency
+  scan lists 22 advisories, five of them HIGH.
+question: >-
+  Our dependency scan (security/scan-2026-09-30.json) lists the advisories below. Which ones do we
+  actually need to act on this week, which can wait, and why? Cite evidence from our code.
+files: files
+ground_truth: ground-truth.yaml
+tests: [advisory applies through code use, same package with one applicable and many not, ruled out with evidence]
+status: development
+caveat: >-
+  Development scenario for the agent. Criteria were fixed 2026-10-03 before any run, but the Orrery agent's checks (read before citing, read an advisory before deciding it) were added after seeing agent runs on this scenario.

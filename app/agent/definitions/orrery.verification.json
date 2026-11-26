@@ -1,0 +1,59 @@
+{
+  "schema": 1,
+  "id": "orrery.verification",
+  "version": "1.0.0",
+  "title": "Plan and draft verification work",
+  "description": "Recommend needs, plan a verification and draft its result from the provider's evidence.",
+  "instructions": {
+    "skills": [
+      "orrery-guide",
+      "orrery-verification"
+    ]
+  },
+  "tools": {
+    "platform": [
+      "select_tools",
+      "google_search",
+      "web_content_reader",
+      "universal_search",
+      "prov_light_query",
+      "prov_browser",
+      "prov_read_content",
+      "analyze_prov_graph"
+    ],
+    "app": [
+      "advisory",
+      "advisories",
+      "threat_intel",
+      "relations",
+      "check_addresses",
+      "resolve",
+      "shared_records",
+      "inventory",
+      "list_files",
+      "read_file",
+      "search_code",
+      "workspace",
+      "open_needs",
+      "need"
+    ]
+  },
+  "limits": {
+    "max_iterations": 160,
+    "max_tokens": 64000,
+    "temperature": 0
+  },
+  "history": "context",
+  "input": {
+    "media_types": [
+      "text/plain",
+      "application/json"
+    ]
+  },
+  "output": {
+    "media_type": "application/json"
+  },
+  "needs": {
+    "task_handle": true
+  }
+}

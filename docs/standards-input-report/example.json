@@ -1,0 +1,67 @@
+{
+  "format": "standards-input-report",
+  "version": "0.1",
+  "generated": "2026-11-02T09:00:00Z",
+  "generator": {"name": "Example Sharing Platform", "version": "3.2"},
+  "tlp": "GREEN",
+  "threshold": 3,
+  "about": "Records shared in a community of payment service providers, August to October 2026.",
+  "entries": [
+    {
+      "id": "vex",
+      "standard": "CSAF VEX / CycloneDX VEX",
+      "candidate": false,
+      "fit": "partial",
+      "says": "A supplier's product is, or is not, affected by a known vulnerability.",
+      "cannot": "Risks without a CVE: failure patterns, and dependencies on other services.",
+      "months": {"2026-08": 14, "2026-09": 22, "2026-10": 31},
+      "left_out": 1
+    },
+    {
+      "id": "indicators",
+      "standard": "STIX 2.1",
+      "candidate": false,
+      "fit": "partial",
+      "says": "Indicators, attack patterns, actors, sightings and their relations.",
+      "cannot": "Which of these matter to one organization, and in what order.",
+      "months": {"2026-09": 9, "2026-10": 12},
+      "undated": 2,
+      "left_out": 0
+    },
+    {
+      "id": "answers",
+      "standard": "Question-bound answers with selective disclosure",
+      "candidate": true,
+      "fit": "partial",
+      "says": "Which question, and which part of it, an answer settles; for each fact, what is disclosed and what is kept private.",
+      "cannot": "Attestation formats carry a verification result. None binds an answer to the question it settles.",
+      "months": {"2026-10": 4},
+      "left_out": 2
+    }
+  ],
+  "examples": [
+    {
+      "kind": "unmapped-fact",
+      "entry": "vex",
+      "format": "CSAF 2.0",
+      "facts": [{"what": "delay a settlement batch may wait before manual release", "value": "4 hours"}]
+    },
+    {
+      "kind": "untyped-indicator",
+      "entry": "indicators",
+      "facts": [{"value": "approval queue longer than 40 for 10 minutes", "note": "seen before each fraudulent batch"}]
+    },
+    {
+      "kind": "question-bound-fact",
+      "entry": "answers",
+      "facts": [{"what": "key rotation interval", "answers": "whether one stolen key could release funds"}]
+    }
+  ],
+  "notes": [
+    {
+      "entry": "answers",
+      "text": "It would let us ask a processor one precise question instead of requesting its whole audit report.",
+      "month": "2026-10"
+    }
+  ]
+}

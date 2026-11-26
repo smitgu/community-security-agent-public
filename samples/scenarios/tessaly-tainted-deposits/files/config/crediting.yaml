@@ -1,0 +1,57 @@
+# Deposit crediting: production configuration (crediting service v7)
+# Owner: Payments Engineering. Changes need a change ticket (CHG-) and a deploy.
+# Runtime controls (crediting pause, local deny list entries, manual review) are set from the
+# ledger console or the CLIs, not here. See docs/ledger-console-guide.md.
+
+chains:
+  ethereum:
+    deployment: crediting-eth
+    screening_config: v2
+    block_time_seconds: 12
+    confirmations: 64                # about 12.8 minutes
+    assets: [ETH]
+    screening:
+      provider: lanthorn
+      source: cache                  # local copy of the Lanthorn risk list (see lanthorn below)
+      realtime_check_min_usd: 1000000
+      local_denylist: true
+    manual_review_min_usd: 2000000   # at or above: PENDING_REVIEW whatever the screening result
+    notify_large_deposit:
+      min_usd: 100000
+      channel: "#ops-deposits"
+      on: [detected, credited]
+      action: notify                 # posts a message only; never holds a deposit
+
+  lyrae:
+    deployment: crediting-lyrae
+    screening_config: v1             # CRED-221: move Lyrae to screening config v2 (not scheduled)
+    block_time_seconds: 1
+    confirmations: 40                # about 40 seconds
+    assets: [ETH]
+    screening:
+      provider: lanthorn
+      source: cache
+      realtime_check_min_usd: 1000000
+      local_denylist: false          # not supported by screening config v1
+    manual_review_min_usd: 2000000
+    notify_large_deposit: null       # CRED-230: notifier not configured for Lyrae
+
+lanthorn:
+  feed_url: https://feed.lanthorn.example/v3/risk-list
+  refresh_cron: "0 */6 * * *"        # 00:00, 06:00, 12:00, 18:00 UTC (Standard tier: 4 pulls a day)
+  hold_at_or_above: high             # Lanthorn risk level that sends a deposit to HELD_SCREENING
+  realtime_url: https://api.lanthorn.example/v2/address-risk
+  api_key: vault://payments/lanthorn/api-key
+
+local_denylist:
+  table: ledger.screening_denylist
+  reload_seconds: 60
+  match_on: source_address           # the immediate sender of the deposit transfer
+  on_match: HELD_SCREENING
+
+pause:
+  flag_key: "crediting:paused:<chain>"   # set and cleared by depositctl or the console
+  check_seconds: 10
+
+retention:
+  screening_decisions_days: 14

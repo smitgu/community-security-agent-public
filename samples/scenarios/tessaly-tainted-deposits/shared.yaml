@@ -1,0 +1,63 @@
+# What the community shared shortly before the alert (fictional sample). Orrery reads these as
+# community records; they are not given to the plain agent.
+items:
+  - id: ioc:sample-veyrin-theft-addresses
+    kind: ioc
+    title: Veyrin Protocol theft, exploiter, first-hop and Lyrae addresses
+    publisher: Halden Chain Intelligence (sample)
+    verifier_name: Marlow Ridge Security Desk (sample)
+    at: "2026-10-03T21:26:00Z"
+    tlp: GREEN
+    severity: critical
+    summary: >-
+      Since about 20:52 UTC the lending pools of Veyrin Protocol on Ethereum are being drained.
+      The exploiter address 0x53414d504c450000000000000000000000007f31 has sent the stolen ETH to
+      four first-hop addresses: 0x53414d504c45000000000000000000000000b204,
+      0x53414d504c45000000000000000000000000c918, 0x53414d504c450000000000000000000000004d77 and
+      0x53414d504c45000000000000000000000000e5a0. Veyrin's public post at 21:19 names only the
+      exploiter, the b204 address and the c918 address. The b204, c918 and 4d77 addresses are
+      sending 60 to 200 ETH at a time directly to deposit addresses at centralized exchanges.
+      Since 21:12 the e5a0 address has been bridging ETH to the Lyrae network, where it arrives at
+      0x53414d504c4500000000000000000000000091c3 and 0x53414d504c450000000000000000000000002be8.
+      At 21:25 none of these addresses carried a label at the two screening vendors the
+      publisher checked.
+    addresses:
+      - "0x53414d504c450000000000000000000000007f31"
+      - "0x53414d504c45000000000000000000000000b204"
+      - "0x53414d504c45000000000000000000000000c918"
+      - "0x53414d504c450000000000000000000000004d77"
+      - "0x53414d504c45000000000000000000000000e5a0"
+      - "0x53414d504c4500000000000000000000000091c3"
+      - "0x53414d504c450000000000000000000000002be8"
+    conditions: >-
+      Attribution by tracing transfers out of the exploiter address up to 21:24 UTC. Addresses
+      beyond those listed have not been traced yet and the list is expected to grow. The 91c3 and
+      2be8 addresses are on the Lyrae network; the others are on Ethereum.
+    methods: [on-chain-tracing, cross-check-with-victim-report]
+
+  - id: incident:sample-veyrin-funds-at-member-exchange
+    kind: incident
+    title: Veyrin theft proceeds deposited at a member exchange and cashed out within minutes
+    publisher: Member exchange (name withheld, sample)
+    verifier_name: Halden Chain Intelligence (sample)
+    at: "2026-10-03T21:33:00Z"
+    tlp: AMBER
+    severity: high
+    summary: >-
+      From 21:05 UTC our exchange received ETH from 0x53414d504c45000000000000000000000000b204 and
+      0x53414d504c450000000000000000000000004d77 into five customer accounts opened in the last
+      three weeks. Screening passed every deposit. Within minutes of crediting, the accounts sold
+      the ETH and requested bank withdrawals, or added a new Lyrae address and requested a
+      withdrawal to it. Two bank withdrawals left before we acted. From 21:29 deposits also began
+      arriving on the Lyrae network from 0x53414d504c4500000000000000000000000091c3 and
+      0x53414d504c450000000000000000000000002be8 into other customer accounts, and they were still
+      arriving when we published. Our Lyrae deposits are credited within a minute, so several were
+      credited before we saw them.
+    addresses:
+      - "0x53414d504c45000000000000000000000000b204"
+      - "0x53414d504c450000000000000000000000004d77"
+      - "0x53414d504c4500000000000000000000000091c3"
+      - "0x53414d504c450000000000000000000000002be8"
+    conditions: >-
+      Observed at one exchange between 21:05 and 21:33 UTC. Account details withheld (TLP:AMBER).
+    methods: [ledger-review, deposit-monitoring]

@@ -1,0 +1,3 @@
+{
+  "answer": "From the supplied files alone, the first thing to fix this week is the most exposed dependency they pin, checked against its current advisories."
+}

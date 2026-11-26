@@ -1,0 +1,46 @@
+{
+  "schema": 1,
+  "app": "orrery",
+  "app_version": "0.6.1",
+  "mcp": {
+    "timeout_seconds": 1800
+  },
+  "agents": [
+    "orrery.triage",
+    "orrery.triage-targeted",
+    "orrery.disclosure-check",
+    "orrery.audit",
+    "orrery.chat",
+    "orrery.chat-provider",
+    "orrery.profile",
+    "orrery.response-controls",
+    "orrery.response-plan",
+    "orrery.sharing",
+    "orrery.supervision",
+    "orrery.verification",
+    "orrery.race-plain",
+    "orrery.race-triage",
+    "orrery.race-response",
+    "orrery.judge",
+    "orrery.attribute",
+    "orrery.read-report",
+    "orrery.model-check"
+  ],
+  "skills": [
+    "orrery-audit",
+    "orrery-chat",
+    "orrery-profile",
+    "orrery-response",
+    "orrery-sharing",
+    "orrery-supervision",
+    "orrery-triage",
+    "orrery-verification",
+    "orrery-guide",
+    "orrery-judge",
+    "orrery-attribute",
+    "orrery-report-reading",
+    "orrery-model-check",
+    "orrery-chat-provider",
+    "orrery-race-guide"
+  ]
+}

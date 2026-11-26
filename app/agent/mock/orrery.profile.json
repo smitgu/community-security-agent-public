@@ -1,0 +1,9 @@
+{
+  "answer": {
+    "summary": "This draft does not assert any operating or verification capabilities. Confirm them against the team's records before saving the profile."
+  },
+  "calls": [
+    {"tool": "list_files", "args": {}},
+    {"tool": "inventory", "args": {}}
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "schema": 1,
+  "id": "orrery.race-plain",
+  "version": "1.0.0",
+  "title": "Plain scenario answer",
+  "description": "Answer the supplied scenario with web tools and its attached files.",
+  "instructions": {
+    "skills": []
+  },
+  "tools": {
+    "platform": [
+      "select_tools",
+      "google_search",
+      "web_content_reader"
+    ],
+    "app": []
+  },
+  "limits": {
+    "max_iterations": 300,
+    "max_tokens": 64000,
+    "temperature": 0
+  },
+  "history": "none",
+  "input": {
+    "media_types": [
+      "text/plain",
+      "application/json"
+    ]
+  },
+  "output": {
+    "media_type": "text/plain"
+  },
+  "needs": {
+    "task_handle": false
+  }
+}

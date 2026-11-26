@@ -1,0 +1,32 @@
+# payout-svc, prod. Owner: Payments Ops.
+
+onchain:
+  chain: ethereum
+  asset: USDC
+  token: "0x55534443546f6b656e000000000000000000000c"
+  hot_wallet: "0x4d61726c6f486f74000000000000000000000001"
+  signer: aws-kms:alias/mr-payout-hot-signer
+  broadcast_interval_seconds: 60          # approved withdrawals are batched and sent every minute
+
+  auto_approve:
+    flag: ops.payouts.onchain_auto_approve
+    max_usdc_per_withdrawal: 25000
+    max_usdc_per_account_per_day: 150000
+    min_account_age_days: 3
+    screening: tracemark                  # fictional address-screening vendor; risk score < 70
+
+  manual_review:
+    queue: payments-ops
+    second_approver_above_usdc: 100000
+    weekend_review_sla_minutes: 30
+
+  denylist:
+    store: ledger-db payouts.denylist
+    checked: [on_request, before_broadcast]
+
+  enabled_flag: ops.payouts.onchain_enabled
+
+bank:
+  enabled_flag: ops.payouts.bank_enabled
+  sepa_instant: { bank: Kessling Bank AG, max_eur: 100000 }
+  faster_payments: { bank: Northfold Bank, max_gbp: 250000 }

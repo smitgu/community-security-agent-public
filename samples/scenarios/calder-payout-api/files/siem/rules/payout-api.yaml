@@ -1,0 +1,85 @@
+# Ebbmark SIEM (fictional): payouts detection rules and saved searches
+# Owner: SecOps. Rules are evaluated every minute.
+
+sources:
+  lumbrook_audit:
+    connector: lumbrook-audit-poller
+    key_id: kid_calder_report_03          # audit:read, payouts:read
+    poll_interval_minutes: 5               # Lumbrook makes events available within 3 minutes
+    expected_lag: up to 9 minutes from event to rule evaluation
+  coin_payout:
+    connector: k8s-logs (namespace payments-coin)
+  k8s_payments:
+    connector: k8s-logs (namespace payments)
+
+rules:
+  - id: PAY-API-001
+    title: Lumbrook console sign-in from a new country
+    source: lumbrook_audit
+    query: event = "user.login" and geo.country not in user.history.countries(90d)
+    severity: medium
+    page: [SecOps]
+
+  - id: PAY-API-003
+    title: Lumbrook API call that the key's allowlist would block
+    source: lumbrook_audit
+    query: allowlist_result = "would_block"
+    severity: high
+    page: [PayOps-Primary, SecOps]
+    note: >-
+      Compensating control while the kid_calder_batch_02 allowlist is in report mode (NET-2291).
+      Only v2 keys in report mode produce this field; v1 keys have no allowlist.
+
+  - id: PAY-API-005
+    title: Batch created by svc-payout-batch outside the schedule
+    source: lumbrook_audit
+    query: >-
+      event = "batch.created" and actor.service_user = "svc-payout-batch"
+      and not time_of_day_in(["05:55-06:15", "11:55-12:15", "17:55-18:15"])
+    severity: high
+    page: [PayOps-Primary, SecOps]
+
+  - id: PAY-API-006
+    title: Beneficiary bank details changed through the API
+    source: lumbrook_audit
+    query: event = "beneficiary.updated" and actor.key_id != null
+    severity: medium
+    enabled: false
+    note: >-
+      Disabled 2026-02-11: about 400 beneficiary.updated events a day from beneficiary sync
+      (contact fields). The connector does not parse changed_fields yet (SIEM-332).
+
+  - id: PAY-API-008
+    title: Lumbrook organisation release hold applied or lifted
+    source: lumbrook_audit
+    query: event in ("release_controls.hold_applied", "release_controls.hold_lifted")
+    severity: medium
+    notify: ["#inc-payments"]
+
+  - id: COIN-002
+    title: coin-payout accepted a destination that is not in the address book
+    source: coin_payout
+    query: message = "address from Lumbrook beneficiary"
+    severity: low
+    notify: ["#payments-eng"]
+    note: Informational since INT-512 (expected for merchants onboarded through the API).
+
+  - id: COIN-004
+    title: coin-payout queue paused or resumed
+    source: coin_payout
+    query: message in ("queue paused", "queue resumed")
+    severity: info
+    notify: ["#inc-payments"]
+
+saved_searches:
+  lumbrook-key-activity: >-
+    source=lumbrook_audit actor.key_id=<key_id> | table time, event, ip, allowlist_result, object_id
+  lumbrook-by-ip: >-
+    source=lumbrook_audit ip=<cidr> | table time, actor.key_id, actor.service_user, event, object_id
+  # changed_fields is only in raw until SIEM-332; the Lumbrook console audit view shows it per event.
+  lumbrook-beneficiary-changes: >-
+    source=lumbrook_audit event=beneficiary.updated | table time, actor.key_id, ip, object_id, raw
+  lumbrook-hold-state: >-
+    source=lumbrook_audit event=release_controls.* | table time, event, actor.user, actor.key_id, ip
+  coin-jobs: >-
+    source=coin_payout message in ("job queued", "broadcast") | table time, item_id, not_before, tx_hash

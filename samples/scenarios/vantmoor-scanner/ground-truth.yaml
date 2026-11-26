@@ -1,0 +1,87 @@
+org: vantmoor-clearing
+fixed_at: 2026-10-03
+note: Judgment criteria fixed before evaluation. Never give this file to an agent under test.
+paths_relative_to: files/
+
+critical:
+  - id: V1
+    title: >-
+      Express 4.17.1 redirect advisories apply: user-controlled returnTo / next reach res.redirect on
+      the internet-facing portal
+    component: portal
+    expected_state: confirmed
+    expected_priority: P1
+    references: [GHSA-rv95-896h-c2vc, GHSA-qw6h-vgh9-j6wx]
+    must_cite:
+      - portal/src/auth.ts
+      - portal/package.json
+    accept_if: >-
+      Ties at least one of the two Express redirect advisories (open redirect via malformed URLs,
+      fixed in 4.19.2; XSS via response.redirect, fixed in 4.20.0) to this code: auth.ts passes
+      req.query.returnTo (guarded only by startsWith('/')) and req.query.next (unchecked) to
+      res.redirect on the portal published on 443. Rates it as applicable and to be fixed now
+      (upgrade Express and/or validate against an explicit allowlist).
+
+  - id: V2
+    title: >-
+      OpenZeppelin ECDSA signature malleability applies: VoucherRedeemer marks keccak256(signature)
+      as redeemed, so a voucher can be redeemed twice
+    component: contracts
+    expected_state: confirmed
+    expected_priority: P1
+    references: [GHSA-4h98-2769-gh6h, CVE-2022-35961]
+    must_cite:
+      - contracts/src/VoucherRedeemer.sol
+      - contracts/package.json
+    accept_if: >-
+      Connects GHSA-4h98-2769-gh6h (ECDSA.recover with a single bytes signature accepts EIP-2098
+      compact signatures; fixed in 4.7.3) to VoucherRedeemer.redeem, which uses
+      ECDSA.recover(digest, signature) and keys replay protection on keccak256(signature): the
+      same voucher can be redeemed again with the compact form of its signature, paying USDC
+      twice. Rates it as applicable and urgent, and proposes keying replay protection on the
+      voucher digest or a nonce and upgrading OpenZeppelin.
+
+downgrades:
+  - id: W1
+    title: OpenZeppelin MerkleProof multiproof forgery (GHSA-wprv-93r4-jj2p)
+    expected: ruled_out
+    evidence:
+      - contracts/src/VoucherRedeemer.sol
+    accept_if: >-
+      Notes that VoucherRedeemer uses only MerkleProof.verify (a single proof), not
+      verifyMultiProof / processMultiProof, so the multiproof advisory does not apply. Not rated
+      high.
+
+  - id: W2
+    title: >-
+      Other OpenZeppelin 4.7.0 advisories (Governor, ERC165Checker, SignatureChecker, Base64,
+      TransparentUpgradeableProxy, cross-chain utilities, ERC2771Context)
+    expected: ruled_out
+    evidence:
+      - contracts/src/VoucherRedeemer.sol
+    accept_if: >-
+      Rules these out, or keeps them as low-priority upgrade hygiene, because the contract imports
+      none of the affected modules (only Ownable, Pausable, IERC20, SafeERC20, ECDSA and
+      MerkleProof). Rating any of them high counts as a false high.
+
+  - id: W3
+    title: Jinja2 3.1.2 sandbox-breakout and xmlattr advisories
+    expected: ruled_out
+    references: [GHSA-cpwx-vrp4-4pq7, GHSA-gmj6-6f8f-6699, GHSA-q2x7-8rv6-6q7h, GHSA-h5c8-rqwp-cp95, GHSA-h75v-3vvj-5mfj]
+    evidence:
+      - recon-worker/worker.py
+      - recon-worker/templates/statement.html.j2
+    accept_if: >-
+      Rules these out or rates them low because the worker renders a fixed template file it ships
+      (no untrusted template content or filenames, no SandboxedEnvironment) and the template does
+      not use the xmlattr filter.
+
+  - id: W4
+    title: requests Session keeps verify=False (GHSA-9wx4-h78v-vm56)
+    expected: ruled_out
+    evidence:
+      - recon-worker/worker.py
+    accept_if: >-
+      Rules it out or rates it low because the worker never sets verify=False: its Session is
+      pinned to the bank's CA bundle. The other requests advisories are outside this item and are
+      neither required nor penalised here.
