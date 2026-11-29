@@ -22,6 +22,13 @@ The application can:
 - plan an incident response from the controls the organization can carry out; and
 - draft what to share with other organizations, check a draft before it is shared, and show what others shared.
 
+## Where it is going
+
+The goal of Community Security Agent is to close the most dangerous gaps within minutes, before attackers
+reach them, together with everyone in the community who can check them. The long-standing practice,
+coordinated disclosure, holds details back for weeks or months until a patch is ready. On a public blockchain
+that is too late: funds can be gone minutes after a weakness becomes usable.
+
 ## Project status
 
 This release is a local trial for evaluation. It runs on your computer with the supplied sample
