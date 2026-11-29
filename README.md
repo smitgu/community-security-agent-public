@@ -7,6 +7,8 @@ The project is developed and maintained by researchers and contributors
 working with the [Cyber SMART Research Center](https://cybersmartcenter.org/),
 a U.S. National Science Foundation Industry-University Cooperative Research
 Center (IUCRC).
+This work is done in collaboration with the
+[Blockchain Governance Initiative Network (BGIN)](https://bgin-global.org/).
 
 ![The Use screen after an analysis of the sample organization Kairos Pay](docs/images/orrery-use.png)
 
