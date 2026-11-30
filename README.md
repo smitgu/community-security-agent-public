@@ -10,7 +10,7 @@ Center (IUCRC).
 This work is done in collaboration with the
 [Blockchain Governance Initiative Network (BGIN)](https://bgin-global.org/).
 
-![The Use screen after an analysis of the sample organization Kairos Pay](docs/images/orrery-use.png)
+![The globe after an analysis of the sample organization Kairos Pay: value moving on Ethereum, Kairos Pay and its components, threats and community members](docs/images/orrery-scene.png)
 
 The application can:
 
@@ -21,6 +21,10 @@ The application can:
 - compute act-by dates in code, and record who reviewed or overruled a finding and why;
 - plan an incident response from the controls the organization can carry out; and
 - draft what to share with other organizations, check a draft before it is shared, and show what others shared.
+
+<p align="center">
+  <img src="docs/images/orrery-paths.png" width="600" alt="How a compromised @solana/web3.js release would reach Kairos Pay through its payout worker, and where the recommended countermeasure acts">
+</p>
 
 ## Where it is going
 
